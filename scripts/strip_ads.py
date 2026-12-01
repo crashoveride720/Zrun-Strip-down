@@ -44,7 +44,8 @@ def disable_splash_ads(root: Path) -> str:
     # original post-splash navigation method m67159Z().
     welcome = one_file(
         root,
-        lambda s: bool(re.search(r"(?m)^\.method[^\n]*\bm67155V\(\)V", s)),
+        lambda s: bool(re.search(r"(?m)^\.method[^\n]*\bm67155V\(\)V", s))
+        and bool(re.search(r"(?m)^\.method[^\n]*\bm67160a0\(\)V", s)),
         "WelcomeActivity",
     )
 
