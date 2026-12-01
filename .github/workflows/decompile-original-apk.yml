@@ -27,31 +27,56 @@ jobs:
 
       - name: Download JADX
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' | head -n 1)"
-          test -n "$URL"
-          curl -fL "$URL" -o /tmp/jadx.zip
-          mkdir -p /tmp/jadx
+          RELEASE_JSON="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/skylot/jadx/releases/latest)"
+          ASSET_ID="$(printf '%s' "$RELEASE_JSON" | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .id' | head -n 1)"
+          ASSET_NAME="$(printf '%s' "$RELEASE_JSON" | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .name' | head -n 1)"
+          test -n "$ASSET_ID"
+          echo "Downloading JADX asset: $ASSET_NAME (asset $ASSET_ID)"
+          curl -fL --retry 3 --retry-delay 2 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/octet-stream" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/skylot/jadx/releases/assets/$ASSET_ID" \
+            -o /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           JADXBIN="$(find /tmp/jadx -type f -name jadx | head -n 1)"
           test -n "$JADXBIN"
+          chmod +x "$JADXBIN"
           echo "JADX_BIN=$JADXBIN" >> "$GITHUB_ENV"
 
       - name: Download and verify original release APK
         run: |
           set -euo pipefail
           mkdir -p /tmp/zrun
-          curl -fL "https://github.com/crashoveride720/Zrun-Strip-down/releases/download/Strip_down/com.zijun.zrun_2.9.9.apk" -o /tmp/zrun/original.apk
+          curl -fL --retry 3 --retry-delay 2 "https://github.com/crashoveride720/Zrun-Strip-down/releases/download/Strip_down/com.zijun.zrun_2.9.9.apk" -o /tmp/zrun/original.apk
           echo "294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1  /tmp/zrun/original.apk" | sha256sum -c -
 
       - name: Decompile DEX to Java source
+        shell: bash
         run: |
-          mkdir -p decompiled
-          "$JADX_BIN" --show-bad-code --deobf --no-res -d decompiled/jadx /tmp/zrun/original.apk
+          set -uo pipefail
+          mkdir -p decompiled/jadx
+          if "$JADX_BIN" --show-bad-code --deobf --no-res -d decompiled/jadx /tmp/zrun/original.apk; then
+            JADX_EXIT=0
+          else
+            JADX_EXIT=$?
+            echo "::warning::JADX exited with code $JADX_EXIT. Keeping partial output and continuing to Apktool."
+          fi
+          echo "$JADX_EXIT" > decompiled/jadx-exit-code.txt
+          FILE_COUNT="$(find decompiled/jadx -type f | wc -l)"
+          echo "JADX exit code: $JADX_EXIT; files retained: $FILE_COUNT"
+          if [ "$FILE_COUNT" -eq 0 ]; then
+            echo "::error::JADX produced no output files."
+            exit 1
+          fi
 
       - name: Decode manifest and Android resources
         run: |
+          set -euo pipefail
           apktool d --force --no-src -o decompiled/apktool /tmp/zrun/original.apk
           # Native libraries are retained in the original release asset and are not duplicated in Git.
           rm -rf decompiled/apktool/lib
@@ -63,7 +88,8 @@ jobs:
             echo
             echo '- Source APK: GitHub Release `Strip_down`'
             echo '- Source SHA-256: `294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1`'
-            echo '- JADX: latest release at workflow execution time'
+            echo '- JADX: latest release asset downloaded through the GitHub Releases API'
+            echo '- JADX exit code: recorded in `jadx-exit-code.txt`; partial output is retained if JADX reports class-level errors'
             echo '- Apktool: Ubuntu runner package'
             echo '- Native libraries are not duplicated; use the original APK release asset.'
             echo '- Decompiled Java is a reconstruction from DEX and may not reproduce original source names or comments.'
