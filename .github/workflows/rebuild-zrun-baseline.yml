@@ -1,0 +1,83 @@
+name: Rebuild original ZRun baseline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Apktool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool curl jq
+
+      - name: Set up Android SDK build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install latest Android build tools
+        run: |
+          sdkmanager "platform-tools" "build-tools;36.0.0"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+
+      - name: Download and verify original ZRun APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://github.com/crashoveride720/Zrun-Strip-down/releases/download/Strip_down/com.zijun.zrun_2.9.9.apk" \
+            -o work/original.apk
+          echo "294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1  work/original.apk" | sha256sum -c -
+
+      - name: Decode original APK with Apktool
+        run: apktool d --force work/original.apk --output work/zrun-decoded
+
+      - name: Rebuild unmodified baseline APK
+        run: apktool b work/zrun-decoded --output work/zrun-baseline-unsigned.apk
+
+      - name: Align, sign and verify baseline APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v \
+            -keystore work/zrun-rebuild.jks \
+            -storepass changeit \
+            -keypass changeit \
+            -alias zrun-rebuild \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
+          zipalign -f -p 4 work/zrun-baseline-unsigned.apk work/zrun-baseline-aligned.apk
+          apksigner sign \
+            --ks work/zrun-rebuild.jks \
+            --ks-key-alias zrun-rebuild \
+            --ks-pass pass:changeit \
+            --key-pass pass:changeit \
+            --out work/zrun-baseline-rebuilt.apk \
+            work/zrun-baseline-aligned.apk
+          apksigner verify --verbose --print-certs work/zrun-baseline-rebuilt.apk
+          aapt dump badging work/zrun-baseline-rebuilt.apk | head -n 8
+          sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
+
+      - name: Upload rebuilt baseline APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zrun-baseline-rebuilt
+          path: |
+            work/zrun-baseline-rebuilt.apk
+            work/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
