@@ -32,10 +32,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Apktool
+      - name: Install current Apktool
+        shell: bash
         run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar" \
+            -o /usr/local/bin/apktool.jar
+          echo "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  /usr/local/bin/apktool.jar" | sha256sum -c -
+          cat > /usr/local/bin/apktool <<'EOF'
+          #!/usr/bin/env bash
+          exec java -jar /usr/local/bin/apktool.jar "$@"
+          EOF
+          chmod +x /usr/local/bin/apktool
+          apktool --version
           sudo apt-get update
-          sudo apt-get install -y apktool curl jq
+          sudo apt-get install -y curl jq
 
       - name: Install Android SDK build tools
         shell: bash
