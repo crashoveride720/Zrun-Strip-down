@@ -98,6 +98,7 @@ def main():
     if not (root/'AndroidManifest.xml').is_file(): raise SystemExit(f'Not an Apktool tree: {root}')
     patch_welcome(root); print('Patched WelcomeActivity.V(): splash proceeds without loading App Open Ad')
     patch_application(root); print('Removed MyApp AdMob initialization/lifecycle registration; disabled app-resume ad callback')
-    patch_manifest(root)
+    # Keep the original binary manifest untouched in this startup smoke-test build.
+    # Manifest-level ad metadata/permission cleanup will be reintroduced after launch is validated.
     print('Privacy consent and device/BLE/media/transfer/OTA code left unchanged.')
 if __name__=='__main__': main()
