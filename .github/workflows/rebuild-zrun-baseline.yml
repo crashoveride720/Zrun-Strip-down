@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: zrun-rebuild-${{ github.event.pull_request.head.ref || github.ref }}
+  group: zrun-rebuild-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -101,7 +101,7 @@ jobs:
             --out work/zrun-baseline-rebuilt.apk \
             work/zrun-baseline-aligned.apk
           apksigner verify --verbose --print-certs work/zrun-baseline-rebuilt.apk
-          aapt dump badging work/zrun-baseline-rebuilt.apk | head -n 8
+          aapt dump badging work/zrun-baseline-rebuilt.apk | sed -n '1,8p'
           sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
 
       - name: Build first stripped ZRun APK
@@ -120,7 +120,7 @@ jobs:
             --out work/zrun-stripped.apk \
             work/zrun-stripped-aligned.apk
           apksigner verify --verbose --print-certs work/zrun-stripped.apk
-          aapt dump badging work/zrun-stripped.apk | head -n 8
+          aapt dump badging work/zrun-stripped.apk | sed -n '1,8p'
           sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
 
       - name: Upload rebuilt ZRun APKs
