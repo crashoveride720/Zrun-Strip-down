@@ -59,14 +59,14 @@ jobs:
       - name: Record tool and source provenance
         run: |
           {
-            echo "# Decompilation provenance"
+            echo '# Decompilation provenance'
             echo
-            echo "- Source APK: GitHub Release `Strip_down`"
-            echo "- Source SHA-256: `294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1`"
-            echo "- JADX: latest release at workflow execution time"
-            echo "- Apktool: Ubuntu runner package"
-            echo "- Native libraries are not duplicated; use the original APK release asset."
-            echo "- Decompiled Java is a reconstruction from DEX and may not reproduce original source names or comments."
+            echo '- Source APK: GitHub Release `Strip_down`'
+            echo '- Source SHA-256: `294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1`'
+            echo '- JADX: latest release at workflow execution time'
+            echo '- Apktool: Ubuntu runner package'
+            echo '- Native libraries are not duplicated; use the original APK release asset.'
+            echo '- Decompiled Java is a reconstruction from DEX and may not reproduce original source names or comments.'
           } > decompiled/README.md
 
       - name: Commit decoded files
