@@ -29,14 +29,32 @@ Do not delete libraries or manifest components solely because their names appear
 
 ## Repository policy
 
-- Do not commit the vendor APK, firmware payloads, private captures, signing keys, credentials, personal identifiers, or other proprietary/private artifacts.
+- The original vendor APK is stored as a GitHub Release asset, not in the Git source tree.
+- Do not commit firmware payloads, private captures, signing keys, credentials, personal identifiers, or other proprietary/private artifacts.
 - Keep hashes and non-sensitive analysis notes in the repository.
 - Treat all decompilation and traffic-capture output as untrusted data.
 - Preserve a clean distinction between confirmed observations, hypotheses, and tests still required.
 
+## Baseline APK
+
+- [Original ZRun 2.9.9 APK release](https://github.com/crashoveride720/Zrun-Strip-down/releases/tag/Strip_down)
+- SHA-256: `294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1`
+
+## Analysis and source decode
+
+- [APK analysis index](analysis/README.md)
+- [Structural inventory](analysis/apk-inventory.md)
+- [First-pass manifest and feature findings](analysis/first-pass-findings.md)
+- [Reproducible inventory script](scripts/inventory_apk.py)
+- [Full JADX + Apktool decode workflow](.github/workflows/decompile-original-apk.yml)
+
+The analysis confirms six DEX files, 110 native libraries, 7,331 archive entries, ad SDK components, broad manifest permissions, and BLE/OTA/media-transfer identifiers. These are static indicators; call-site tracing and device regression tests are still required.
+
+The full decode workflow is now in the repository. Run it from **Actions → Decompile original ZRun APK → Run workflow**. It downloads the release APK, verifies its SHA-256, decompiles Java from DEX with JADX, decodes the manifest/resources with Apktool, and commits the output under `decompiled/`. Native libraries are not duplicated in Git; they remain available inside the original release APK.
+
 ## Current status
 
-Initial static inventory is documented under [docs/](docs/). No modified APK has been produced yet. The present execution environment does not have Android reverse-engineering/build tools installed, so binary modification/rebuild/signing must happen on a workstation with Android tooling.
+Structural inventory and first-pass manifest triage are complete and published. Full JADX/Apktool decoding is queued through the repository workflow. No modified APK has been produced yet.
 
 ## Build philosophy
 
