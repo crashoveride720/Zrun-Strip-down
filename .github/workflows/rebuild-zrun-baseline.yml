@@ -88,12 +88,32 @@ jobs:
           aapt dump badging work/zrun-baseline-rebuilt.apk | head -n 8
           sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
 
-      - name: Upload rebuilt baseline APK
+      - name: Build first stripped ZRun APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a work/zrun-decoded work/zrun-stripped
+          python3 scripts/strip_ads.py work/zrun-stripped
+          apktool b work/zrun-stripped --output work/zrun-stripped-unsigned.apk
+          zipalign -f -p 4 work/zrun-stripped-unsigned.apk work/zrun-stripped-aligned.apk
+          apksigner sign \
+            --ks work/zrun-rebuild.jks \
+            --ks-key-alias zrun-rebuild \
+            --ks-pass pass:changeit \
+            --key-pass pass:changeit \
+            --out work/zrun-stripped.apk \
+            work/zrun-stripped-aligned.apk
+          apksigner verify --verbose --print-certs work/zrun-stripped.apk
+          aapt dump badging work/zrun-stripped.apk | head -n 8
+          sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
+
+      - name: Upload rebuilt ZRun APKs
         uses: actions/upload-artifact@v4
         with:
-          name: zrun-baseline-rebuilt
+          name: zrun-rebuilds
           path: |
             work/zrun-baseline-rebuilt.apk
+            work/zrun-stripped.apk
             work/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
