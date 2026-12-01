@@ -1,6 +1,12 @@
 name: Rebuild original ZRun baseline
 
 on:
+  push:
+    branches:
+      - rebuild-original-zrun
+    paths:
+      - ".github/workflows/rebuild-zrun-baseline.yml"
+      - "docs/rebuild-strategy.md"
   workflow_dispatch:
 
 permissions:
