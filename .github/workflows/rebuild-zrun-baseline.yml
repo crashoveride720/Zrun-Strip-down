@@ -130,6 +130,16 @@ jobs:
           aapt dump badging work/zrun-baseline-rebuilt.apk | sed -n '1,8p'
           sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
 
+      - name: Upload rebuilt baseline APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zrun-baseline-rebuilt
+          path: |
+            work/zrun-baseline-rebuilt.apk
+            work/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Build first stripped ZRun APK
         shell: bash
         run: |
@@ -152,9 +162,8 @@ jobs:
       - name: Upload rebuilt ZRun APKs
         uses: actions/upload-artifact@v4
         with:
-          name: zrun-rebuilds
+          name: zrun-stripped-build
           path: |
-            work/zrun-baseline-rebuilt.apk
             work/zrun-stripped.apk
             work/SHA256SUMS.txt
           if-no-files-found: error
