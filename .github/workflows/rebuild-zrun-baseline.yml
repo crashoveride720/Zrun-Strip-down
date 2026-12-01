@@ -91,7 +91,7 @@ jobs:
           mkdir -p work/startup-smali-inspect
           find work/zrun-decoded/smali* -type f -name '*WelcomeActivity*.smali' -o -name '*MyApp*.smali' \
             | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
-          grep -RIl -E 'ConsentInfo|AppOpenAd|admob_open_id|C2238b' work/zrun-decoded/smali* \
+          (grep -RIl -E 'ConsentInfo|AppOpenAd|admob_open_id|C2238b' work/zrun-decoded/smali* || true) \
             | head -n 80 \
             | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
           zip -qr work/startup-smali-inspect.zip work/startup-smali-inspect
