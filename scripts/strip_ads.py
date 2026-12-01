@@ -88,7 +88,7 @@ def disable_splash_ads(root: Path) -> str:
     if not branch:
         raise SystemExit(f"{myapp}: could not locate end of ad initialization branch")
     label = branch.group(1)
-    branch_end_rel = body.find(label + ":", marker)
+    branch_end_rel = body.find(label, marker)
     if branch_end_rel < 0:
         raise SystemExit(f"{myapp}: could not locate ad branch target {label}")
     # Preserve the branch target label and following app initialization.
