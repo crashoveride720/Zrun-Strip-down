@@ -249,6 +249,12 @@ The app:
 - Saves forced-update/resume state and supports resuming from a previously stored `.ufw`.
 - Includes a fallback reconnect attempt using the base MAC plus one when normal OTA reconnect times out.
 
+### 7.8 Request-construction addendum
+
+A second static trace was recorded in [upgrade-url-and-request-construction.md](upgrade-url-and-request-construction.md). It clarifies that both the automatic OTA check manager (`p585ql.C17755n0`) and the upgrade ViewModel (`com.zijun.zrun.p266ui.upgrade.C12851a`) build requests against the same `/hy-cloud/app/{environment}/upgrade` route. The automatic checker explicitly derives `{environment}` from MMKV key `test_mode` (`dev` when true, `prod` otherwise); the ViewModel receives the path segment as an argument.
+
+The POST builder sets `Content-type: application/json`. The request fields are `model`, `type`, and `version`, with `appversion: "2.9.9"` added only for OTA. The model serial is passed through `OtaConfigResolver.resolveRequestModel(serial, version)` before serialization. The response model's exact field names are defined in `cm.C2271k1`; its nested `download_address` is the URL for a separate GET. This is a dynamic URL supplied by the server, not a hard-coded firmware host.
+
 ## 8. Manifest permissions and privacy implications
 
 The decoded manifest declares permissions for:
