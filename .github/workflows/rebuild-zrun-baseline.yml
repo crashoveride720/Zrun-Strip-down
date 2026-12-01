@@ -7,16 +7,22 @@ on:
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
       - "docs/rebuild-strategy.md"
+      - "scripts/strip_ads.py"
   pull_request:
     branches:
       - main
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
       - "docs/rebuild-strategy.md"
+      - "scripts/strip_ads.py"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: zrun-rebuild-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   rebuild:
@@ -46,8 +52,6 @@ jobs:
           EOF
           chmod +x /usr/local/bin/apktool
           apktool --version
-          sudo apt-get update
-          sudo apt-get install -y curl jq
 
       - name: Install Android SDK build tools
         shell: bash
