@@ -46,14 +46,13 @@ def patch_application(root: Path) -> None:
     src = p.read_text()
     m = get_method(src, 'onCreate')
     body = src[m.start():m.end()]
-    # Remove only the feature-gated AdMob init + MyApp$g lifecycle callback
-    # registration. The preceding MyApp$f callback and subsequent privacy,
-    # app service, and account initialization remain unchanged.
-    start = body.find('    const-string v0, "google"')
-    end = body.find(':cond_1', start)
-    if start < 0 or end < 0:
-        raise SystemExit('Could not locate the exact MyApp onCreate AdMob registration block')
-    body = body[:start] + body[end:]
+    # Keep the original branch and label structure byte-for-byte valid.
+    # Force the existing feature-gate branch to skip the AdMob initialization
+    # and MyApp$g lifecycle callback registration block.
+    gate = '    if-eqz v0, :cond_1'
+    if body.count(gate) != 1:
+        raise SystemExit(f'Expected one MyApp AdMob gate instruction, found {body.count(gate)}')
+    body = body.replace(gate, '    goto :cond_1', 1)
     src = src[:m.start()] + body + src[m.end():]
     p.write_text(src)
 
