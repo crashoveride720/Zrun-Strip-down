@@ -8,13 +8,6 @@ on:
       - ".github/workflows/rebuild-zrun-baseline.yml"
       - "docs/rebuild-strategy.md"
       - "scripts/strip_ads.py"
-  pull_request:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/rebuild-zrun-baseline.yml"
-      - "docs/rebuild-strategy.md"
-      - "scripts/strip_ads.py"
   workflow_dispatch:
 
 permissions:
