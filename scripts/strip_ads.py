@@ -25,7 +25,7 @@ def one_file(root: Path, predicate, label: str) -> Path:
 def replace_method(path: Path, method_name: str, body_factory) -> None:
     source = path.read_text(errors="replace")
     pattern = re.compile(
-        rf"(?ms)^\.method[^\n]*\\b{re.escape(method_name)}\\(\\)V[^\n]*\n.*?^\.end method\s*"
+        rf"(?ms)^\.method[^\n]*\b{re.escape(method_name)}\(\)V[^\n]*\n.*?^\.end method\s*"
     )
     matches = list(pattern.finditer(source))
     if len(matches) != 1:
