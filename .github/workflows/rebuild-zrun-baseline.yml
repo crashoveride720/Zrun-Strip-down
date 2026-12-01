@@ -37,13 +37,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y apktool curl jq
 
-      - name: Set up Android SDK build tools
-        uses: android-actions/setup-android@v3
-
-      - name: Install latest Android build tools
+      - name: Install Android SDK build tools
+        shell: bash
         run: |
-          sdkmanager "platform-tools" "build-tools;36.0.0"
-          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort | tail -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platform-tools" "build-tools;35.0.0"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
 
       - name: Download and verify original ZRun APK
         shell: bash
