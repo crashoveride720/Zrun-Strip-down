@@ -35,7 +35,7 @@ def replace_method(path: Path, method_name: str, body_factory) -> None:
     if not class_match:
         raise SystemExit(f"{path}: cannot determine Smali class descriptor")
     descriptor = class_match.group(1)
-    replacement = body_factory(descriptor)
+    replacement = body_factory(descriptor, method_name)
     path.write_text(source[:match.start()] + replacement + source[match.end():])
 
 
@@ -48,16 +48,18 @@ def disable_splash_ads(root: Path) -> str:
         "WelcomeActivity",
     )
 
-    def splash_body(descriptor: str) -> str:
+    def navigation_body(descriptor: str, method_name: str) -> str:
         return (
-            ".method public final m67155V()V\n"
+            f".method public final {method_name}()V\n"
             "    .locals 0\n"
             f"    invoke-virtual {{p0}}, {descriptor}->m67159Z()V\n"
             "    return-void\n"
             ".end method\n"
         )
 
-    replace_method(welcome, "m67155V", splash_body)
+    # Bypass both the consent-info request and the subsequent ad-loading path.
+    replace_method(welcome, "m67160a0", navigation_body)
+    replace_method(welcome, "m67155V", navigation_body)
 
     # MyApp.onCreate conditionally initializes AdMob and registers the
     # app-open-ad lifecycle callback when the zrun/google feature flag is true.
