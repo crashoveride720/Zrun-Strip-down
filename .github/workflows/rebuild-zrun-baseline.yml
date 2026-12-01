@@ -1,4 +1,4 @@
-name: Rebuild original ZRun baseline
+name: Rebuild and strip original ZRun
 
 on:
   push:
