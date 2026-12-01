@@ -78,6 +78,32 @@ jobs:
       - name: Decode original APK with Apktool
         run: apktool d --force work/original.apk --output work/zrun-decoded
 
+      - name: Inspect decoded startup Smali
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== Startup class files ==="
+          find work/zrun-decoded/smali* -type f -name '*.smali' \
+            | grep -E 'WelcomeActivity|MyApp' || true
+          echo "=== Ad and consent references ==="
+          grep -R -n -E 'ConsentInfo|AppOpenAd|m67155V|m67160a0|m93891Y|admob_open_id|C2238b' \
+            work/zrun-decoded/smali* | head -n 250 || true
+          mkdir -p work/startup-smali-inspect
+          find work/zrun-decoded/smali* -type f -name '*WelcomeActivity*.smali' -o -name '*MyApp*.smali' \
+            | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
+          grep -RIl -E 'ConsentInfo|AppOpenAd|admob_open_id|C2238b' work/zrun-decoded/smali* \
+            | head -n 80 \
+            | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
+          zip -qr work/startup-smali-inspect.zip work/startup-smali-inspect
+
+      - name: Upload startup Smali inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: zrun-startup-smali-inspection
+          path: work/startup-smali-inspect.zip
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Rebuild unmodified baseline APK
         run: apktool b work/zrun-decoded --output work/zrun-baseline-unsigned.apk
 
