@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/navi_dimens_12dp" android:textStyle="bold" android:textColor="#ff5d6373" android:id="@id/subTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="喊小度小度，试试说" />
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textStyle="bold" android:textColor="#ff11141a" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/navi_dimens_8dp" android:text="语音指令推荐" />
+</LinearLayout>

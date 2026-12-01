@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/bn_rg_bottombar_setting_page_ly" android:background="@color/nsdk_rg_transparent" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <FrameLayout android:id="@id/bn_rg_bottom_shadow" android:background="@drawable/nsdk_rg_bottom_bar_btn_shadow" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_land_bottom_status_view_height" />
+        <FrameLayout android:id="@id/bn_rg_bottombar_container" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_bottom_bar_new_height" android:layout_centerHorizontal="true" />
+        <View android:id="@id/bn_rg_setting_page_bg_view" android:background="@color/bnav_rg_bottom_settings_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="-1.0dip" android:layout_below="@id/bn_rg_bottombar_container" />
+        <FrameLayout android:id="@id/bnav_rg_bottom_btn_collect_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_bottom_btn_collect_view_height" android:layout_below="@id/bn_rg_bottombar_container" android:layout_centerHorizontal="true">
+            <FrameLayout android:id="@id/bnav_rg_bottom_btn_collect_view" android:background="@drawable/nsdk_rg_icar_bottom_collect_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <TextView android:background="#121b2245" android:layout_width="fill_parent" android:layout_height="0.5dip" android:paddingHorizontal="@dimen/navi_dimens_11dp" />
+        </FrameLayout>
+    </RelativeLayout>
+    <FrameLayout android:id="@id/bn_rg_setting_page_recycle_container" android:paddingBottom="@dimen/navi_dimens_20dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/nsdk_rg_bottom_bar_new_height" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/bn_rg_bottombar_container">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/bn_rg_setting_page_recycle" android:paddingBottom="@dimen/navi_dimens_20dp" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </FrameLayout>
+</FrameLayout>

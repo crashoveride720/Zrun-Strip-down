@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/label_tag_icon" android:visibility="gone" android:layout_width="11.0dip" android:layout_height="11.0dip" android:scaleType="fitCenter" android:layout_centerVertical="true" android:layout_marginHorizontal="2.0dip" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginEnd="@dimen/navi_dimens_1dp" android:layout_toEndOf="@id/label_tag_icon">
+        <ImageView android:id="@id/label_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginTop="2.5dip" android:layout_marginBottom="1.5dip" android:scaleType="fitCenter" android:layout_marginStart="2.0dip" />
+        <TextView android:id="@id/label_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" style="@style/BNTabLabel" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/label_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:id="@id/label_partA" android:layout_width="wrap_content" android:layout_height="fill_parent" style="@style/BNTabLabel" />
+        <TextView android:id="@id/label_partB" android:layout_width="wrap_content" android:layout_height="fill_parent" style="@style/BNTabLabel" />
+    </LinearLayout>
+</merge>

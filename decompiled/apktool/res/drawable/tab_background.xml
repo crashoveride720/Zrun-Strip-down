@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="#ffff8145"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:startColor="@color/tab_bg" android:endColor="@color/tab_bg" android:angle="0.0" android:type="linear" />
+            <corners android:radius="8.0dip" />
+        </shape>
+    </item>
+</ripple>

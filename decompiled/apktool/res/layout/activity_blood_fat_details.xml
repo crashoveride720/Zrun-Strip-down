@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_blood_fat_details_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.zijun.zrun.ui.view.DatePickerView android:id="@id/date_picker" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <LinearLayout android:id="@id/data_1_ll" android:background="@color/font_color_1" android:paddingTop="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@id/date_picker">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:id="@id/avg_1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <View android:background="@drawable/circle_total_cholesterol" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_avg_totoal_cholesterol" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:id="@id/avg_2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <View android:background="@drawable/circle_avg_triglycerides" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_avg_triglycerides" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/data_2_ll" android:background="@color/font_color_1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="20.0dip" app:layout_constraintTop_toBottomOf="@id/data_1_ll">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:id="@id/avg_3" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <View android:background="@drawable/circle_deep_sleep" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_avg_hdl_cholesterol" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:id="@id/avg_4" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <View android:background="@drawable/circle_light_sleep" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_avg_ldl_cholesterol" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:id="@id/chart_rl" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="20.0dip" android:paddingVertical="30.0dip" app:layout_constraintTop_toBottomOf="@id/data_2_ll">
+                <com.github.mikephil.charting.charts.LineChart android:id="@id/chart_detail_blood_fat" android:layout_width="fill_parent" android:layout_height="250.0dip" />
+            </RelativeLayout>
+            <LinearLayout android:id="@id/linearLayout2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip" app:layout_constraintTop_toBottomOf="@id/chart_rl">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip" android:layout_marginEnd="10.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_min_totoal_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/min_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="10.0dip" android:layout_marginEnd="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_max_totoal_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/max_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/linearLayout4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" app:layout_constraintTop_toBottomOf="@id/linearLayout2">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip" android:layout_marginEnd="10.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_min_triglycerides" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/min_tv_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="10.0dip" android:layout_marginEnd="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_max_triglycerides" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/max_tv_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/linearLayout5" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" app:layout_constraintTop_toBottomOf="@id/linearLayout4">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip" android:layout_marginEnd="10.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_min_hdl_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/min_tv_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="10.0dip" android:layout_marginEnd="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_max_hdl_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/max_tv_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/linearLayout6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" app:layout_constraintTop_toBottomOf="@id/linearLayout5">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip" android:layout_marginEnd="10.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_min_ldl_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/min_tv_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="10.0dip" android:layout_marginEnd="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_fat_max_ldl_cholesterol" android:layout_marginHorizontal="10.0dip" />
+                    <TextView android:textSize="14.0sp" android:id="@id/max_tv_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:id="@id/data_details_entrance" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="20.0dip" android:layout_marginVertical="30.0dip" app:layout_constraintTop_toBottomOf="@id/linearLayout6">
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_data_details" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:id="@id/data_time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:layout_alignParentEnd="true" app:drawableEndCompat="@mipmap/next_level_icon" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/content_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/data_details_entrance">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_title" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="@string/blood_fat_detail_describe" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/reference_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/content_ll">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_fat_detail_describe_title" />
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_fat_totoal_cholesterol" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="&lt;5.20mmol/L" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_fat_triglycerides" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.56~1.70mmol/L" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_fat_hdl_cholesterol" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.03~2.07mmol/L" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_fat_ldl_cholesterol" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="≤3.4mmol/L" />
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/setting_container" android:background="#99000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/setting_bar" android:background="@drawable/wsdk_drawable_bike_btn_bg_normal" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginBottom="4.0dip" android:layout_alignParentBottom="true">
+        <RelativeLayout android:id="@id/line1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_marginBottom="2.0dip" android:layout_alignParentTop="true">
+            <TextView android:textSize="18.0dip" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:text="自动进入雷达" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+            <CheckBox android:id="@id/auto_enter_check" android:background="@drawable/wsdk_checkbox_selector" android:layout_width="52.0dip" android:layout_height="31.0dip" android:layout_marginRight="10.0dip" android:checked="true" android:button="@drawable/transparent" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+        </RelativeLayout>
+        <TextView android:textSize="12.0dip" android:textColor="#ff666666" android:id="@id/line2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginBottom="12.0dip" android:text="开启后智能判断行走状态，自由进入步行雷达" android:layout_below="@id/line1" android:layout_alignParentLeft="true" />
+        <TextView android:textSize="15.0dip" android:textColor="#ffffffff" android:gravity="center" android:orientation="horizontal" android:id="@id/close_btn" android:tag="voiceTag_startNavi" android:background="@drawable/selector_btn_blue" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="5.0dip" android:text="关闭" android:layout_below="@id/line2" />
+    </RelativeLayout>
+</RelativeLayout>

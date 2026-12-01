@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/video_selection_card" android:tag="layout/item_video_dial_0" android:focusable="true" android:clickable="true" android:layout_width="120.0dip" android:layout_height="160.0dip" android:layout_margin="8.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/bg_img" android:layout_width="120.0dip" android:layout_height="160.0dip" android:src="@drawable/ic_video_play" android:contentDescription="@string/video_dial_play_icon_desc" />
+    <ImageView android:layout_gravity="end" android:id="@id/delete_bt" android:padding="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0dip" android:src="@mipmap/video_delete_icon" />
+</FrameLayout>

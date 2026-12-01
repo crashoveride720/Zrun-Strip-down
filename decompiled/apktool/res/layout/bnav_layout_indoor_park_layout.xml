@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/indoor_park_floor_filter_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/nsdk_rg_guide_panel_shadow_left" android:layout_marginBottom="@dimen/navi_dimens_20dp" android:layout_above="@id/indoor_park_bottombar_container" />
+    <ImageView android:id="@id/bnav_rg_baidu_map_logo" android:visibility="visible" android:layout_width="@dimen/navi_dimens_46dp" android:layout_height="@dimen/navi_dimens_16dp" android:layout_marginLeft="@dimen/nsdk_rg_control_panel_btn_height_new" android:layout_marginBottom="@dimen/navi_dimens_90dp" android:src="@drawable/nsdk_baidu_map_logo" android:layout_alignParentBottom="true" />
+    <FrameLayout android:id="@id/indoor_park_bottombar_container" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_100dp" android:layout_alignParentBottom="true" />
+</RelativeLayout>

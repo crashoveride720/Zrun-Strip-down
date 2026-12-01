@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_ai_dial_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/font_color_black" android:id="@id/history_tv" android:padding="15.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="历史记录" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/history_rv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="100.0dip" android:layout_marginHorizontal="10.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/history_tv" />
+    <LinearLayout android:id="@id/tip_ll" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@id/history_rv">
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/font_color_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI风格" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/gray_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="选择一种风格生成AI表盘" android:layout_marginStart="5.0dip" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="10.0dip" app:layout_constraintTop_toBottomOf="@id/tip_ll" />
+</androidx.constraintlayout.widget.ConstraintLayout>

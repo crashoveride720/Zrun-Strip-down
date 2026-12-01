@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_video_edit_0" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" layout="@layout/activity_toolbar" />
+    <TextView android:textSize="16.0sp" android:textColor="@android:color/white" android:id="@id/duration_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:01" android:layout_marginEnd="16.0dip" app:layout_constraintBottom_toBottomOf="@id/toolbar" app:layout_constraintEnd_toEndOf="@id/toolbar" app:layout_constraintTop_toTopOf="@id/toolbar" />
+    <FrameLayout android:id="@id/video_preview_container" android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_marginBottom="16.0dip" app:layout_constraintBottom_toTopOf="@id/bottom_control_panel" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <com.zijun.zrun.ui.video.edit.widget.ScalableVideoContainer android:id="@id/scalable_video_container" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <VideoView android:layout_gravity="center" android:id="@id/video_view" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </com.zijun.zrun.ui.video.edit.widget.ScalableVideoContainer>
+        <com.zijun.zrun.ui.video.edit.widget.CircleReferenceOverlay android:id="@id/circle_reference_overlay" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/loading_progress" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/bottom_control_panel" android:background="#cc000000" android:padding="16.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <TextView android:textSize="12.0sp" android:textColor="@android:color/white" android:layout_gravity="center_horizontal" android:id="@id/time_range_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="@string/video_edit_time_range" />
+        <com.zijun.zrun.ui.video.edit.widget.VideoTimelineView android:id="@id/video_timeline_view" android:layout_width="fill_parent" android:layout_height="80.0dip" android:layout_marginBottom="16.0dip" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="16.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/btn_cancel" android:background="?selectableItemBackground" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/common_cancel" android:layout_weight="1.0" />
+            <ImageButton android:id="@id/btn_play" android:background="@null" android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@android:drawable/ic_media_play" android:scaleType="fitCenter" android:contentDescription="@string/video_edit_btn_preview" android:layout_marginHorizontal="16.0dip" />
+            <TextView android:textSize="16.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/btn_confirm" android:background="?selectableItemBackground" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/video_edit_btn_confirm" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

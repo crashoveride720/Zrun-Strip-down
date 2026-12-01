@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/wsdk_light_pop_bg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/node" android:layout_width="11.0dip" android:layout_height="11.0dip" android:src="@drawable/wsdk_light_nav_node" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
+    <ImageView android:id="@id/turn_iv" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="9.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="4.0dip" android:layout_toRightOf="@id/node" />
+    <TextView android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/turn_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:layout_marginRight="9.0dip" android:text="" android:layout_toRightOf="@id/turn_iv" />
+</RelativeLayout>

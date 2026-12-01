@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="nsdk_rg_icar_green_desc_text_size">@dimen/navi_dimens_14dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_divide_margin_bottom">@dimen/navi_dimens_9dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_divide_margin_left">@dimen/navi_dimens_14dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_divide_margin_right">@dimen/navi_dimens_14dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_divide_margin_top">@dimen/navi_dimens_8dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_label_size">@dimen/navi_dimens_16dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_light_tip_size">@dimen/navi_dimens_16dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_num_big_size">@dimen/navi_dimens_25dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_num_margin_left">@dimen/navi_dimens_3dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_num_margin_top">@dimen/navi_dimens_8dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_num_small_size">@dimen/navi_dimens_20dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_range_margin_top">@dimen/navi_dimens_9dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_bg_height">@dimen/navi_dimens_250dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_bg_width">@dimen/navi_dimens_86dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_margin_left">@dimen/navi_dimens_5dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_margin_right">@dimen/navi_dimens_5dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_margin_top">@dimen/navi_dimens_4dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_speed_view_height">@dimen/navi_dimens_76dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_text_size">@dimen/navi_dimens_32dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_top_speed_size">@dimen/navi_dimens_85dp</item>
+    <item type="dimen" name="nsdk_rg_icar_green_traffic_num_size">@dimen/navi_dimens_32dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_average_margin_top">@dimen/navi_dimens_8dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_content_padding_top">@dimen/navi_dimens_6dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_desc_text_margin_top">@dimen/navi_dimens_6dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_desc_text_size">@dimen/navi_dimens_14dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_divide_margin_bottom">@dimen/navi_dimens_14dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_divide_margin_top">@dimen/navi_dimens_12dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_divide_width">@dimen/navi_dimens_56dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_remain_dis_padding_bottom">@dimen/navi_dimens_20dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_speed_bg_height">@dimen/navi_dimens_307dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_speed_bg_width">@dimen/navi_dimens_86dp</item>
+    <item type="dimen" name="nsdk_rg_icar_interval_text_size">@dimen/navi_dimens_34dp</item>
+    <item type="dimen" name="nsdk_rg_icar_level_height">@dimen/navi_dimens_16dp</item>
+    <item type="dimen" name="nsdk_rg_icar_level_width">@dimen/navi_dimens_44dp</item>
+    <item type="dimen" name="nsdk_rg_icar_speed_inner_view_size">@dimen/navi_dimens_70dp</item>
+    <item type="dimen" name="nsdk_rg_icar_speed_out_view_size">@dimen/navi_dimens_74dp</item>
+    <item type="dimen" name="nsdk_rg_icar_speed_text_size">@dimen/navi_dimens_34dp</item>
+    <dimen name="nsdk_rg_icar_speed_unit_text_margin_top">-10.0dip</dimen>
+    <item type="dimen" name="nsdk_rg_icar_speed_unit_text_size">@dimen/navi_dimens_13dp</item>
+    <item type="dimen" name="nsdk_rg_icar_speed_view_size">@dimen/navi_dimens_86dp</item>
+</resources>

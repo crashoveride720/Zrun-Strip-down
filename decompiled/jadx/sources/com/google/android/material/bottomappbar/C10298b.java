@@ -1,0 +1,146 @@
+package com.google.android.material.bottomappbar;
+
+import ag.C0213g;
+import ag.C0220n;
+import com.zijun.voicelib.llm.LlmConfig;
+import p490n6.C16412h0;
+
+/* JADX INFO: renamed from: com.google.android.material.bottomappbar.b */
+/* JADX INFO: loaded from: classes4.dex */
+public class C10298b extends C0213g implements Cloneable {
+
+    /* JADX INFO: renamed from: a */
+    public float f62426a;
+
+    /* JADX INFO: renamed from: b */
+    public float f62427b;
+
+    /* JADX INFO: renamed from: c */
+    public float f62428c;
+
+    /* JADX INFO: renamed from: d */
+    public float f62429d;
+
+    /* JADX INFO: renamed from: e */
+    public float f62430e;
+
+    /* JADX INFO: renamed from: f */
+    public float f62431f;
+
+    @Override // ag.C0213g
+    /* JADX INFO: renamed from: b */
+    public void mo933b(float f10, float f11, float f12, C0220n c0220n) {
+        float f13;
+        float f14;
+        float f15 = this.f62428c;
+        if (f15 == LlmConfig.TEMPERATURE_MIN) {
+            c0220n.m1092m(f10, LlmConfig.TEMPERATURE_MIN);
+            return;
+        }
+        float f16 = ((this.f62427b * 2.0f) + f15) / 2.0f;
+        float f17 = f12 * this.f62426a;
+        float f18 = f11 + this.f62430e;
+        float f19 = (this.f62429d * f12) + ((1.0f - f12) * f16);
+        if (f19 / f16 >= 1.0f) {
+            c0220n.m1092m(f10, LlmConfig.TEMPERATURE_MIN);
+            return;
+        }
+        float f20 = this.f62431f;
+        float f21 = f20 * f12;
+        boolean z10 = f20 == -1.0f || Math.abs((f20 * 2.0f) - f15) < 0.1f;
+        if (z10) {
+            f13 = f19;
+            f14 = 0.0f;
+        } else {
+            f14 = 1.75f;
+            f13 = 0.0f;
+        }
+        float f22 = f16 + f17;
+        float f23 = f13 + f17;
+        float fSqrt = (float) Math.sqrt((f22 * f22) - (f23 * f23));
+        float f24 = f18 - fSqrt;
+        float f25 = f18 + fSqrt;
+        float degrees = (float) Math.toDegrees(Math.atan(fSqrt / f23));
+        float f26 = (90.0f - degrees) + f14;
+        c0220n.m1092m(f24, LlmConfig.TEMPERATURE_MIN);
+        float f27 = f24 - f17;
+        float f28 = f24 + f17;
+        float f29 = f17 * 2.0f;
+        c0220n.m1080a(f27, LlmConfig.TEMPERATURE_MIN, f28, f29, 270.0f, degrees);
+        if (z10) {
+            c0220n.m1080a(f18 - f16, (-f16) - f13, f18 + f16, f16 - f13, 180.0f - f26, (f26 * 2.0f) - 180.0f);
+        } else {
+            float f30 = this.f62427b;
+            float f31 = f21 * 2.0f;
+            float f32 = f30 + f31;
+            float f33 = f18 - f16;
+            c0220n.m1080a(f33, -(f21 + f30), f32 + f33, f30 + f21, 180.0f - f26, ((f26 * 2.0f) - 180.0f) / 2.0f);
+            float f34 = f18 + f16;
+            float f35 = this.f62427b;
+            c0220n.m1092m(f34 - ((f35 / 2.0f) + f21), f35 + f21);
+            float f36 = this.f62427b;
+            c0220n.m1080a(f34 - (f31 + f36), -(f21 + f36), f34, f36 + f21, 90.0f, f26 - 90.0f);
+        }
+        c0220n.m1080a(f25 - f17, LlmConfig.TEMPERATURE_MIN, f25 + f17, f29, 270.0f - degrees, degrees);
+        c0220n.m1092m(f10, LlmConfig.TEMPERATURE_MIN);
+    }
+
+    /* JADX INFO: renamed from: c */
+    public float m59788c() {
+        return this.f62429d;
+    }
+
+    /* JADX INFO: renamed from: d */
+    public float m59789d() {
+        return this.f62431f;
+    }
+
+    /* JADX INFO: renamed from: f */
+    public float m59790f() {
+        return this.f62427b;
+    }
+
+    /* JADX INFO: renamed from: g */
+    public float m59791g() {
+        return this.f62426a;
+    }
+
+    /* JADX INFO: renamed from: h */
+    public float m59792h() {
+        return this.f62428c;
+    }
+
+    /* JADX INFO: renamed from: i */
+    public void m59793i(float f10) {
+        if (f10 >= LlmConfig.TEMPERATURE_MIN) {
+            this.f62429d = f10;
+        } else {
+            C16412h0.m82600a("cradleVerticalOffset must be positive.");
+        }
+    }
+
+    /* JADX INFO: renamed from: j */
+    public void m59794j(float f10) {
+        this.f62431f = f10;
+    }
+
+    /* JADX INFO: renamed from: k */
+    public void m59795k(float f10) {
+        this.f62427b = f10;
+    }
+
+    /* JADX INFO: renamed from: l */
+    public void m59796l(float f10) {
+        this.f62426a = f10;
+    }
+
+    /* JADX INFO: renamed from: m */
+    public void m59797m(float f10) {
+        this.f62428c = f10;
+    }
+
+    /* JADX INFO: renamed from: n */
+    public void m59798n(float f10) {
+        this.f62430e = f10;
+    }
+}

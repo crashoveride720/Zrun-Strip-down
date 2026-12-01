@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0dip" android:textColor="#ff11141a" android:id="@id/tv_pp_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="通行证绑定" android:layout_centerVertical="true" />
+    <TextView android:textSize="12.0dip" android:textColor="#ff878d99" android:ellipsize="middle" android:gravity="right" android:id="@id/tv_pp_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_centerVertical="true" android:layout_marginStart="10.0dip" android:layout_marginEnd="6.0dip" android:layout_toStartOf="@id/tv_pp_status" android:layout_toEndOf="@id/tv_pp_title" />
+    <TextView android:textSize="13.0dip" android:gravity="center" android:id="@id/tv_pp_status" android:visibility="gone" android:layout_width="48.0dip" android:layout_height="18.0dip" android:text="生效中" android:layout_centerVertical="true" android:layout_marginEnd="3.0dip" android:layout_toStartOf="@id/iv_arrow" />
+    <ImageView android:id="@id/iv_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/nsdk_drawable_common_ic_limit_right_arrow" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+</merge>

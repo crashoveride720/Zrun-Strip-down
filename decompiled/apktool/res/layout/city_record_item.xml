@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="19.0dip" android:paddingTop="20.0dip" android:paddingRight="19.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aandroid="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="21.0sp" android:textColor="#ff333333" android:ellipsize="end" android:id="@id/city_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="济南市" android:maxLines="1" android:fontFamily="HwChinese-medium" />
+    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.5dip">
+        <LinearLayout android:gravity="center" android:id="@id/stytle_view" android:background="@drawable/bnav_bg_traffic_record_stytle" android:padding="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/type_icon" android:layout_width="11.0dip" android:layout_height="11.0dip" android:layout_marginLeft="2.0dip" android:src="@drawable/bnav_traffic_record_guanfangsq" />
+            <TextView android:textSize="10.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/record_stytle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:text="官方授权" android:maxLines="1" />
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textColor="#ff666666" android:gravity="right" android:id="@id/record_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="未备案" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

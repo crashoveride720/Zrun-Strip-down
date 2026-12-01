@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="13.0dip" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/node_tv" android:background="@drawable/wsdk_walk_node_gray_bg" android:paddingLeft="2.0dip" android:paddingRight="2.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="" android:layout_centerHorizontal="true" />
+    <ImageView android:layout_gravity="center" android:id="@id/node_iv" android:visibility="visible" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+</LinearLayout>

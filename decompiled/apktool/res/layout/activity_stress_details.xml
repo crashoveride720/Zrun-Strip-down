@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_stress_details_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.zijun.zrun.ui.view.DatePickerView android:id="@id/date_picker" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/stress_value_layout" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip" app:layout_constraintTop_toBottomOf="@id/date_picker">
+                <TextView android:textSize="14.0sp" android:textColor="@color/gray_3" android:id="@id/stress_time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/stress_value_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="91" />
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:id="@id/chart_rl" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="20.0dip" android:paddingVertical="30.0dip" app:layout_constraintTop_toBottomOf="@id/stress_value_layout">
+                <com.github.mikephil.charting.charts.LineChart android:id="@id/chart_detail_stress" android:layout_width="fill_parent" android:layout_height="250.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/data_details_entrance" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/chart_rl">
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_data_details" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:id="@id/data_time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:layout_alignParentEnd="true" app:drawableEndCompat="@mipmap/next_level_icon" />
+            </RelativeLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/stress_level_layout" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/data_details_entrance">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="8.0dip">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/stress_level_relaxed" android:layout_weight="1.0" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1-29" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="8.0dip">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/stress_level_normal" android:layout_weight="1.0" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="30-59" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="8.0dip">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/stress_level_medium" android:layout_weight="1.0" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60-79" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="8.0dip">
+                    <TextView android:textSize="16.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/stress_level_high" android:layout_weight="1.0" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="80-99" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/stress_info_layout" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="30.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/stress_level_layout">
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/stress_detail_describe_title" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/stress_detail_describe" android:lineSpacingExtra="4.0dip" />
+            </LinearLayout>
+            <Button android:id="@id/measure_bt" android:background="@drawable/button_red_gradient_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="50.0dip" android:layout_marginTop="20.0dip" android:layout_marginBottom="20.0dip" android:text="@string/common_start_measure" android:layout_marginHorizontal="50.0dip" app:backgroundTint="@null" app:layout_constraintTop_toBottomOf="@id/stress_info_layout" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

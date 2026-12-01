@@ -1,0 +1,141 @@
+package p671v2;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.net.Uri;
+import com.jieli.jl_rcsp.constant.WatchConstant;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import p631t2.C18598a;
+import p631t2.C18643w0;
+
+/* JADX INFO: renamed from: v2.a */
+/* JADX INFO: loaded from: classes.dex */
+public final class C19175a extends AbstractC19177b {
+
+    /* JADX INFO: renamed from: e */
+    public final AssetManager f96980e;
+
+    /* JADX INFO: renamed from: f */
+    public Uri f96981f;
+
+    /* JADX INFO: renamed from: g */
+    public InputStream f96982g;
+
+    /* JADX INFO: renamed from: h */
+    public long f96983h;
+
+    /* JADX INFO: renamed from: i */
+    public boolean f96984i;
+
+    /* JADX INFO: renamed from: v2.a$a */
+    public static final class a extends C19186j {
+        public a(Throwable th2, int i10) {
+            super(th2, i10);
+        }
+    }
+
+    public C19175a(Context context) {
+        super(false);
+        this.f96980e = context.getAssets();
+    }
+
+    @Override // p671v2.InterfaceC19182f
+    public void close() throws a {
+        this.f96981f = null;
+        try {
+            try {
+                InputStream inputStream = this.f96982g;
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+                this.f96982g = null;
+                if (this.f96984i) {
+                    this.f96984i = false;
+                    m92675p();
+                }
+            } catch (IOException e10) {
+                throw new a(e10, 2000);
+            }
+        } catch (Throwable th2) {
+            this.f96982g = null;
+            if (this.f96984i) {
+                this.f96984i = false;
+                m92675p();
+            }
+            throw th2;
+        }
+    }
+
+    @Override // p671v2.InterfaceC19182f
+    public Uri getUri() {
+        return this.f96981f;
+    }
+
+    @Override // p671v2.InterfaceC19182f
+    /* JADX INFO: renamed from: l */
+    public long mo72531l(C19189m c19189m) throws a {
+        try {
+            Uri uri = c19189m.f97022a;
+            this.f96981f = uri;
+            String strSubstring = (String) C18598a.m90016e(uri.getPath());
+            if (strSubstring.startsWith("/android_asset/")) {
+                strSubstring = strSubstring.substring(15);
+            } else if (strSubstring.startsWith(WatchConstant.FAT_FS_ROOT)) {
+                strSubstring = strSubstring.substring(1);
+            }
+            m92676q(c19189m);
+            InputStream inputStreamOpen = this.f96980e.open(strSubstring, 1);
+            this.f96982g = inputStreamOpen;
+            if (inputStreamOpen.skip(c19189m.f97028g) < c19189m.f97028g) {
+                throw new a(null, 2008);
+            }
+            long j10 = c19189m.f97029h;
+            if (j10 != -1) {
+                this.f96983h = j10;
+            } else {
+                long jAvailable = this.f96982g.available();
+                this.f96983h = jAvailable;
+                if (jAvailable == 2147483647L) {
+                    this.f96983h = -1L;
+                }
+            }
+            this.f96984i = true;
+            m92677r(c19189m);
+            return this.f96983h;
+        } catch (a e10) {
+            throw e10;
+        } catch (IOException e11) {
+            throw new a(e11, e11 instanceof FileNotFoundException ? 2005 : 2000);
+        }
+    }
+
+    @Override // p567q2.InterfaceC17566j
+    public int read(byte[] bArr, int i10, int i11) throws a {
+        if (i11 == 0) {
+            return 0;
+        }
+        long j10 = this.f96983h;
+        if (j10 == 0) {
+            return -1;
+        }
+        if (j10 != -1) {
+            try {
+                i11 = (int) Math.min(j10, i11);
+            } catch (IOException e10) {
+                throw new a(e10, 2000);
+            }
+        }
+        int i12 = ((InputStream) C18643w0.m90423h(this.f96982g)).read(bArr, i10, i11);
+        if (i12 == -1) {
+            return -1;
+        }
+        long j11 = this.f96983h;
+        if (j11 != -1) {
+            this.f96983h = j11 - ((long) i12);
+        }
+        m92674o(i12);
+        return i12;
+    }
+}

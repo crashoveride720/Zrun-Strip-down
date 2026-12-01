@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="14.0dip" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="11.0dip" android:textColor="#ff666666" android:id="@id/time_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="29分" android:maxLines="2" />
+    <TextView android:id="@id/eta_tag_tx" android:background="@drawable/nsdk_drawable_rr_eta_tangle_shape" android:layout_width="18.0dip" android:layout_height="wrap_content" android:layout_marginTop="7.5dip" android:layout_marginBottom="7.5dip" />
+    <TextView android:textSize="12.0dip" android:textColor="#ff666666" android:id="@id/date_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/bn_rg_land_setting_title" android:background="@drawable/rg_bg_land_setting_title" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingHorizontal="@dimen/nsdk_rg_setting_page_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:gravity="center" android:layout_width="@dimen/navi_dimens_24dp" android:layout_height="@dimen/navi_dimens_24dp" android:src="@drawable/bnav_bottom_new_right_pack" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+    <TextView android:textSize="@dimen/navi_dimens_18dp" android:textStyle="bold" android:textColor="@color/nsdk_cl_text_b_mm_title" android:gravity="center_vertical" android:id="@id/bnav_rg_toolbox_land_setting_title_txt" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="导航设置" android:singleLine="true" android:layout_centerVertical="true" />
+</RelativeLayout>

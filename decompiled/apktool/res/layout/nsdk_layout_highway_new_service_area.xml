@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.baidu.navisdk.module.newguide.widgets.ServiceAreaBaseRelativeLayout android:id="@id/bnavi_hw_service_area_content_layout" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/bnavi_hw_service_area_bottom_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="-5.0dip" android:layout_below="@id/bnavi_hw_service_area_top_layout" />
+    <View android:orientation="vertical" android:id="@id/bnav_hw_service_area_mask" android:background="@drawable/bnav_hw_service_area_blue_mask" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_alignTop="@id/bnavi_hw_service_area_bottom_layout" android:layout_alignBottom="@id/bnavi_hw_service_area_bottom_layout" />
+    <LinearLayout android:orientation="vertical" android:id="@id/bnavi_hw_service_area_top_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+</com.baidu.navisdk.module.newguide.widgets.ServiceAreaBaseRelativeLayout>

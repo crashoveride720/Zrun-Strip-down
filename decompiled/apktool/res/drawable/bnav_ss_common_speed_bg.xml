@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#01000000" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_1dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_1dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_1dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_1dp">
+        <shape android:shape="oval">
+            <solid android:color="#03000000" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_2dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_2dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_2dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_2dp">
+        <shape android:shape="oval">
+            <solid android:color="#05000000" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_3dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_3dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_3dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_3dp">
+        <shape android:shape="oval">
+            <solid android:color="#07000000" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_4dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_4dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_4dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_4dp">
+        <shape android:shape="oval">
+            <solid android:color="#08000000" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_5dp">
+        <shape android:shape="oval">
+            <gradient android:startColor="#f2ffffff" android:endColor="#ffffffff" android:angle="270.0" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_5dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_5dp">
+        <shape android:shape="oval">
+            <gradient android:startColor="#b3ffffff" android:endColor="#00ffffff" android:angle="270.0" />
+        </shape>
+    </item>
+    <item android:left="@dimen/nsdk_rg_ss_navi_dimens_6dp" android:top="@dimen/nsdk_rg_ss_navi_dimens_6dp" android:right="@dimen/nsdk_rg_ss_navi_dimens_6dp" android:bottom="@dimen/nsdk_rg_ss_navi_dimens_6dp">
+        <shape android:shape="oval">
+            <gradient android:startColor="#e6ffffff" android:endColor="#fff7faff" android:angle="270.0" />
+        </shape>
+    </item>
+</layer-list>

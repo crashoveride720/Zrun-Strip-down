@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/bnav_dest_rec_it_left_drawable" android:layout_width="@dimen/navi_dimens_13dp" android:layout_height="@dimen/navi_dimens_13dp" android:src="@drawable/nsdk_drawable_charge_white_icon" android:scaleType="fitCenter" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/navi_dimens_13dp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/bnav_dest_rec_element_big_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="@dimen/navi_dimens_2dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/bnav_dest_rec_it_left_drawable" />
+    <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/navi_dimens_12dp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/bnav_dest_rec_element_small_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="@dimen/navi_dimens_1dp" app:layout_constraintBaseline_toBaselineOf="@id/bnav_dest_rec_element_big_text" app:layout_constraintStart_toEndOf="@id/bnav_dest_rec_element_big_text" />
+</merge>

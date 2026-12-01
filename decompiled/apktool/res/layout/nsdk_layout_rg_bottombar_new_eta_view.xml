@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/bnav_rg_new_rec_parking_ll" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" layout="@layout/nsdk_layout_rg_bottombar_new_rec_parking" />
+    <RelativeLayout android:id="@id/bnav_rg_new_eta_time_ll" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <include android:id="@id/bnav_rg_toolbox_time_and_dist_ly" android:layout_width="fill_parent" android:layout_height="wrap_content" layout="@layout/bnav_layout_rg_bottombar_destination_eta" />
+        <ViewStub android:id="@id/bnav_rg_toolbox_via_time_dist_ly_stub" android:layout="@layout/bnav_layout_rg_bottombar_via_eta" android:inflatedId="@id/bnav_rg_toolbox_via_time_and_dist_ly" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/bnav_rg_bmbar_driving_info_ly_stub" android:visibility="gone" android:layout="@layout/bnav_layout_rg_bottombar_driving_distance_time" android:inflatedId="@id/bnav_rg_bmbar_driving_info_ly" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </RelativeLayout>
+</RelativeLayout>

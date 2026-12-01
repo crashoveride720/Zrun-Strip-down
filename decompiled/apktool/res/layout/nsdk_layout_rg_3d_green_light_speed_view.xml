@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:gravity="center" android:orientation="vertical" android:background="@drawable/bnav_green_light_speed_bg" android:layout_width="@dimen/nsdk_rg_ace_3d_green_light_speed_width" android:layout_height="@dimen/nsdk_rg_ace_3d_green_light_speed_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/navi_dimens_21dp" android:textColor="@color/nsdk_rg_ace_green_traffic_speed_color" android:id="@id/green_light_speed_range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minLines="1" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="@dimen/navi_dimens_11dp" android:textStyle="bold" android:textColor="@color/nsdk_rg_ace_green_traffic_speed_color" android:id="@id/green_light_speed_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="绿波车速" android:minLines="1" android:includeFontPadding="false" android:layout_below="@id/green_light_speed_range" />
+    <View android:id="@id/divide_line" android:background="@color/nsdk_rg_ace_green_traffic_speed_divide" android:layout_width="@dimen/navi_dimens_48dp" android:layout_height="0.5px" android:layout_marginTop="@dimen/navi_dimens_9dp" android:layout_marginBottom="@dimen/navi_dimens_4dp" />
+    <LinearLayout android:gravity="center_vertical" android:id="@id/traffic_num_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="@dimen/navi_dimens_11dp" android:layout_height="@dimen/navi_dimens_23dp" android:src="@drawable/ic_trafficlight" android:scaleType="fitCenter" />
+        <TextView android:textSize="@dimen/navi_dimens_27dp" android:textColor="@color/nsdk_rg_ace_green_traffic_speed_color" android:id="@id/traffic_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/navi_dimens_3dp" android:includeFontPadding="false" />
+    </LinearLayout>
+    <TextView android:textSize="@dimen/navi_dimens_11dp" android:textStyle="bold" android:textColor="@color/nsdk_rg_ace_green_traffic_speed_color" android:id="@id/light_num_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-3.0dip" android:minLines="1" />
+</merge>

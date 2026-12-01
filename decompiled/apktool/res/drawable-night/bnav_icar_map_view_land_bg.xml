@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#021b212b" />
+            <corners android:radius="@dimen/navi_dimens_21dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_1dp" android:top="@dimen/navi_dimens_1dp" android:right="@dimen/navi_dimens_1dp" android:bottom="@dimen/navi_dimens_1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#051b212b" />
+            <corners android:radius="@dimen/navi_dimens_20dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_2dp" android:top="@dimen/navi_dimens_2dp" android:right="@dimen/navi_dimens_2dp" android:bottom="@dimen/navi_dimens_2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#081b212b" />
+            <corners android:radius="@dimen/navi_dimens_19dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_3dp" android:top="@dimen/navi_dimens_3dp" android:right="@dimen/navi_dimens_3dp" android:bottom="@dimen/navi_dimens_3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0a1b212b" />
+            <corners android:radius="@dimen/navi_dimens_18dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_4dp" android:top="@dimen/navi_dimens_4dp" android:right="@dimen/navi_dimens_4dp" android:bottom="@dimen/navi_dimens_4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0d1b212b" />
+            <corners android:radius="@dimen/navi_dimens_17dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_5dp" android:top="@dimen/navi_dimens_5dp" android:right="@dimen/navi_dimens_5dp" android:bottom="@dimen/navi_dimens_5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#ff0c0d0d" />
+            <corners android:radius="@dimen/nsdk_carlife_2d_map_land_radius_size" />
+        </shape>
+    </item>
+</layer-list>

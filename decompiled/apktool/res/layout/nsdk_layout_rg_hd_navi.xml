@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="end|bottom|center" android:id="@id/bnav_rg_hd_map_container" android:background="@android:color/transparent" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/bnav_rg_hd_shadow_view" android:background="@drawable/nsdk_rg_hd_view_shadow" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_30dp" />
+    <FrameLayout android:orientation="vertical" android:id="@id/bnav_rg_hd_upper_ui_root_ly" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:layout_gravity="end|center|top" android:id="@id/bnav_rg_hd_close_btn" android:background="@drawable/bnav_ic_hd_multi_close" android:layout_width="@dimen/navi_dimens_36dp" android:layout_height="@dimen/navi_dimens_36dp" android:layout_marginTop="@dimen/navi_dimens_6dp" android:layout_marginRight="@dimen/navi_dimens_6dp" />
+        <com.baidu.navisdk.pronavi.widget.RGImageTextBtn android:layout_gravity="bottom|center|right" android:id="@id/bnav_rg_hd_full_btn" android:layout_width="@dimen/nsdk_rg_control_panel_btn_width_new" android:layout_height="@dimen/nsdk_rg_control_panel_btn_width_new" android:layout_marginBottom="@dimen/navi_dimens_10dp" />
+    </FrameLayout>
+</FrameLayout>

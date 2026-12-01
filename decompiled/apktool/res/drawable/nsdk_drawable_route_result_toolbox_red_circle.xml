@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="5.0dip" />
+    <solid android:color="#ffff523e" />
+    <size android:height="@dimen/navi_dimens_5dp" android:width="@dimen/navi_dimens_5dp" />
+</shape>

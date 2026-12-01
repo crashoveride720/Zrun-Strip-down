@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke android:width="0.5dip" android:color="@color/cruise_bottom_button_stroke" />
+    <solid android:color="@color/cruise_bottom_button_bg" />
+    <corners android:radius="@dimen/navi_dimens_10dp" />
+</shape>

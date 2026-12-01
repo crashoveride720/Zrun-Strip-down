@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/bnav_mapmode_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/bnav_rg_map_content" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/bnav_ar_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ViewStub android:layout_gravity="end|bottom|center" android:id="@id/bnav_rg_hd_map_stub" android:layout="@layout/nsdk_layout_rg_multi_map" android:inflatedId="@id/bnav_rg_hd_map_container" android:layout_width="wrap_content" android:layout_height="fill_parent" />
+    <TextView android:textSize="@dimen/navi_dimens_12dp" android:textColor="@color/bnav_close_hd_map_btn_text_color" android:gravity="center" android:id="@id/bnav_close_hd_map_btn" android:background="@drawable/bnav_close_hd_map_btn_bg" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="关闭车道底图" android:includeFontPadding="false" />
+    <FrameLayout android:id="@id/bnav_rg_touch_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/bnav_fragment_container_mask_layer" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/bnav_fragment_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</FrameLayout>

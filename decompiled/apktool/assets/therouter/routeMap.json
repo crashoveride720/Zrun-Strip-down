@@ -1,0 +1,555 @@
+[
+  {
+    "path": "/app/WebActivity",
+    "className": "com.zijun.zrun.ui.view.WebViewActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/VideoEditActivity",
+    "className": "com.zijun.zrun.ui.video.edit.VideoEditActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/VideoConverterActivity",
+    "className": "com.zijun.zrun.ui.video.VideoConverterActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/UpgradeActivity",
+    "className": "com.zijun.zrun.ui.upgrade.UpgradeActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportTrackListActivity",
+    "className": "com.zijun.zrun.ui.sport.SportTrackListActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportSettingActivity",
+    "className": "com.zijun.zrun.ui.sport.SportSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportRecordsActivity",
+    "className": "com.zijun.zrun.ui.sport.SportRecordsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportRecordDetailsActivity",
+    "className": "com.zijun.zrun.ui.sport.SportRecordDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportActivity",
+    "className": "com.zijun.zrun.ui.sport.SportActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/ScheduleTestActivity",
+    "className": "com.zijun.zrun.ui.schedule.ScheduleTestActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/ScheduleReminderActivity",
+    "className": "com.zijun.zrun.ui.schedule.ScheduleReminderActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/QRCodeScanActivity",
+    "className": "com.zijun.zrun.ui.qrcode.QRCodeScanActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AutoStartGuideActivity",
+    "className": "com.zijun.zrun.ui.permission.AutoStartGuideActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AppPermissionActivity",
+    "className": "com.zijun.zrun.ui.permission.AppPermissionActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/LogSettingActivity",
+    "className": "com.zijun.zrun.ui.mine.log.LogSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/InfoSettingActivity",
+    "className": "com.zijun.zrun.ui.mine.info.InfoSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/FeedbackActivity",
+    "className": "com.zijun.zrun.ui.mine.feedback.FeedbackActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AboutActivity",
+    "className": "com.zijun.zrun.ui.mine.about.AboutActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/HomeBadgeActivity",
+    "className": "com.zijun.zrun.ui.main.badge.HomeBadgeActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AudioActivity",
+    "className": "com.zijun.zrun.ui.main.audio.AudioActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MainActivity",
+    "className": "com.zijun.zrun.ui.main.MainActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/DeviceListActivity",
+    "className": "com.zijun.zrun.ui.main.DeviceListActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MenstruationActivity",
+    "className": "com.zijun.zrun.ui.home.menstrualcycle.MenstruationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/UricAcidDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.UricAcidDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/TempDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.TempDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/StressDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.StressDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/StepDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.StepDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SportDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.SportDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SleepDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.SleepDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MetDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.MetDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/HomeActivity",
+    "className": "com.zijun.zrun.ui.home.HomeActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/HeartRateDetailActivity",
+    "className": "com.zijun.zrun.ui.home.HeartRateDetailActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/DetailsDataActivity",
+    "className": "com.zijun.zrun.ui.home.DetailsDataActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/BloodSugarDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.BloodSugarDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/BloodFatDetailsActivity",
+    "className": "com.zijun.zrun.ui.home.BloodFatDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/BPDetailActivity",
+    "className": "com.zijun.zrun.ui.home.BPDetailActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/BODetailsActivity",
+    "className": "com.zijun.zrun.ui.home.BODetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/WhatsAppRemindActivity",
+    "className": "com.zijun.zrun.ui.device.wechatremind.WhatsAppRemindActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/WeChatRemindActivity",
+    "className": "com.zijun.zrun.ui.device.wechatremind.WeChatRemindActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/TargetStepFragment",
+    "className": "com.zijun.zrun.ui.device.smartRemind.TargetStepFragment",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SmartRemindActivity",
+    "className": "com.zijun.zrun.ui.device.smartRemind.SmartRemindActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/RemindSettingActivity",
+    "className": "com.zijun.zrun.ui.device.smartRemind.RemindSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "app/RecordSummaryActivity",
+    "className": "com.zijun.zrun.ui.device.record.RecordSummaryActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/RecordListActivity",
+    "className": "com.zijun.zrun.ui.device.record.RecordListActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/NotificationActivity",
+    "className": "com.zijun.zrun.ui.device.notification.NotificationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/NavigationActivity",
+    "className": "com.zijun.zrun.ui.device.navigation.NavigationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/LocalMusicActivity",
+    "className": "com.zijun.zrun.ui.device.music.LocalMusicActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MoreSettingActivity",
+    "className": "com.zijun.zrun.ui.device.moreSetting.MoreSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MonitorSettingActivity",
+    "className": "com.zijun.zrun.ui.device.monitor.MonitorSettingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/HealthMonitorActivity",
+    "className": "com.zijun.zrun.ui.device.monitor.HealthMonitorActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/InterpretationHistoryActivity",
+    "className": "com.zijun.zrun.ui.device.interpretation.InterpretationHistoryActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/zrun/InterpretationDetailsActivity",
+    "className": "com.zijun.zrun.ui.device.interpretation.InterpretationDetailsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/InterpretationActivity",
+    "className": "com.zijun.zrun.ui.device.interpretation.InterpretationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/VideoDialActivity",
+    "className": "com.zijun.zrun.ui.device.dial.VideoDialActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MassiveDialMoreActivity",
+    "className": "com.zijun.zrun.ui.device.dial.MassiveDialMoreActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/MassiveDialActivity",
+    "className": "com.zijun.zrun.ui.device.dial.MassiveDialActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/DialDetailActivity",
+    "className": "com.zijun.zrun.ui.device.dial.DialDetailActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CustomDialActivity",
+    "className": "com.zijun.zrun.ui.device.dial.CustomDialActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AiDialActivity",
+    "className": "com.zijun.zrun.ui.device.dial.AiDialActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AiCreationActivity",
+    "className": "com.zijun.zrun.ui.device.dial.AiCreationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/ContactsActivity",
+    "className": "com.zijun.zrun.ui.device.contacts.ContactsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AddContactsActivity",
+    "className": "com.zijun.zrun.ui.device.contacts.AddContactsActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/ConnectActivity",
+    "className": "com.zijun.zrun.ui.device.connect.ConnectActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/WeekRepeatSelectActivity",
+    "className": "com.zijun.zrun.ui.device.common.WeekRepeatSelectActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CardPushActivity",
+    "className": "com.zijun.zrun.ui.device.card.CardPushActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CardListActivity",
+    "className": "com.zijun.zrun.ui.device.card.CardListActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CardActivity",
+    "className": "com.zijun.zrun.ui.device.card.CardActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CameraFastActivity",
+    "className": "com.zijun.zrun.ui.device.camera.CameraFastActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/CameraActivity",
+    "className": "com.zijun.zrun.ui.device.camera.CameraActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AltitudeActivity",
+    "className": "com.zijun.zrun.ui.device.altitude.AltitudeActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AlbumActivity",
+    "className": "com.zijun.zrun.ui.device.album.AlbumActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/SelectRingActivity",
+    "className": "com.zijun.zrun.ui.device.alarmClock.SelectRingActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AlarmClockActivity",
+    "className": "com.zijun.zrun.ui.device.alarmClock.AlarmClockActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AddAlarmClockActivity",
+    "className": "com.zijun.zrun.ui.device.alarmClock.AddAlarmClockActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/AiChatActivity",
+    "className": "com.zijun.zrun.ui.device.aiChat.AiChatActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/WelcomeActivity",
+    "className": "com.zijun.zrun.ui.WelcomeActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/WebViewActivity",
+    "className": "com.zijun.zrun.ui.WebViewActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/app/PrivacyPolicyActivity",
+    "className": "com.zijun.zrun.ui.PrivacyPolicyActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  },
+  {
+    "path": "/baidu/NavigationActivity",
+    "className": "com.zijun.baidu.ui.navigation.NavigationActivity",
+    "action": "",
+    "description": "",
+    "params": {}
+  }
+]

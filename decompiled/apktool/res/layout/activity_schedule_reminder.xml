@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_schedule_reminder_0" android:background="@color/toolbar_color" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toTopOf="@id/bottom_area" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/bottom_area" android:paddingTop="10.0dip" android:paddingBottom="30.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+            <EditText android:textSize="14.0sp" android:textColor="@color/font_color_black" android:textColorHint="@color/gray_3" android:id="@id/et_input" android:background="@drawable/bg_input" android:layout_width="0.0dip" android:layout_height="44.0dip" android:hint="输入日程指令..." android:maxLines="1" android:layout_weight="1.0" android:inputType="text" android:imeOptions="actionSend" android:paddingHorizontal="12.0dip" />
+            <Button android:textSize="14.0sp" android:textColor="@color/white" android:id="@id/btn_send" android:background="@drawable/button_gradient_bg" android:layout_width="wrap_content" android:layout_height="44.0dip" android:text="发送" android:layout_marginStart="8.0dip" android:paddingHorizontal="16.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textColor="@color/gray_3" android:id="@id/hint_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:text="@string/schedule_voice_hint" />
+        <FrameLayout android:id="@id/voice_btn" android:background="@drawable/bg_voice_button" android:layout_width="fill_parent" android:layout_height="56.0dip" android:layout_marginHorizontal="44.0dip">
+            <ImageView android:layout_gravity="center" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/ic_microphone" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

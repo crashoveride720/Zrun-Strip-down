@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="30.0dip" android:paddingRight="30.0dip" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_alignParentTop="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/wsdk_dir_wheel_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="27.0dip" android:layout_marginTop="-7.0dip">
+        <com.baidu.walknavi.widget.dirwheel.CycleScrollView android:id="@id/cycle_scroll_view" android:layout_width="fill_parent" android:layout_height="27.0dip" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/cycle_scroll_end_pop" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:src="@drawable/wsdk_dir_wheel_end_pop" />
+    </FrameLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="0.0dip">
+        <ImageView android:id="@id/left_two_dot" android:background="#10ffffff" android:layout_width="1.0dip" android:layout_height="3.0dip" android:layout_marginRight="65.0dip" android:layout_toLeftOf="@id/left_one_dot" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/left_one_dot" android:background="#80ffffff" android:layout_width="1.0dip" android:layout_height="3.0dip" android:layout_marginRight="65.0dip" android:layout_toLeftOf="@id/mid_dot" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/mid_dot" android:background="#ffffffff" android:layout_width="1.0dip" android:layout_height="3.0dip" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/right_one_dot" android:background="#80ffffff" android:layout_width="1.0dip" android:layout_height="3.0dip" android:layout_marginLeft="65.0dip" android:layout_toRightOf="@id/mid_dot" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/right_two_dot" android:background="#10ffffff" android:layout_width="1.0dip" android:layout_height="3.0dip" android:layout_marginLeft="65.0dip" android:layout_toRightOf="@id/right_one_dot" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="-3.0dip">
+        <ImageView android:background="@drawable/wsdk_dir_wheel_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@id/mid_arrow" android:layout_alignParentLeft="true" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/mid_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" />
+        <ImageView android:background="@drawable/wsdk_dir_wheel_line2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@id/mid_arrow" />
+    </RelativeLayout>
+</LinearLayout>

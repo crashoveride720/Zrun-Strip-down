@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_blood_sugar_details_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.zijun.zrun.ui.view.DatePickerView android:id="@id/date_picker" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <RelativeLayout android:id="@id/chart_rl" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="20.0dip" android:paddingVertical="30.0dip" app:layout_constraintTop_toBottomOf="@id/date_picker">
+                <com.github.mikephil.charting.charts.LineChart android:id="@id/chart_detail_blood_sugar" android:layout_width="fill_parent" android:layout_height="250.0dip" />
+            </RelativeLayout>
+            <LinearLayout android:id="@id/linearLayout2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip" app:layout_constraintTop_toBottomOf="@id/chart_rl">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip" android:layout_marginEnd="10.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_sugar_min_title" />
+                    <TextView android:textSize="14.0sp" android:id="@id/min_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:layout_width="0.0dip" android:layout_height="100.0dip" android:layout_weight="1.0" android:layout_marginStart="10.0dip" android:layout_marginEnd="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="@string/blood_sugar_max_title" />
+                    <TextView android:textSize="14.0sp" android:id="@id/max_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35℃" />
+                </LinearLayout>
+            </LinearLayout>
+            <RelativeLayout android:id="@id/data_details_entrance" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="20.0dip" android:layout_marginVertical="30.0dip" app:layout_constraintTop_toBottomOf="@id/linearLayout2">
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_data_details" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:id="@id/data_time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:layout_alignParentEnd="true" app:drawableEndCompat="@mipmap/next_level_icon" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/content_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/data_details_entrance">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_sugar_title" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="@string/blood_sugar_detail_describe" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/reference_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/content_ll">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="20.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blood_sugar_detail_describe_title" />
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_sugar_empty_belly" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3.92~6.16mmol/L" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/blood_sugar_after_meal" android:layout_weight="1.0" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5.10~7.00mmol/L" />
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

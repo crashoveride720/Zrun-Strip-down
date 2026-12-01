@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_massive_dial_0" android:background="#fff5f5f5" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/tab_container" android:background="@drawable/bg_tab_container" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="44.0dip" android:layout_marginTop="16.0dip" android:layout_marginStart="32.0dip" android:layout_marginEnd="32.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:id="@id/tab_massive" android:background="@drawable/selector_tab_left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/massive_dial" android:layout_weight="1.0" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:id="@id/tab_vip" android:background="@drawable/selector_tab_right" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/vip_dial" android:layout_weight="1.0" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/content_container" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toTopOf="@id/adView" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/tab_container">
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smart_refresh_layout" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rv" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/vip_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <FrameLayout android:id="@id/vip_locked_layout" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center" android:id="@id/btn_unlock_vip" android:background="@drawable/bg_unlock_vip_button" android:layout_width="wrap_content" android:layout_height="56.0dip" android:text="@string/unlock_vip_dial" android:paddingStart="48.0dip" android:paddingEnd="48.0dip" />
+            </FrameLayout>
+            <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/vip_refresh_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/vip_rv" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
+    <com.google.android.gms.ads.AdView android:id="@id/adView" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" app:adSize="SMART_BANNER" app:adUnitId="@string/admob_dial_id" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

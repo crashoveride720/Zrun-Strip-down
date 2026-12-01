@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_sport_0" android:background="@color/sport_page_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@id/ll_gps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="52.0dip" android:layout_marginStart="20.0dip" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="14.0sp" android:textColor="@color/white" android:id="@id/tv_gps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GPS" />
+        <View android:id="@id/v_gps_bar1" android:background="#55ffffff" android:layout_width="3.0dip" android:layout_height="5.0dip" android:layout_marginBottom="1.0dip" android:layout_marginStart="4.0dip" />
+        <View android:id="@id/v_gps_bar2" android:background="#55ffffff" android:layout_width="3.0dip" android:layout_height="9.0dip" android:layout_marginBottom="1.0dip" android:layout_marginStart="2.0dip" />
+        <View android:id="@id/v_gps_bar3" android:background="#55ffffff" android:layout_width="3.0dip" android:layout_height="13.0dip" android:layout_marginBottom="1.0dip" android:layout_marginStart="2.0dip" />
+    </LinearLayout>
+    <TextView android:textSize="16.0sp" android:textColor="@color/white" android:id="@id/tv_sport_type" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="52.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <ImageView android:id="@id/btn_setting" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginTop="42.0dip" android:src="@drawable/ic_sport_setting" android:contentDescription="@string/sport_setting_title" android:layout_marginEnd="20.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/ll_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="100.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="88.0sp" android:textColor="@color/white" android:id="@id/tv_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" />
+        <TextView android:textSize="16.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_unit_km" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/ll_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="56.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ll_distance">
+        <TextView android:textSize="40.0sp" android:textColor="@color/white" android:id="@id/tv_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" />
+        <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_duration" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/ll_sub_data" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ll_duration">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="28.0sp" android:textColor="@color/white" android:id="@id/tv_pace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_pace_placeholder" />
+            <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_pace" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="28.0sp" android:textColor="@color/white" android:id="@id/tv_calories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+            <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_calories" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ll_controls" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="56.0dip" app:layout_constraintBottom_toBottomOf="parent">
+        <ImageView android:id="@id/btn_map" android:layout_width="0.0dip" android:layout_height="0.0dip" android:src="@drawable/ic_sport_map" android:contentDescription="@string/sport_title" app:layout_constraintBottom_toBottomOf="@id/btn_pause_resume" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toStartOf="@id/btn_pause_resume" app:layout_constraintHorizontal_chainStyle="spread" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/btn_pause_resume" app:layout_constraintWidth_percent="0.14" />
+        <ImageView android:id="@id/btn_pause_resume" android:layout_width="0.0dip" android:layout_height="0.0dip" android:src="@drawable/ic_sport_start" android:contentDescription="@string/sport_status_paused" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toStartOf="@id/fl_stop" app:layout_constraintStart_toEndOf="@id/btn_map" app:layout_constraintWidth_percent="0.23" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fl_stop" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toStartOf="@id/btn_lock" app:layout_constraintStart_toEndOf="@id/btn_pause_resume" app:layout_constraintWidth_percent="0.27">
+            <com.zijun.zrun.ui.view.CircleProgressView android:id="@id/pb_stop" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <ImageView android:id="@id/btn_stop" android:layout_width="0.0dip" android:layout_height="0.0dip" android:src="@drawable/ic_sport_end" android:contentDescription="@string/sport_long_press_end" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_percent="0.85" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView android:id="@id/btn_lock" android:layout_width="0.0dip" android:layout_height="0.0dip" android:src="@drawable/ic_sport_unlock" android:contentDescription="@string/sport_title" app:layout_constraintBottom_toBottomOf="@id/btn_pause_resume" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/fl_stop" app:layout_constraintTop_toTopOf="@id/btn_pause_resume" app:layout_constraintWidth_percent="0.14" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/ll_long_press_hint" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" app:layout_constraintBottom_toTopOf="@id/fl_stop" app:layout_constraintEnd_toEndOf="@id/fl_stop" app:layout_constraintStart_toStartOf="@id/fl_stop">
+            <TextView android:textSize="12.0sp" android:textColor="@color/font_color_black" android:id="@id/tv_long_press_hint" android:background="@drawable/bg_sport_tooltip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_long_press_end" android:paddingHorizontal="12.0dip" android:paddingVertical="6.0dip" />
+            <ImageView android:layout_width="12.0dip" android:layout_height="7.0dip" android:layout_marginTop="-1.0dip" android:src="@drawable/ic_tooltip_arrow_down" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <FrameLayout android:id="@id/fl_map_overlay" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <FrameLayout android:id="@id/fl_map_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="end|center|top" android:id="@id/btn_close_map" android:background="@drawable/bg_sport_pill" android:layout_width="44.0dip" android:layout_height="44.0dip" android:layout_marginTop="48.0dip" android:text="✕" android:layout_marginEnd="16.0dip" />
+        <ImageView android:layout_gravity="end|bottom|center" android:id="@id/btn_locate" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginBottom="120.0dip" android:src="@drawable/ic_sport_gps" android:contentDescription="@string/sport_title" android:layout_marginEnd="16.0dip" />
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:background="@color/sport_page_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="16.0dip">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="36.0sp" android:textColor="@color/white" android:id="@id/tv_map_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" />
+                <TextView android:textSize="12.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_label_duration" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="26.0sp" android:textColor="@color/white" android:id="@id/tv_map_pace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_pace_placeholder" />
+                    <TextView android:textSize="12.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_label_pace" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="26.0sp" android:textColor="@color/white" android:id="@id/tv_map_calories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView android:textSize="12.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_label_calories" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@id/fl_lock_layer" android:background="@color/sport_page_bg" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="top" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="120.0dip">
+            <TextView android:textSize="88.0sp" android:textColor="@color/white" android:id="@id/tv_lock_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" />
+            <TextView android:textSize="16.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_unit_km" />
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="70.0dip">
+                <TextView android:textSize="40.0sp" android:textColor="@color/white" android:id="@id/tv_lock_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" />
+                <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_duration" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dip">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/white" android:id="@id/tv_lock_pace" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sport_pace_placeholder" />
+                    <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_pace" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="28.0sp" android:textColor="@color/white" android:id="@id/tv_lock_calories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView android:textSize="14.0sp" android:textColor="#b3ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/sport_label_calories" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="bottom|center" android:id="@id/cl_unlock" android:layout_width="104.0dip" android:layout_height="104.0dip" android:layout_marginBottom="80.0dip">
+            <com.zijun.zrun.ui.view.CircleProgressView android:id="@id/pb_unlock" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <ImageView android:id="@id/btn_unlock" android:layout_width="88.0dip" android:layout_height="88.0dip" android:src="@drawable/ic_sport_lock" android:contentDescription="@string/sport_long_press_unlock" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@id/fl_countdown" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_sport_countdown_bg" android:scaleType="centerCrop" android:contentDescription="@string/sport_title" />
+        <TextView android:textSize="220.0sp" android:textColor="@color/white" android:layout_gravity="center" android:id="@id/tv_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

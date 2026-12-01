@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="bottom" android:id="@id/bnav_rg_normal_hd_map_anim_lay" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="end|center|top" android:id="@id/bn_normal_hd_close_bt" android:background="@drawable/bnav_ic_hd_multi_close" android:layout_width="@dimen/navi_dimens_36dp" android:layout_height="@dimen/navi_dimens_36dp" android:layout_marginTop="@dimen/navi_dimens_4dp" android:layout_marginRight="@dimen/navi_dimens_6dp" />
+</FrameLayout>

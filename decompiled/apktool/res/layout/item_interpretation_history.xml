@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/item_root" android:tag="layout/item_interpretation_history_0" android:background="@drawable/white_rounded_corner_bg" android:paddingTop="20.0dip" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_marginHorizontal="16.0dip" android:paddingHorizontal="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/tvTitle" android:tag="binding_1" android:layout_width="0.0dip" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_03" android:id="@id/tvTime" android:tag="binding_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+    <ImageView android:id="@id/line_iv" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:src="@color/dividing_line" app:layout_constraintTop_toBottomOf="@id/tvTime" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/llActions" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/line_iv">
+        <ImageView android:id="@id/ivView" android:padding="2.0dip" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/history_share_icon" app:tint="#ffcccccc" />
+        <ImageView android:id="@id/ivRename" android:padding="2.0dip" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/history_edit_icon" android:layout_marginStart="24.0dip" app:tint="#ffcccccc" />
+        <ImageView android:id="@id/ivDelete" android:padding="2.0dip" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/history_delete_icon" android:layout_marginStart="24.0dip" app:tint="#ffcccccc" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

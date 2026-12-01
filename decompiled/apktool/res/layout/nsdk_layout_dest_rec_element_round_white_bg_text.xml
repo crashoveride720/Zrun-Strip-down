@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="@dimen/navi_dimens_19dp" android:layout_centerInParent="true">
+        <ImageView android:id="@id/icon" android:layout_width="@dimen/navi_dimens_13dp" android:layout_height="@dimen/navi_dimens_13dp" android:src="@drawable/nsdk_drawable_dest_rec_element_blue_navi_icon" android:scaleType="fitXY" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/navi_dimens_1dp" />
+        <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/navi_dimens_13dp" android:textStyle="bold" android:textColor="#ff3377ff" android:id="@id/text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/icon" />
+    </RelativeLayout>
+</merge>

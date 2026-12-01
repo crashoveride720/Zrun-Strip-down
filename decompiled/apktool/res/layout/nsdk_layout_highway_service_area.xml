@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.baidu.navisdk.ui.routeguide.subview.widget.ServiceAreaRelativeLayout android:orientation="vertical" android:id="@id/bnavi_hw_service_area_content_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true">
+        <LinearLayout android:orientation="vertical" android:id="@id/bnavi_hw_service_area_bottom_layout" android:background="@drawable/nsdk_drawable_rg_hw_bg_blue_top" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-5.0dip" android:layout_below="@id/bnavi_hw_service_area_top_layout" />
+        <View android:orientation="vertical" android:id="@id/bnav_hw_service_area_mask" android:background="@drawable/bnav_hw_service_area_blue_mask" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_alignTop="@id/bnavi_hw_service_area_bottom_layout" android:layout_alignBottom="@id/bnavi_hw_service_area_bottom_layout" />
+        <LinearLayout android:orientation="vertical" android:id="@id/bnavi_hw_service_area_top_layout" android:background="@drawable/nsdk_drawable_rg_hw_bg_green_top" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.baidu.navisdk.ui.routeguide.subview.widget.ServiceAreaRelativeLayout>
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/bnavi_hw_service_area_first_tips" android:background="@drawable/nsdk_rr_right_bubble_bg" android:visibility="gone" android:layout_width="@dimen/navi_dimens_111dp" android:layout_height="@dimen/navi_dimens_63dp" android:layout_marginTop="@dimen/navi_dimens_18dp" android:layout_marginRight="@dimen/navi_dimens_8dp" android:text="点击查看下\n一个充电站" android:layout_toLeftOf="@id/bnavi_hw_service_area_content_layout" />
+</RelativeLayout>

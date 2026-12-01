@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.baidu.navisdk.module.newguide.widgets.RGOutScrollView android:id="@id/bnav_rg_setting_scrollview" android:background="@color/nsdk_rg_transparent" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

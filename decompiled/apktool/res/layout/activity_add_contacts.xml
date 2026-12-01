@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_add_contacts_0" android:background="@color/theme_background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <com.drake.statelayout.StateLayout android:id="@id/state" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <FrameLayout android:background="@color/white" android:layout_width="fill_parent" android:layout_height="60.0dip">
+                <EditText android:layout_gravity="center" android:id="@id/etSearch" android:background="@drawable/bg_input" android:layout_width="fill_parent" android:layout_height="50.0dip" android:hint="搜索" android:layout_marginHorizontal="24.0dip" android:layout_marginVertical="4.0dip" android:paddingHorizontal="16.0dip" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/rv" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layoutManager="com.drake.brv.layoutmanager.HoverLinearLayoutManager" />
+            </FrameLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </com.drake.statelayout.StateLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="0.5px" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_18dp" android:layout_marginTop="@dimen/navi_dimens_3dp">
+        <ImageView android:id="@id/bnav_dest_rec_it_left_drawable" android:layout_width="@dimen/navi_dimens_13dp" android:layout_height="@dimen/navi_dimens_13dp" android:src="@drawable/nsdk_drawable_dest_rec_element_park_icon" android:scaleType="fitXY" />
+        <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/nsdk_rg_parking_rec_panel_normal_text_size" android:textColor="#ffffffff" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/bnav_dest_rec_it_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="@dimen/navi_dimens_2dp" />
+    </LinearLayout>
+</merge>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:background="@android:color/transparent" android:paddingLeft="15.0dip" android:paddingRight="15.0dip" android:clickable="true" android:layout_width="fill_parent" android:layout_height="58.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0dip" android:textColor="@color/nsdk_route_result_to_nav_btn_text_selector" android:gravity="center" android:id="@id/motor_to_pro_guide" android:background="@drawable/nsdk_route_result_to_nav_btn_bg_selector" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/navi_dimens_50dp" android:layout_marginTop="6.0dip" android:layout_marginRight="@dimen/navi_dimens_50dp" android:text="@string/nsdk_route_result_start_guide" />
+    <com.baidu.navisdk.ui.navtag.BNAutoScrollViewPager android:id="@id/to_pro_nav_tag" android:visibility="gone" android:layout_width="@dimen/navi_dimens_92dp" android:layout_height="@dimen/navi_dimens_26dp" android:layout_marginTop="-11.0dip" android:layout_marginRight="6.0dip" android:layout_alignTop="@id/motor_to_pro_guide" android:layout_alignRight="@id/motor_to_pro_guide" />
+</merge>

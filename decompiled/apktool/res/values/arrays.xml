@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="ai_navi_setting_style_item">
+        <item>热情</item>
+        <item>高冷</item>
+    </string-array>
+    <string-array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>Normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </string-array>
+    <string-array name="main_aux_bridge_change_ret">
+        <item>已为您切换至辅路</item>
+        <item>已为您切换至主路</item>
+        <item>已为您切换至高架上</item>
+        <item>已为您切换至高架下</item>
+        <item>切换失败，继续当前导航</item>
+    </string-array>
+    <string-array name="motor_setting_day_night_mode_item">
+        <item>自动</item>
+        <item>始终白天</item>
+        <item>始终夜间</item>
+    </string-array>
+    <string-array name="motor_setting_nav_guide_angle_item">
+        <item>跟随车头</item>
+        <item>正北朝上</item>
+    </string-array>
+    <string-array name="motor_setting_nav_voice_item">
+        <item>导航播报</item>
+        <item>静音</item>
+        <item>仅提示音</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_blindbend_names">
+        <item>无效值</item>
+        <item>左急转弯</item>
+        <item>右急转弯</item>
+        <item>连续转弯</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_joint_names">
+        <item>无效值</item>
+        <item>左合流</item>
+        <item>右合流</item>
+        <item>本线合流</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_names">
+        <item>合流</item>
+        <item>隧道</item>
+        <item>桥梁</item>
+        <item>铁路道口</item>
+        <item>急转弯</item>
+        <item>急下坡</item>
+        <item>落石区域</item>
+        <item>事故多发路段</item>
+        <item>限速拍照</item>
+        <item>闯红灯拍照</item>
+        <item>违章拍照</item>
+        <item>区间限速拍照</item>
+        <item>学校路段</item>
+        <item>路面不平</item>
+        <item>道路变窄</item>
+        <item>前面村庄</item>
+        <item>易滑路段</item>
+        <item>禁止超车</item>
+        <item>请鸣喇叭</item>
+        <item>傍山险路</item>
+        <item>窄桥</item>
+        <item>注意横风</item>
+        <item>过水路面</item>
+        <item>减速让行</item>
+        <item>拉链式通行</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_narrow_names">
+        <item>无效值</item>
+        <item>左侧变窄</item>
+        <item>右侧变窄</item>
+        <item>两侧变窄</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_rockfall_names">
+        <item>无效值</item>
+        <item>落石区域</item>
+        <item>落石区域</item>
+    </string-array>
+    <string-array name="nsdk_cruise_camera_slop_names">
+        <item>无效值</item>
+        <item>急上坡</item>
+        <item>急下坡</item>
+        <item>连续陡坡</item>
+    </string-array>
+    <string-array name="nsdk_rg_space_catalog_id">
+        <item>7b40</item>
+        <item>2c80</item>
+        <item>7b00</item>
+        <item>7a80</item>
+    </string-array>
+    <string-array name="nsdk_rg_space_catalog_name">
+        <item>加油站</item>
+        <item>厕所</item>
+        <item>停车场</item>
+        <item>服务区</item>
+    </string-array>
+    <string-array name="nsdk_string_voice_guide_tips_array">
+        <item>前方堵不堵?</item>
+        <item>不走南京路</item>
+        <item>走京藏高速</item>
+        <item>顺路加个油</item>
+        <item>附近的取款机</item>
+        <item>顺路加个油</item>
+        <item>导航去百度大厦</item>
+        <item>今日限号是多少?</item>
+        <item>下个路口怎么走?</item>
+        <item>还要多久到?</item>
+        <item>查看全览</item>
+        <item>播报大点声</item>
+    </string-array>
+    <string-array name="rg_hd_map_item">
+        <item>自动</item>
+        <item>半屏</item>
+        <item>全屏</item>
+    </string-array>
+    <string-array name="rg_setting_bluetooth_play_item">
+        <item>媒体声道</item>
+        <item>电话声道</item>
+        <item>手机播放</item>
+    </string-array>
+    <string-array name="rg_setting_float_item">
+        <item>小地图</item>
+        <item>仅文字</item>
+    </string-array>
+    <string-array name="rg_setting_map_state_item">
+        <item>全屏车道级</item>
+        <item>关闭车道级</item>
+        <item>分屏车道级</item>
+    </string-array>
+    <string-array name="rg_setting_map_state_without_split_map_item">
+        <item>全屏车道级</item>
+        <item>关闭车道级</item>
+    </string-array>
+    <string-array name="rg_setting_music_controller_item">
+        <item>压低音乐</item>
+        <item>暂停音乐</item>
+    </string-array>
+    <string-array name="rg_setting_nav_guide_angle_2_item">
+        <item>跟随车头</item>
+        <item>正北朝上</item>
+    </string-array>
+    <string-array name="rg_setting_nav_guide_angle_item">
+        <item>跟随车头</item>
+        <item>正北朝上</item>
+        <item>HUD</item>
+    </string-array>
+    <string-array name="rg_setting_nav_guide_angle_item_auto">
+        <item>跟随车头</item>
+        <item>正北朝上</item>
+        <item>3D车头朝上</item>
+    </string-array>
+    <string-array name="rg_setting_nav_guide_angle_item_for_carlife">
+        <item>跟随车头</item>
+        <item>正北朝上</item>
+    </string-array>
+    <string-array name="rg_setting_screen_orientation_item">
+        <item>自动</item>
+        <item>竖屏导航</item>
+        <item>横屏导航</item>
+    </string-array>
+    <string-array name="truck_axle_array">
+        <item>2轴</item>
+        <item>3轴</item>
+        <item>4轴</item>
+        <item>5轴</item>
+        <item>6轴</item>
+        <item>6轴以上</item>
+    </string-array>
+    <integer-array name="truck_hint_array">
+        <item>100</item>
+        <item>100</item>
+        <item>25</item>
+        <item>5</item>
+        <item>10</item>
+    </integer-array>
+    <string-array name="truck_title_array">
+        <item>总重</item>
+        <item>核定载重</item>
+        <item>车长</item>
+        <item>车宽</item>
+        <item>车高</item>
+        <item>轴数</item>
+    </string-array>
+    <string-array name="truck_type_array">
+        <item>微型</item>
+        <item>轻型</item>
+        <item>中型</item>
+        <item>重型</item>
+    </string-array>
+    <string-array name="truck_unit_array">
+        <item>吨</item>
+        <item>吨</item>
+        <item>米</item>
+        <item>米</item>
+        <item>米</item>
+    </string-array>
+    <string-array name="type_array">
+        <item>驾车</item>
+        <item>摩托车</item>
+        <item>货车</item>
+        <item>雷达</item>
+        <item>moss</item>
+        <item>混合</item>
+    </string-array>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/bnav_rg_enlarge_road_map_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/bnav_rg_enlarge_road_map" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/nsdk_rg_guide_panel_shadow_left" android:layout_marginRight="@dimen/nsdk_rg_guide_panel_shadow_left" android:layout_alignParentTop="true">
+        <RelativeLayout android:id="@id/bnav_rg_common_window_view_rl" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <androidx.constraintlayout.utils.widget.ImageFilterView android:id="@id/bnav_rg_enlarge_image" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+        <View android:id="@id/bnav_rg_enlarge_image_mask" android:background="#59000000" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+        <FrameLayout android:gravity="center_vertical" android:id="@id/bnav_rg_street_layout" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/navi_dimens_80dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/bnav_rg_street_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/nsdk_drawable_rg_street_view_icon" android:scaleType="centerInside" />
+        </FrameLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/enlarge_lane_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" />
+</RelativeLayout>

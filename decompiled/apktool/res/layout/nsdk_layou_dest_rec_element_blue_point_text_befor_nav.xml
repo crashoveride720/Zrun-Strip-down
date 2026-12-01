@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_width="8.0dip" android:layout_height="fill_parent" android:src="@drawable/nsdk_drawable_dest_rec_element_point_icon" android:scaleType="fitCenter" android:layout_marginEnd="3.0dip" />
+    <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="12.0dip" android:textColor="#ff3377ff" android:layout_gravity="center_vertical" android:id="@id/text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+</merge>

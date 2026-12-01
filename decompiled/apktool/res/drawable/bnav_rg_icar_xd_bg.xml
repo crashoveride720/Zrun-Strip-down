@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/bnav_j_xd_bg_shadow_height">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#ffffffff" android:endColor="#fffcfdfd" android:angle="270.0" />
+            <corners android:radius="@dimen/nsdk_carlife_2d_map_land_radius_size" />
+        </shape>
+    </item>
+</layer-list>

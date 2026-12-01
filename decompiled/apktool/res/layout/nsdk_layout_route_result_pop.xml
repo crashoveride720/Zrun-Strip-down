@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/content_container" android:background="@drawable/nsdk_drawable_route_result_base_pop" android:layout_width="wrap_content" android:layout_height="54.0dip">
+        <RelativeLayout android:gravity="center_vertical" android:id="@id/left_content" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <TextView android:textSize="15.0dip" android:textColor="#ff333333" android:ellipsize="end" android:id="@id/poi_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="5.0dip" android:text="地铁旁边的五星级酒店边上的报刊亭" android:maxEms="11" android:minEms="3" android:singleLine="true" android:layout_alignParentLeft="true" android:textAlignment="center" />
+            <TextView android:textSize="12.0dip" android:textColor="#ff666666" android:ellipsize="end" android:id="@id/route_cost" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="5.0dip" android:text="距您2.6公里" android:maxLines="1" android:maxEms="13" android:layout_below="@id/poi_name" android:layout_alignParentLeft="true" />
+            <TextView android:textSize="12.0dip" android:textColor="#ff666666" android:ellipsize="end" android:id="@id/shop_open_time" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="5.0dip" android:maxLines="1" android:maxEms="13" android:layout_below="@id/route_cost" android:layout_alignParentLeft="true" />
+        </RelativeLayout>
+        <RelativeLayout android:gravity="center" android:id="@id/right_content" android:background="@drawable/nsdk_drawable_route_result_dest_pop_bg_right_blue" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_toRightOf="@id/left_content">
+            <ImageView android:id="@id/set_waypoint_img" android:layout_width="14.0dip" android:layout_height="18.0dip" android:src="@drawable/nsdk_drawable_route_result_nearby_search_add_viapoint" android:scaleType="fitCenter" android:layout_centerHorizontal="true" />
+            <TextView android:textSize="9.0dip" android:textColor="#ffffffff" android:id="@id/set_waypoint_txt" android:paddingTop="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:text="途经点" android:layout_below="@id/set_waypoint_img" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+    <ImageView android:id="@id/pin_placeholder" android:background="#ffffff00" android:visibility="visible" android:clickable="false" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_below="@id/content_container" android:layout_centerHorizontal="true" />
+</RelativeLayout>

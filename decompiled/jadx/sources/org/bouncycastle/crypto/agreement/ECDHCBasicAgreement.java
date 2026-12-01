@@ -1,0 +1,48 @@
+package org.bouncycastle.crypto.agreement;
+
+import java.math.BigInteger;
+import org.bouncycastle.crypto.BasicAgreement;
+import org.bouncycastle.crypto.CipherParameters;
+import org.bouncycastle.crypto.params.ECDomainParameters;
+import org.bouncycastle.crypto.params.ECPrivateKeyParameters;
+import org.bouncycastle.crypto.params.ECPublicKeyParameters;
+import org.bouncycastle.math.p539ec.ECAlgorithms;
+import org.bouncycastle.math.p539ec.ECPoint;
+import p614rp.C18248r0;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class ECDHCBasicAgreement implements BasicAgreement {
+    ECPrivateKeyParameters key;
+
+    @Override // org.bouncycastle.crypto.BasicAgreement
+    public BigInteger calculateAgreement(CipherParameters cipherParameters) {
+        ECPublicKeyParameters eCPublicKeyParameters = (ECPublicKeyParameters) cipherParameters;
+        ECDomainParameters parameters = this.key.getParameters();
+        if (!parameters.equals(eCPublicKeyParameters.getParameters())) {
+            C18248r0.m88772a("ECDHC public key has wrong domain parameters");
+            return null;
+        }
+        BigInteger bigIntegerMod = parameters.getH().multiply(this.key.getD()).mod(parameters.getN());
+        ECPoint eCPointCleanPoint = ECAlgorithms.cleanPoint(parameters.getCurve(), eCPublicKeyParameters.getQ());
+        if (eCPointCleanPoint.isInfinity()) {
+            C18248r0.m88772a("Infinity is not a valid public key for ECDHC");
+            return null;
+        }
+        ECPoint eCPointNormalize = eCPointCleanPoint.multiply(bigIntegerMod).normalize();
+        if (!eCPointNormalize.isInfinity()) {
+            return eCPointNormalize.getAffineXCoord().toBigInteger();
+        }
+        C18248r0.m88772a("Infinity is not a valid agreement value for ECDHC");
+        return null;
+    }
+
+    @Override // org.bouncycastle.crypto.BasicAgreement
+    public int getFieldSize() {
+        return (this.key.getParameters().getCurve().getFieldSize() + 7) / 8;
+    }
+
+    @Override // org.bouncycastle.crypto.BasicAgreement
+    public void init(CipherParameters cipherParameters) {
+        this.key = (ECPrivateKeyParameters) cipherParameters;
+    }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/animationView" android:background="@drawable/bnav_bg_traffic_record" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="240.5dip">
+        <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="19.0dip" android:layout_marginTop="21.0dip" android:layout_marginRight="19.0dip" android:layout_marginBottom="2.0dip">
+            <TextView android:textSize="19.0sp" android:textColor="#ff333333" android:ellipsize="end" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="进入城区需进行备案登记" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="HwChinese-medium" />
+            <ImageView android:id="@id/dismiss_icon" android:layout_width="11.799988dip" android:layout_height="11.799988dip" android:src="@drawable/bnav_traffic_record_cancle" />
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textStyle="normal" android:textColor="#ffc69868" android:ellipsize="end" android:id="@id/content" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="19.0dip" android:layout_marginTop="1.0dip" android:text="完成备案可获得进入特定区域权限" android:maxLines="1" android:lineSpacingExtra="15.0dip" />
+        <View android:background="#ffeeeeee" android:layout_width="fill_parent" android:layout_height="0.5dip" android:layout_marginTop="20.0dip" />
+        <RelativeLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <com.baidu.navisdk.ui.widget.MaxHeightRecyclerView android:id="@id/cityrecord_recy" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" app:nsdk_maxHeight="198.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/state_view" android:background="@color/nsdk_white_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="115.0dip">
+                <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/state_icon" android:visibility="gone" android:layout_width="38.5dip" android:layout_height="38.5dip" android:src="@drawable/bnav_traffic_record_right" />
+                    <com.baidu.navisdk.ui.widget.RouteResultLoadingImageView android:id="@id/loadingIcon" android:layout_width="38.5dip" android:layout_height="38.5dip" />
+                </RelativeLayout>
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="7.5dip">
+                    <TextView android:textSize="14.0sp" android:textColor="#ff28303a" android:id="@id/state_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="loading..." />
+                    <TextView android:textSize="14.0dip" android:textColor="@color/nsdk_swap_holo_bule_bright" android:id="@id/retry" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="重试" />
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <TextView android:textSize="16.0dip" android:textColor="@color/nsdk_white_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/record" android:background="@drawable/bnav_bg_traffic_record_bule" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="20.0dip" android:layout_marginTop="31.0dip" android:layout_marginRight="20.0dip" android:layout_marginBottom="13.0dip" android:text="立即备案" android:fontFamily="HwChinese-medium" />
+    </LinearLayout>
+</LinearLayout>

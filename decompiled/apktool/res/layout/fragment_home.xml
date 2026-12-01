@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/fragment_home_0" android:background="@color/theme_background" android:layout_width="fill_parent" android:layout_height="fill_parent" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/frameLayout2" android:background="@drawable/gradient_background" android:layout_width="fill_parent" android:layout_height="300.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <RelativeLayout android:id="@id/home_bar" android:layout_width="fill_parent" android:layout_height="80.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/home_logo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_logo" android:layout_alignParentBottom="true" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/remind_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_remind_icon" android:layout_alignParentBottom="true" android:layout_marginEnd="12.0dip" android:layout_toStartOf="@id/share_icon" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/share_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_share_icon" android:tint="@color/theme_color" android:layout_alignParentBottom="true" android:layout_marginEnd="12.0dip" android:layout_toStartOf="@id/add_icon" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/add_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_add_icon" android:tint="@color/theme_color" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smart_refresh_layout" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="10.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/home_bar">
+        <com.scwang.smart.refresh.footer.ClassicsFooter android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

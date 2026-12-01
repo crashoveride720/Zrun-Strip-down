@@ -1,0 +1,28 @@
+package com.baidu.navisdk.pronavi.truck.p153ui.bucket.component;
+
+import com.baidu.navisdk.pronavi.p154ui.base.C5978b;
+import com.baidu.navisdk.pronavi.p154ui.bucket.RGLeftBucketComponent;
+import com.baidu.navisdk.pronavi.p154ui.bucket.factory.C6004b;
+import com.baidu.navisdk.pronavi.truck.p153ui.bucket.config.C5970a;
+
+/* JADX INFO: loaded from: classes2.dex */
+public final class RGTruckLeftBuckComponent extends RGLeftBucketComponent {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public RGTruckLeftBuckComponent(C5978b c5978b) {
+        super(c5978b);
+        c5978b.getClass();
+    }
+
+    @Override // com.baidu.navisdk.pronavi.p154ui.bucket.RGBaseBucketComponent
+    /* JADX INFO: renamed from: M */
+    public void mo28715M() {
+        if (this.f28219t == null) {
+            C c10 = this.f22320i;
+            c10.getClass();
+            this.f28219t = new C5970a((C5978b) c10);
+        }
+        if (this.f28218s == null) {
+            this.f28218s = new C6004b();
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="8.0dip" />
+            <gradient android:startColor="#ff1d1f21" android:endColor="#ff1d1f21" android:angle="270.0" android:centerY="0.75" android:centerColor="#ff1d1f21" />
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+    <item android:id="@android:id/secondaryProgress">
+        <clip>
+            <shape>
+                <corners android:bottomLeftRadius="3.0dip" android:bottomRightRadius="3.0dip" />
+                <gradient android:startColor="#80ffd300" android:endColor="#a0ffcb00" android:angle="270.0" android:centerY="0.75" android:centerColor="#80ffb600" />
+                <solid android:color="#ff1d1f21" />
+            </shape>
+        </clip>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <corners android:bottomLeftRadius="3.0dip" android:bottomRightRadius="3.0dip" />
+                <gradient android:startColor="#ffffd300" android:endColor="#ffffcb00" android:angle="270.0" android:centerY="0.75" android:centerColor="#ffffb600" />
+                <solid android:color="#ff66c500" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

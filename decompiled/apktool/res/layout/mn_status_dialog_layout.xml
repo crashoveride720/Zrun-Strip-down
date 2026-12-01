@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/dialog_window_background" android:background="@color/mn_colorDialogWindowBg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/dialog_view_bg" android:background="@drawable/mn_dialog_view_bg" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="60.0dip" android:minWidth="100.0dip" android:minHeight="100.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="10.0dip" android:paddingEnd="10.0dip">
+            <ImageView android:id="@id/imageStatus" android:layout_width="40.0dip" android:layout_height="40.0dip" android:scaleType="centerInside" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/mn_colorDialogTextColor" android:ellipsize="end" android:id="@id/tvShow" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="" android:maxLines="6" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

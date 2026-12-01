@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/fragment_step_day_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.zijun.zrun.ui.view.DatePickerView android:id="@id/date_picker" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" />
+    <com.zijun.zrun.ui.view.StepDayChart android:id="@id/step_day_chart" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="320.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/date_picker" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/step_data_meter" android:background="@drawable/white_rounded_corner_bg" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/step_day_chart">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/distance_icon" />
+            <TextView android:textSize="20.0sp" android:textColor="@color/font_color_2" android:id="@id/distance_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00.0" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/gray_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="km" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/step_time_icon" />
+            <TextView android:textSize="20.0sp" android:textColor="@color/font_color_2" android:id="@id/time_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/gray_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Time" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/step_kcal_icon" />
+            <TextView android:textSize="20.0sp" android:textColor="@color/font_color_2" android:id="@id/kcal_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="000" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/gray_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kcal" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

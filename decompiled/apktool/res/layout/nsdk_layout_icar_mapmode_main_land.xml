@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.baidu.navisdk.ui.widget.RGRootViewFrameLayout android:id="@id/bnav_rg_mapmode_main_layout_new" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/bnav_rg_content_panel_land" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <include android:id="@id/bnav_top_empty_view" layout="@layout/bnav_statusbar_empty_view_include" />
+        <RelativeLayout android:id="@id/bnav_rg_left_panel" android:layout_width="@dimen/nsdk_rg_guide_panel_icar_land_view_width_shadow" android:layout_height="fill_parent" android:layout_below="@id/bnav_top_empty_view" android:layout_marginStart="@dimen/nsdk_rg_icar_left_panel_margin_left">
+            <FrameLayout android:id="@id/bnav_rg_2d_panel" android:paddingBottom="@dimen/nsdk_rg_guide_panel_icar_l_shadow_bottom" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/nsdk_rg_guide_panel_icar_land_height_shadow" android:layout_centerHorizontal="true" />
+            <com.baidu.navisdk.ui.widget.bucket.BNViewPriorityBucket android:gravity="left" android:orientation="vertical" android:id="@id/nsdk_rg_land_guide_below_bucket" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginTop="@dimen/navi_dimens_5dp" android:layout_below="@id/bnav_rg_2d_panel" />
+            <FrameLayout android:id="@id/bnav_3tab_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_icar_multi_route_tab_height" android:layout_marginBottom="@dimen/nsdk_rg_land_bottom_status_view_height" android:layout_alignParentBottom="true" />
+            <TextView android:textSize="@dimen/navi_dimens_18dp" android:textStyle="bold" android:textColor="@color/nsdk_cl_text_g" android:gravity="center" android:id="@id/bnav_rg_cp_anolog_change_speed_land" android:background="@drawable/bn_rg_bottom_bar_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_new_bottom_bar_height_land" android:text="中速" android:layout_alignParentBottom="true" android:layout_marginHorizontal="@dimen/nsdk_rg_icar_left_panel_margin_left" />
+            <FrameLayout android:id="@id/bnav_rg_indoor_park_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/bnav_rg_right_panel" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_toRightOf="@id/bnav_rg_left_panel" android:layout_below="@id/bnav_top_empty_view">
+            <ViewStub android:id="@id/common_debug_viewstub" android:layout="@layout/nsdk_layout_rg_mapmode_main_sub_common_debug" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <include android:id="@id/bnav_scale_and_logo_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/nsdk_rg_icar_left_bucket_margin_bottom" android:layout_alignParentBottom="true" android:layout_alignParentStart="true" layout="@layout/nsdk_layout_rg_scale_and_logo" />
+            <RelativeLayout android:id="@id/bnav_rg_cur_road_name_container" android:background="@color/nsdk_rg_transparent" android:visibility="gone" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="@dimen/nsdk_rg_icar_left_bucket_margin_bottom" />
+            <include android:gravity="right" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginRight="@dimen/nsdk_rg_icar_right_bucket_margin_right" android:layout_marginBottom="@dimen/nsdk_rg_icar_left_bucket_margin_bottom" android:layout_alignParentEnd="true" layout="@layout/bnav_layout_rg_right_double_bucket" />
+            <include android:gravity="left" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginBottom="@dimen/nsdk_rg_icar_left_bucket_margin_bottom" android:layout_alignParentStart="true" layout="@layout/bnav_layout_rg_left_double_bucket" />
+            <ViewStub android:id="@id/bnav_rg_nearby_search_stub" android:layout="@layout/nsdk_layout_rg_nearby_search_filter_panel_land" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginBottom="@dimen/nsdk_rg_control_panel_bottom_margin" />
+            <ViewStub android:id="@id/nsdk_layout_rg_bubble_container_stub" android:layout="@layout/nsdk_layout_rg_bubble_container" android:inflatedId="@id/bnav_rg_bubble_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/bnav_extends_info_panel" android:background="@color/nsdk_rg_common_view_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+                <FrameLayout android:id="@id/bnav_rg_off_screen_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_intervene_height" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+    <ViewStub android:id="@id/bnav_rg_setting_scrollview_stub" android:layout="@layout/nsdk_layout_rg_setting_scroll_view" android:inflatedId="@id/bnav_rg_setting_scrollview" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ViewStub android:layout_gravity="bottom" android:id="@id/bnav_rg_bottombar_status_stub" android:layout="@layout/nsdk_layout_rg_bottombar_status_view_port" android:inflatedId="@id/bnav_rg_bottombar_status_view" android:layout_width="@dimen/nsdk_rg_land_left_panel_width_new" android:layout_height="@dimen/nsdk_rg_land_bottom_status_view_height" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/bnav_rg_save_park_panel" android:visibility="gone" android:layout_width="@dimen/nsdk_rg_land_left_panel_width_new" android:layout_height="fill_parent" android:paddingHorizontal="@dimen/nsdk_rg_guide_panel_shadow_left">
+        <RelativeLayout android:layout_gravity="start|bottom|center" android:id="@id/bnav_rg_save_park_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="bottom" android:id="@id/navi_rg_parking_list_layout" android:visibility="gone" android:layout_width="@dimen/nsdk_rg_land_left_panel_width_new" android:layout_height="wrap_content" />
+    <com.baidu.navisdk.ugc.report.ui.UgcReportPanelLayout android:id="@id/bnav_rg_ugc_menu_panel" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/bnav_rg_ugc_detail_menu_panel" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/bnav_rg_ugc_detail_menu_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/bnav_rg_route_search_panel" android:background="@color/nsdk_cl_rg_bg_a" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:layout_gravity="bottom" android:id="@id/bnav_rg_route_search_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <ViewStub android:id="@id/bnav_rg_enlarge_road_map_stub" android:layout="@layout/nsdk_layout_rg_mapmode_main_sub_enlarge_road_map" android:inflatedId="@id/bnav_rg_enlarge_road_map_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:id="@id/navi_rg_card_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/navi_rg_highway_subscript_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:layout_gravity="bottom" android:id="@id/navi_rg_new_energy_charge_list_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/open_the_door_for_me" android:layout="@layout/nsdk_layout_rg_mapmode_main_sub_open_the_door" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:id="@id/bnav_rg_notification_panel" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <FrameLayout android:gravity="center_horizontal" android:id="@id/bnav_rg_notification_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/nsdk_rg_guide_panel_icar_land_view_width_shadow" android:layout_alignParentBottom="true" />
+    </RelativeLayout>
+    <FrameLayout android:layout_gravity="bottom" android:id="@id/bn_rg_xd_view" android:background="@color/nsdk_rg_transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="vertical" android:id="@id/navi_rg_ugc_report_talos_layout" android:background="#7a000000" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <include android:id="@id/bnav_top_empty_view" layout="@layout/bnav_statusbar_empty_view_include" />
+    </LinearLayout>
+</com.baidu.navisdk.ui.widget.RGRootViewFrameLayout>

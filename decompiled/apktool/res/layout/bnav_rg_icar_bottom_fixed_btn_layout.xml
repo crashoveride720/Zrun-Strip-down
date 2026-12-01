@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/bnav_rg_icar_bottom_fixed_btn_layout.xml" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/rg_bottom_fixed_btn_image" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</merge>

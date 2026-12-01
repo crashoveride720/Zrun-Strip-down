@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:tag="layout/home_blood_card_layout_0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="20.0dip" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.cardview.widget.CardView android:id="@id/blood_fat_card" android:tag="binding_1" android:layout_width="0.0dip" android:layout_height="160.0dip" android:layout_weight="1.0" android:layout_marginEnd="20.0dip" android:layout_marginVertical="10.0dip" app:cardCornerRadius="10.0dip" app:cardElevation="4.0dip">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:id="@id/data_type_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:src="@mipmap/home_blood_fat_icon" android:layout_marginStart="15.0dip" android:layout_marginEnd="10.0dip" />
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:id="@id/data_type_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/home_blood_fat" android:layout_toEndOf="@id/data_type_iv" />
+            <TextView android:textSize="28.0sp" android:id="@id/data_tv" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/data_type_iv" android:layout_marginStart="15.0dip" />
+            <ImageView android:id="@id/chart_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:src="@mipmap/home_blood_fat_chart" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <androidx.cardview.widget.CardView android:id="@id/blood_sugar_card" android:tag="binding_3" android:layout_width="0.0dip" android:layout_height="160.0dip" android:layout_weight="1.0" android:layout_marginVertical="10.0dip" app:cardCornerRadius="10.0dip" app:cardElevation="4.0dip">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:id="@id/data_type_iv_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:src="@mipmap/home_blood_sugar_icon" android:layout_marginStart="15.0dip" android:layout_marginEnd="10.0dip" />
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:id="@id/data_type_name_tv_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/home_blood_sugar" android:layout_toEndOf="@id/data_type_iv_2" />
+            <TextView android:textSize="28.0sp" android:id="@id/data_tv_2" android:tag="binding_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/data_type_iv_2" android:layout_marginStart="15.0dip" />
+            <ImageView android:id="@id/chart_iv_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:src="@mipmap/home_blood_sugar_chart" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

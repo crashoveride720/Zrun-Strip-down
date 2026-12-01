@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="37.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="13.0dip" android:textColor="#ff333333" android:gravity="center" android:id="@id/left_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableRight="@drawable/nsdk_drawable_rr_dynamic_card_button_down_arrow" android:drawablePadding="5.0dip" android:layout_centerVertical="true" />
+    <LinearLayout android:gravity="center" android:id="@id/right_button" android:background="@drawable/bnav_route_result_dynamic_card_via_point_bottom_right_bg" android:layout_width="110.0dip" android:layout_height="27.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true">
+        <TextView android:textSize="9.0dip" android:textColor="#ffffffff" android:gravity="center" android:id="@id/count_text" android:background="@drawable/nsdk_drawable_rr_dynamic_card_via_point_count_bg" android:paddingBottom="2.0dip" android:layout_width="13.0dip" android:layout_height="15.0dip" android:layout_marginRight="6.0dip" />
+        <TextView android:textSize="12.0dip" android:textColor="#ff3385ff" android:id="@id/right_button_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="规划新路线" />
+    </LinearLayout>
+</merge>

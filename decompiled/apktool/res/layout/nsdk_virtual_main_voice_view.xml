@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/fl_voice_content" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_130dp">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_voice_text" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="@dimen/navi_dimens_16dp" android:textColor="#ff222222" android:id="@id/tv_voice_hint" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/navi_dimens_4dp" android:text="喊小度小度，试试说" android:maxLines="1" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@id/voice_text_left_icon" android:visibility="gone" android:layout_width="@dimen/navi_dimens_20dp" android:layout_height="@dimen/navi_dimens_23dp" android:layout_marginRight="@dimen/navi_dimens_5dp" />
+                <com.baidu.navisdk.ui.BNVoiceEllpsizeTextView android:textSize="@dimen/navi_dimens_20dp" android:textStyle="bold" android:textColor="#ff11141a" android:ellipsize="start" android:id="@id/tv_voice_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:includeFontPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/ll_duplex_feedback_title_content" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/navi_dimens_23dp" android:layout_marginTop="@dimen/navi_dimens_6dp" android:layout_below="@id/ll_voice_text">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/duplex_text_left_icon" android:visibility="gone" android:layout_width="@dimen/navi_dimens_20dp" android:layout_height="@dimen/navi_dimens_19dp" />
+            <TextView android:textSize="@dimen/navi_dimens_16dp" android:textColor="#ff11141a" android:ellipsize="start" android:id="@id/tv_duplex_feedback_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="“走最快的路线”" android:singleLine="true" android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+        <FrameLayout android:id="@id/fl_voice_card" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/navi_dimens_23dp" />
+    </RelativeLayout>
+</merge>

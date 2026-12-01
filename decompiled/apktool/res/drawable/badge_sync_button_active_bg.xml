@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/badge_sync_button_active_ripple"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:startColor="@color/badge_sync_button_active_start" android:endColor="@color/badge_sync_button_active_end" android:angle="270.0" android:type="linear" />
+            <corners android:radius="25.0dip" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/fragment_target_step_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="70.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/smart_remind_target_step" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/gray_2" android:gravity="center" android:id="@id/target_step_tv" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="10000" android:layout_centerVertical="true" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" app:drawableEndCompat="@mipmap/next_level_icon" />
+        <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

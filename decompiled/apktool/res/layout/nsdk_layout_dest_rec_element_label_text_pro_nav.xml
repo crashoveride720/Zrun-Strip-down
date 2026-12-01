@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/navi_dimens_11dp" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/tag_text" android:layout_width="wrap_content" android:layout_height="fill_parent" android:singleLine="true" android:includeFontPadding="false" android:paddingStart="@dimen/navi_dimens_7dp" android:paddingEnd="@dimen/navi_dimens_4dp" android:layout_marginStart="@dimen/nsdk_rg_dest_rec_tag_margin_summary" android:layout_toEndOf="@id/summary_text" />
+    <TextView android:textSize="@dimen/navi_dimens_11dp" android:textColor="#ffffffff" android:gravity="center_vertical" android:id="@id/summary_text" android:layout_width="wrap_content" android:layout_height="fill_parent" android:singleLine="true" android:includeFontPadding="false" android:paddingStart="@dimen/navi_dimens_2dp" android:paddingEnd="@dimen/navi_dimens_2dp" />
+</merge>

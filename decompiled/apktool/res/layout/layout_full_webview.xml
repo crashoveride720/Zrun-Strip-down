@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="50.0dip">
+        <Space android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        <TextView android:textSize="18.0sp" android:textColor="@color/theme_color" android:gravity="center" android:id="@id/btn_close" android:paddingLeft="15.0dip" android:paddingRight="15.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="关闭" />
+    </LinearLayout>
+    <com.zijun.zrun.ui.view.SCWebView android:id="@id/webView" android:tag="ScrollController" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</LinearLayout>

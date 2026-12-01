@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/item_list_dial_grid_0" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/dial_iv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@mipmap/device_ai_dial" android:scaleType="fitCenter" android:adjustViewBounds="true" />
+    <TextView android:textSize="12.0sp" android:textColor="#ff000000" android:id="@id/dial_status_tv" android:background="@drawable/bg_dial_status_pill" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/dial_install" android:paddingHorizontal="14.0dip" android:paddingVertical="4.0dip" />
+</LinearLayout>

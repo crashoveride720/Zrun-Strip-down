@@ -1,0 +1,27 @@
+package org.bouncycastle.pqc.jcajce.provider.mceliece;
+
+import com.baidu.p057b.p060c.p061a.C3553k;
+import java.security.InvalidKeyException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
+import org.bouncycastle.pqc.crypto.mceliece.McEliecePrivateKeyParameters;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class McElieceKeysToParams {
+    public static AsymmetricKeyParameter generatePrivateKeyParameter(PrivateKey privateKey) throws InvalidKeyException {
+        if (privateKey instanceof BCMcEliecePrivateKey) {
+            BCMcEliecePrivateKey bCMcEliecePrivateKey = (BCMcEliecePrivateKey) privateKey;
+            return new McEliecePrivateKeyParameters(bCMcEliecePrivateKey.getN(), bCMcEliecePrivateKey.getK(), bCMcEliecePrivateKey.getField(), bCMcEliecePrivateKey.getGoppaPoly(), bCMcEliecePrivateKey.getP1(), bCMcEliecePrivateKey.getP2(), bCMcEliecePrivateKey.getSInv());
+        }
+        C3553k.m15397a("can't identify McEliece private key.");
+        return null;
+    }
+
+    public static AsymmetricKeyParameter generatePublicKeyParameter(PublicKey publicKey) throws InvalidKeyException {
+        if (publicKey instanceof BCMcEliecePublicKey) {
+            return ((BCMcEliecePublicKey) publicKey).getKeyParams();
+        }
+        throw new InvalidKeyException("can't identify McEliece public key: ".concat(publicKey.getClass().getName()));
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/fragment_discovery_0" android:layout_width="fill_parent" android:layout_height="fill_parent" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/frameLayout" android:background="@drawable/gradient_background" android:layout_width="fill_parent" android:layout_height="300.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <RelativeLayout android:id="@id/home_device_bar" android:layout_width="fill_parent" android:layout_height="80.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/discovery_title" android:layout_alignParentBottom="true" />
+    </RelativeLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="20.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/home_device_bar">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginHorizontal="15.0dip">
+            <ImageView android:id="@id/short_tv_iv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@mipmap/discovery_short_tv_img" android:adjustViewBounds="true" />
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="8.0dip">
+                    <ImageView android:id="@id/tarot_cards_iv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@mipmap/discovery_1_img" android:adjustViewBounds="true" />
+                    <View android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/horoscope_iv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@mipmap/discovery_2_img" android:adjustViewBounds="true" />
+                </LinearLayout>
+                <ImageView android:id="@id/game_iv" android:layout_width="0.0dip" android:layout_height="wrap_content" android:src="@mipmap/discovery_3_img" android:adjustViewBounds="true" android:layout_weight="1.0" android:layout_marginStart="8.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

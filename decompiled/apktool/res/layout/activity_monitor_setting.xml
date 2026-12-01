@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_monitor_setting_0" android:background="@color/theme_background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="70.0dip">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/health_monitor_switch" android:layout_centerVertical="true" />
+            <Switch android:id="@id/switch_s" android:layout_width="48.0dip" android:layout_height="48.0dip" android:thumb="@drawable/selector_switch_thumb1" android:layout_centerVertical="true" android:track="@drawable/selector_switch_track" android:layout_alignParentEnd="true" />
+            <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="70.0dip">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/health_monitor_reminder_time" android:layout_centerVertical="true" />
+            <TextView android:gravity="center" android:id="@id/time_tv" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="80min" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_alignParentEnd="true" />
+            <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

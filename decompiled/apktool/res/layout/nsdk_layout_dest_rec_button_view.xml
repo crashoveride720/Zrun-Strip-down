@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fl_background" android:background="@drawable/nsdk_dest_rect_green_button_bg" android:layout_width="0.0dip" android:layout_height="@dimen/navi_dimens_19dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <ImageView android:id="@id/iv_icon" android:layout_width="@dimen/navi_dimens_13dp" android:layout_height="@dimen/navi_dimens_13dp" app:layout_constraintBottom_toBottomOf="@id/tv_tips" app:layout_constraintEnd_toStartOf="@id/tv_tips" app:layout_constraintHorizontal_chainStyle="packed" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/tv_tips" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/navi_dimens_13dp" android:textStyle="bold" android:textColor="@color/nsdk_dest_rec_operate_button_green_text_color" android:ellipsize="end" android:id="@id/tv_tips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="@dimen/navi_dimens_3dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/iv_icon" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</merge>

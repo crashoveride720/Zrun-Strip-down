@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/uf_menstsetting_activity1_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <LinearLayout android:orientation="vertical" android:id="@id/container_main" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_switch_title" android:layout_weight="1.0" />
+            <ToggleButton android:layout_gravity="center_vertical" android:id="@id/switch_enable_period" android:background="@drawable/uf_mens_switch" android:layout_width="40.0dip" android:layout_height="20.0dip" android:checked="true" android:textOn="" android:textOff="" android:layout_marginStart="12.0dip" />
+        </LinearLayout>
+        <View android:background="#ffd3d3d3" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <LinearLayout android:orientation="vertical" android:id="@id/period_info_container" android:paddingTop="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_period_length" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <ImageView android:layout_gravity="center" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:src="@mipmap/mens_menstrual_length_icon" />
+                <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="180.0dip" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip">
+                    <TextView android:textSize="10.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menstrual_period_menstruation_length_tip" />
+                    <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="180.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_menstruation_length" />
+                </LinearLayout>
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_gravity="bottom" android:id="@id/text_period_length" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_day" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_cycle_length" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <ImageView android:layout_gravity="center" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:src="@mipmap/mens_cycle_icon" />
+                <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip">
+                    <TextView android:textSize="10.0sp" android:layout_width="180.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_cycle_length_tip" />
+                    <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="180.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_cycle_length" />
+                </LinearLayout>
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_gravity="bottom" android:id="@id/text_cycle_length" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="28" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_day" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_last_period_date" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <ImageView android:layout_gravity="center" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:src="@mipmap/mens_last_time_icon" />
+                <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip">
+                    <TextView android:textSize="10.0sp" android:layout_width="150.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_last_menstrual_period_tip" />
+                    <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="150.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_last_menstrual_period" />
+                </LinearLayout>
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:id="@id/text_last_period_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/container_main1" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/container_main">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/menstrual_period_remind_switch_title" android:layout_weight="1.0" />
+            <ToggleButton android:layout_gravity="center_vertical" android:id="@id/switch_enable_reminder" android:background="@drawable/uf_mens_switch" android:layout_width="40.0dip" android:layout_height="20.0dip" android:textOn="" android:textOff="" android:layout_marginStart="12.0dip" />
+        </LinearLayout>
+        <View android:background="#ffd3d3d3" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <LinearLayout android:orientation="vertical" android:id="@id/period_tip_container" android:paddingTop="16.0dip" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_menses_reminder" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menstrual_period_menstruation_remind" />
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:id="@id/text_menses_reminder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_day" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_ovulation_reminder" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menstrual_period_ovulation_remind" />
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:id="@id/text_ovulation_reminder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_day" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llyout_reminder_time" android:background="?selectableItemBackground" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dip">
+                <TextView android:textSize="16.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menstrual_periodn_remind_time" />
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/text_grey_00" android:layout_gravity="bottom" android:id="@id/text_reminder_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="16:20" />
+                <ImageView android:layout_gravity="bottom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="10.0dip" android:src="@drawable/uf_mensa0_ic_right_arrow1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    <TextView android:textSize="14.0sp" android:textColor="@android:color/darker_gray" android:gravity="center" android:layout_gravity="bottom" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/menstrual_periodn_illustrate" />
+</LinearLayout>

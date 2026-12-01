@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/charge_list_default_icon" android:layout_width="80.0dip" android:layout_height="80.0dip" android:src="@drawable/nsdk_energy_charge_default_red" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="16.0dip" android:textColor="#ffff4d4d" android:id="@id/charge_list_default_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:text="后续行程充电站可能不足" android:layout_below="@id/charge_list_default_icon" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</RelativeLayout>

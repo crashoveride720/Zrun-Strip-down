@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RadioButton android:gravity="center" android:layout_width="@dimen/navi_dimens_0dp" android:layout_height="@dimen/navi_dimens_30dp" android:button="@null" android:layout_weight="1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

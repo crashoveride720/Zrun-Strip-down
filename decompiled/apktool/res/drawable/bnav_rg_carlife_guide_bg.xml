@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#ff1a2432" android:endColor="#ff1c293b" android:angle="270.0" />
+            <corners android:radius="@dimen/nsdk_rg_icar_lane_radius_size" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,11 @@
+package p009a8;
+
+/* JADX INFO: renamed from: a8.j */
+/* JADX INFO: loaded from: classes.dex */
+public enum EnumC0156j {
+    ALWAYS_PRINT_LOGS,
+    PRINT_LOGS_WHEN_NO_CALLBACKS_DEFINED,
+    PRINT_LOGS_WHEN_GLOBAL_CALLBACK_NOT_DEFINED,
+    PRINT_LOGS_WHEN_SESSION_CALLBACK_NOT_DEFINED,
+    NEVER_PRINT_LOGS
+}

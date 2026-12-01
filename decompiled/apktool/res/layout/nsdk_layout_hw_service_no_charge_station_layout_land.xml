@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/nsdk_drawable_hw_service_change_info_background" android:layout_width="wrap_content" android:layout_height="@dimen/nsdk_rg_hw_service_area_panel_land_cs_label_height" android:paddingEnd="@dimen/navi_dimens_3dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:visibility="visible" android:layout_width="@dimen/nsdk_rg_hw_service_area_panel_land_cs_label_icon_size" android:layout_height="@dimen/nsdk_rg_hw_service_area_panel_land_cs_label_icon_size" android:layout_marginLeft="@dimen/nsdk_rg_hw_service_area_panel_cs_icon_padding_left" android:layout_marginRight="@dimen/navi_dimens_3dp" android:src="@drawable/nsdk_drawable_rg_hw_service_charging_station_red" />
+    <TextView android:textSize="@dimen/nsdk_rg_hw_service_area_panel_land_cs_label_text_size" android:textColor="@color/nsdk_rg_hw_service_no_charge_station_info" android:ellipsize="end" android:id="@id/bnavi_rg_hw_service_panel_change_station_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="无充电桩" android:singleLine="true" android:layout_marginEnd="@dimen/navi_dimens_4dp" />
+</LinearLayout>

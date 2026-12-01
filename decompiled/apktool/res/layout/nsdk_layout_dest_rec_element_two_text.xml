@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/divide_line" android:background="#ffffffff" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="1.0px" android:layout_marginBottom="@dimen/navi_dimens_5dp" android:alpha="0.4" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/navi_dimens_12dp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/left_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
+        <View android:id="@id/split_view" android:visibility="gone" android:layout_width="@dimen/navi_dimens_2dp" android:layout_height="1.0px" app:layout_constraintBottom_toBottomOf="@id/left_text" app:layout_constraintStart_toEndOf="@id/left_text" />
+        <com.baidu.navisdk.ui.widget.NoSpaceTextView android:textSize="@dimen/navi_dimens_13dp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/right_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" app:layout_constraintBottom_toBottomOf="@id/split_view" app:layout_constraintStart_toEndOf="@id/split_view" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</merge>

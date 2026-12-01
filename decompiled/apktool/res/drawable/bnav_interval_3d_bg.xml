@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#01000000" />
+            <corners android:radius="@dimen/navi_dimens_39dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_1dp" android:top="@dimen/navi_dimens_1dp" android:right="@dimen/navi_dimens_1dp" android:bottom="@dimen/navi_dimens_1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#03000000" />
+            <corners android:radius="@dimen/navi_dimens_38dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_2dp" android:top="@dimen/navi_dimens_2dp" android:right="@dimen/navi_dimens_2dp" android:bottom="@dimen/navi_dimens_2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#05000000" />
+            <corners android:radius="@dimen/navi_dimens_37dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_3dp" android:top="@dimen/navi_dimens_3dp" android:right="@dimen/navi_dimens_3dp" android:bottom="@dimen/navi_dimens_3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#07000000" />
+            <corners android:radius="@dimen/navi_dimens_36dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_4dp" android:top="@dimen/navi_dimens_4dp" android:right="@dimen/navi_dimens_4dp" android:bottom="@dimen/navi_dimens_4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#08000000" />
+            <corners android:radius="@dimen/navi_dimens_35dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_5dp" android:top="@dimen/navi_dimens_5dp" android:right="@dimen/navi_dimens_5dp" android:bottom="@dimen/navi_dimens_5dp">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="@color/bnav_interval_3d_bg_start_color" android:endColor="@color/bnav_interval_3d_bg_end_color" android:angle="270.0" />
+            <corners android:radius="@dimen/navi_dimens_40dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_5dp" android:top="@dimen/navi_dimens_5dp" android:right="@dimen/navi_dimens_5dp" android:bottom="@dimen/navi_dimens_5dp">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="@color/bnav_interval_3d_bg_line_start_color" android:endColor="@color/bnav_interval_3d_bg_line_end_color" android:angle="270.0" />
+            <corners android:radius="@dimen/navi_dimens_40dp" />
+        </shape>
+    </item>
+    <item android:left="@dimen/navi_dimens_6dp" android:top="@dimen/navi_dimens_6dp" android:right="@dimen/navi_dimens_6dp" android:bottom="@dimen/navi_dimens_6dp">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="@color/bnav_interval_3d_bg_start_color" android:endColor="@color/bnav_interval_3d_bg_end_color" android:angle="270.0" />
+            <corners android:radius="@dimen/navi_dimens_40dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.baidu.navisdk.ui.widget.BNCommonCornerView android:layout_width="@dimen/navi_dimens_80dp" android:layout_height="@dimen/navi_dimens_80dp" android:layout_weight="1.0" app:circleRadius="@dimen/navi_dimens_10dp">
+        <ImageView android:id="@id/voice_item_icon" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerCrop" />
+        <View android:id="@id/voice_item_selected" android:background="@drawable/bnav_voice_square_adapter_icon_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <ImageView android:layout_gravity="bottom|center|right" android:id="@id/status" android:background="@drawable/bnav_setting_voice_item_status_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/navi_dimens_4dp" android:layout_marginBottom="@dimen/navi_dimens_4dp" android:scaleType="center" />
+        <com.baidu.navisdk.module.newguide.settings.voice.BNVoiceTagView android:id="@id/vipTag" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </com.baidu.navisdk.ui.widget.BNCommonCornerView>
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textColor="@color/bnav_rp_tc_title_more_name" android:ellipsize="end" android:gravity="center" android:id="@id/voice_item_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/navi_dimens_5dp" android:maxWidth="@dimen/navi_dimens_80dp" android:text="周星星经典语音" android:maxLines="1" android:singleLine="true" />
+</LinearLayout>

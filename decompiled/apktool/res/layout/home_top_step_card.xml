@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/step_card" android:tag="layout/home_top_step_card_0" android:background="@drawable/home_gradient_card_background" android:layout_width="fill_parent" android:layout_height="180.0dip" android:layout_marginHorizontal="20.0dip" android:layout_marginVertical="10.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="1.0" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/frame_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:src="@mipmap/home_frame_icon" android:layout_marginStart="30.0dip" />
+        <TextView android:textSize="32.0sp" android:textColor="@color/font_color_1" android:id="@id/step_num_tv" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_alignBottom="@id/frame_icon" android:layout_marginStart="5.0dip" android:layout_toEndOf="@id/frame_icon" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/step_unit_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="5.0dip" android:text="@string/common_step" android:includeFontPadding="false" android:layout_alignBottom="@id/step_num_tv" android:layout_marginStart="5.0dip" android:layout_toEndOf="@id/step_num_tv" />
+        <RelativeLayout android:background="@drawable/home_weather_frame" android:layout_width="70.0dip" android:layout_height="70.0dip" android:layout_marginTop="10.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true">
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/weather_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/weather_unkonwn" />
+                <TextView android:textColor="@color/font_color_1" android:layout_gravity="center" android:id="@id/weather_value_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--℃" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="25.0dip">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_target_icon" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/font_color_1" android:id="@id/target_step_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+    </LinearLayout>
+    <com.zijun.zrun.ui.view.RoundCornerProgressBar android:id="@id/progress_bar" android:layout_width="fill_parent" android:layout_height="12.0dip" android:layout_marginTop="5.0dip" android:layout_marginHorizontal="25.0dip" app:backgroundColor="@color/progressbar_bg" app:cornerRadius="6.0dip" app:progress="0.0" app:progressColorEnd="@color/white" app:progressColorStart="@color/white" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="20.0dip">
+        <ImageView android:id="@id/calories_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_calories_icon" android:layout_alignParentBottom="true" android:layout_marginStart="25.0dip" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/font_color_1" android:id="@id/calories_value_tv" android:layout_width="150.0dip" android:layout_height="wrap_content" android:text="卡路里0千卡" android:layout_alignParentBottom="true" android:layout_marginStart="5.0dip" android:layout_toStartOf="@id/distance_icon_iv" android:layout_toEndOf="@id/calories_iv" />
+        <ImageView android:id="@id/distance_icon_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/home_distace_icon" android:layout_alignParentBottom="true" android:layout_marginEnd="5.0dip" android:layout_toStartOf="@id/distance_value_tv" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/font_color_1" android:id="@id/distance_value_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="距离0.0公里" android:layout_alignParentBottom="true" android:layout_marginEnd="25.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</LinearLayout>

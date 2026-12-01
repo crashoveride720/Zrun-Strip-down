@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/first_row" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginRight="10.0dip" android:layout_toLeftOf="@id/route_tab_item_tag">
+        <TextView android:textSize="19.0dip" android:textColor="@color/nsdk_route_result_multi_car_tab_time_selector" android:gravity="center_vertical" android:id="@id/route_tab_item_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:textSize="15.0dip" android:textColor="@color/nsdk_color_route_result_tab_traffic_info_selector" android:id="@id/route_tab_item_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:singleLine="true" app:layout_constraintBaseline_toBaselineOf="@id/route_tab_item_time" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toRightOf="@id/route_tab_item_time" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center_vertical" android:id="@id/sec_row" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_below="@id/first_row" android:layout_alignRight="@id/first_row">
+        <TextView android:textSize="15.0dip" android:textColor="@color/nsdk_color_route_result_tab_traffic_info_selector" android:gravity="center_vertical" android:id="@id/route_tab_item_traffic_light" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:singleLine="true" android:includeFontPadding="false" android:drawableLeft="@drawable/nsdk_ic_route_result_traffic_light_selector" android:drawablePadding="1.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:textSize="15.0dip" android:textColor="@color/nsdk_color_route_result_tab_traffic_info_selector" android:gravity="center_vertical" android:id="@id/route_tab_item_tolls" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:drawableLeft="@drawable/nsdk_ic_route_result_road_toll_selector" android:drawablePadding="1.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toRightOf="@id/route_tab_item_traffic_light" app:layout_constraintTop_toTopOf="parent" />
+        <com.baidu.navisdk.ui.widget.BNHorizontalForbidScrollView android:gravity="center_vertical" android:scrollbars="none" android:layout_width="0.0dip" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_weight="1.0" app:layout_constraintLeft_toRightOf="@id/route_tab_item_tolls" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <LinearLayout android:orientation="horizontal" android:id="@id/route_tab_item_describe" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                <TextView android:textSize="15.0dip" android:textStyle="normal" android:textColor="@color/nsdk_route_result_ext_tab_price_selector" android:gravity="center" android:id="@id/route_tab_item_describe_tv" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginRight="3.0dip" android:singleLine="true" />
+            </LinearLayout>
+        </com.baidu.navisdk.ui.widget.BNHorizontalForbidScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/route_tab_loading_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="70.0dip">
+        <RelativeLayout android:id="@id/route_tab_loading_expand_layout" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <View android:background="@drawable/bnav_route_result_multi_tab_loading_bg" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_10dp" android:layout_marginTop="@dimen/navi_dimens_5dp" android:layout_marginRight="@dimen/navi_dimens_10dp" />
+            <View android:background="@drawable/bnav_route_result_multi_tab_loading_bg" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_10dp" android:layout_marginRight="@dimen/navi_dimens_20dp" android:layout_centerVertical="true" />
+            <View android:background="@drawable/bnav_route_result_multi_tab_loading_bg" android:layout_width="fill_parent" android:layout_height="@dimen/navi_dimens_10dp" android:layout_marginBottom="@dimen/navi_dimens_5dp" android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/route_tab_loading_hide_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="26.0dip" android:layout_marginLeft="7.0dip" android:layout_marginRight="7.0dip" android:layout_marginBottom="7.0dip">
+            <ProgressBar android:layout_width="@dimen/navi_dimens_14dp" android:layout_height="@dimen/navi_dimens_14dp" android:layout_centerInParent="true" android:indeterminateTint="#ff878d99" />
+            <ImageView android:visibility="gone" android:layout_width="@dimen/navi_dimens_14dp" android:layout_height="@dimen/navi_dimens_14dp" android:src="@drawable/nsdk_drawable_multi_tab_retry" android:layout_centerInParent="true" />
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/route_tab_retry_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="70.0dip">
+        <RelativeLayout android:id="@id/route_tab_retry_hide_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="26.0dip" android:layout_marginLeft="7.0dip" android:layout_marginRight="7.0dip" android:layout_marginBottom="7.0dip">
+            <ImageView android:layout_width="@dimen/navi_dimens_14dp" android:layout_height="@dimen/navi_dimens_14dp" android:src="@drawable/nsdk_drawable_multi_tab_loading_error" android:layout_centerInParent="true" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/route_tab_retry_expend_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:id="@id/route_tab_retry_image" android:layout_width="@dimen/navi_dimens_16dp" android:layout_height="@dimen/navi_dimens_16dp" android:src="@drawable/nsdk_drawable_multi_tab_retry" />
+            <TextView android:textSize="@dimen/navi_dimens_11dp" android:textColor="#ff5c6373" android:id="@id/route_tab_retry_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/navi_dimens_6dp" android:text="点击重试" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>

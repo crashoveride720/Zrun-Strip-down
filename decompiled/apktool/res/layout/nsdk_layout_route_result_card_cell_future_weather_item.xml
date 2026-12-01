@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="12.0dip" android:textColor="#ff333333" android:layout_gravity="center_horizontal" android:id="@id/weather_day_of_the_week" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:textSize="10.0dip" android:textColor="#ff151515" android:layout_gravity="center_horizontal" android:id="@id/weather_date" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/weather_icon" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginTop="9.0dip" android:layout_marginBottom="9.0dip" android:scaleType="centerInside" />
+    <TextView android:textSize="12.0dip" android:textColor="#ff333333" android:layout_gravity="center_horizontal" android:id="@id/weather_temperature" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</merge>

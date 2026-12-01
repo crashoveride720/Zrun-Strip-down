@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/itemOffline" android:tag="layout/item_offline_record_0" android:background="@drawable/white_rounded_corner_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginHorizontal="15.0dip" android:paddingHorizontal="15.0dip" android:paddingVertical="14.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:ellipsize="end" android:id="@id/offline_item_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/font_color_2" android:id="@id/offline_item_date_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+    </LinearLayout>
+    <ImageView android:id="@id/offline_item_check_iv" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/ai_offline_voice_not_selected" />
+</LinearLayout>

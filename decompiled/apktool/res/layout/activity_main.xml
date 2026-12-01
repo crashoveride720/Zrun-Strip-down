@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/main" android:tag="layout/activity_main_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/f_content" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="76.0dip" />
+    <View android:id="@id/shadow" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="12.0dip" app:layout_constraintBottom_toBottomOf="@id/f_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:orientation="horizontal" android:id="@id/bnv" android:background="@color/main_tab_bg" android:fitsSystemWindows="false" android:layout_width="fill_parent" android:layout_height="76.0dip" app:itemActiveIndicatorStyle="@null" app:itemHorizontalTranslationEnabled="true" app:itemIconTint="@drawable/selector_bottom_navigation" app:itemTextAppearanceActive="@style/style_bnv_tx" app:labelVisibilityMode="unlabeled" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:menu="@menu/main_bottom_menu" />
+</androidx.constraintlayout.widget.ConstraintLayout>

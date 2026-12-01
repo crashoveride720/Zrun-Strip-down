@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="@dimen/navi_dimens_84dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/bnav_speed_limit_container" android:layout_width="@dimen/navi_dimens_58dp" android:layout_height="@dimen/navi_dimens_58dp" android:layout_marginTop="@dimen/navi_dimens_6dp">
+        <TextView android:textSize="@dimen/navi_dimens_25dp" android:textStyle="bold" android:textColor="@color/nsdk_interval_speed_default_text_color" android:id="@id/bnav_interval_standard_speed_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+        <TextView android:textSize="@dimen/navi_dimens_11dp" android:textStyle="bold" android:textColor="@color/nsdk_interval_speed_default_text_color" android:id="@id/bnav_interval_limit_speed_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-4.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/bnav_remain_dis_container" android:layout_width="@dimen/navi_dimens_58dp" android:layout_height="@dimen/navi_dimens_58dp" android:layout_marginBottom="@dimen/navi_dimens_6dp">
+        <TextView android:textSize="@dimen/navi_dimens_25dp" android:textStyle="bold" android:textColor="@color/nsdk_interval_speed_default_text_color" android:id="@id/bnav_remain_dis_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:includeFontPadding="false" />
+        <TextView android:textSize="@dimen/navi_dimens_11dp" android:textStyle="bold" android:textColor="@color/nsdk_interval_speed_default_text_color" android:id="@id/bnav_remain_dis_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-4.0dip" />
+    </LinearLayout>
+</LinearLayout>

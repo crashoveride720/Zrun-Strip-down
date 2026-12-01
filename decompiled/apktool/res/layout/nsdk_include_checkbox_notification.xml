@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/transparent" android:layout_width="@dimen/navi_dimens_97dp" android:layout_height="@dimen/navi_dimens_97dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/iv_button_icon" android:layout_width="@dimen/navi_dimens_60dp" android:layout_height="@dimen/navi_dimens_60dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.3" />
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textStyle="bold" android:textColor="@color/nsdk_checkbox_notification_big_option_text_color" android:ellipsize="end" android:id="@id/tv_button_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxEms="4" app:layout_constraintLeft_toLeftOf="@id/iv_button_icon" app:layout_constraintRight_toRightOf="@id/iv_button_icon" app:layout_constraintTop_toBottomOf="@id/iv_button_icon" />
+</androidx.constraintlayout.widget.ConstraintLayout>

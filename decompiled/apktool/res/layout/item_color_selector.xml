@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/color_item" android:tag="layout/item_color_selector_0" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginEnd="8.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center" android:id="@id/color_border" android:background="@drawable/bg_color_selected_border" android:visibility="gone" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+    <View android:layout_gravity="center" android:id="@id/color_view" android:background="@drawable/bg_color_circle" android:layout_width="32.0dip" android:layout_height="32.0dip" />
+</FrameLayout>

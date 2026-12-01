@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/rectangle_card" android:tag="layout/home_general_card_0" android:layout_width="fill_parent" android:layout_height="120.0dip" android:layout_marginHorizontal="20.0dip" android:layout_marginVertical="10.0dip" app:cardCornerRadius="10.0dip" app:cardElevation="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/home_data_icon" android:tag="binding_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginStart="20.0dip" />
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/data_name_tv" android:tag="binding_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignBottom="@id/home_data_icon" android:layout_marginStart="10.0dip" android:layout_toEndOf="@id/home_data_icon" />
+        <TextView android:textColor="#ff5c5c5c" android:id="@id/date_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:drawablePadding="5.0dip" android:layout_marginEnd="20.0dip" android:layout_alignParentEnd="true" />
+        <TextView android:textSize="28.0sp" android:textColor="@color/font_color_black" android:id="@id/data_value_tv" android:tag="binding_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:layout_alignParentBottom="true" android:layout_marginStart="20.0dip" />
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

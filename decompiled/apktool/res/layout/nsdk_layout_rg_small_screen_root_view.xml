@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.baidu.navisdk.ui.widget.RGRootViewFrameLayout android:id="@id/bnav_rg_small_screen_root_layout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/bnav_rg_small_screen_content_panel" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <FrameLayout android:id="@id/bnav_rg_small_screen_guide_panel_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/nsdk_rg_guide_panel_ss_horizon_margin" />
+        <com.baidu.navisdk.ui.widget.bucket.BNViewPriorityBucket android:gravity="left" android:orientation="vertical" android:id="@id/nsdk_ss_rg_left_bucket" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_below="@id/bnav_rg_small_screen_guide_panel_container" android:layout_alignParentLeft="true" />
+        <com.baidu.navisdk.ui.widget.bucket.BNViewPriorityBucket android:gravity="right" android:orientation="vertical" android:id="@id/nsdk_ss_rg_right_bucket" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_below="@id/bnav_rg_small_screen_guide_panel_container" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+    <ViewStub android:id="@id/small_screen_debug_layout" android:layout="@layout/nsdk_layout_rg_mapmode_main_sub_open_the_door" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</com.baidu.navisdk.ui.widget.RGRootViewFrameLayout>

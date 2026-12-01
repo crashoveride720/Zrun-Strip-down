@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/charge_list_tab_container" android:layout_width="fill_parent" android:layout_height="52.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/charge_list_tab_battery" android:layout_width="wrap_content" android:layout_height="fill_parent" android:src="@drawable/nsdk_energy_charge_battery_green" android:scaleType="fitXY" android:adjustViewBounds="true" />
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="80.0dip" android:layout_toEndOf="@id/charge_list_tab_battery">
+        <TextView android:textSize="14.0dip" android:textColor="#ff11141a" android:ellipsize="end" android:id="@id/charge_list_tab_info_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="充电3次，充电桩充足" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+        <TextView android:textSize="12.0dip" android:textColor="#ff5c6373" android:ellipsize="end" android:id="@id/charge_list_tab_info_des" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="预计消耗1000KM续航" android:maxLines="1" android:includeFontPadding="false" android:layout_below="@id/charge_list_tab_info_title" />
+    </RelativeLayout>
+    <TextView android:textSize="12.0dip" android:textColor="#ff11141a" android:id="@id/charge_list_tab_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="更新续航" android:maxLines="1" android:includeFontPadding="false" android:drawablePadding="2.0dip" android:layout_centerVertical="true" android:drawableEnd="@drawable/nsdk_energy_charge_arrow_right" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+</RelativeLayout>

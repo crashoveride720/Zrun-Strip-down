@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.baidu.navisdk.ui.widget.BNCommonCornerView android:id="@id/bnav_rg_default_guide_panel_corner_container" android:layout_width="fill_parent" android:layout_height="wrap_content" app:circleRadius="@dimen/nsdk_rg_guide_panel_ss_corner_radius">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <FrameLayout android:id="@id/bn_rg_main_guide_view" android:background="@drawable/bn_bg_rg_small_screen_guide_view" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_guide_panel_ss_view_height" android:layout_marginTop="@dimen/navi_dimens_10dp" android:paddingHorizontal="@dimen/nsdk_rg_guide_panel_ss_horizon_padding">
+                <include layout="@layout/nsdk_layout_rg_mapmode_guide_panel_small_screen_view" />
+            </FrameLayout>
+            <FrameLayout android:id="@id/bn_rg_main_guide_progress_ll" android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_rg_guide_panel_ss_progress_height" android:layout_marginBottom="-1.0dip" android:layout_alignBottom="@id/bn_rg_main_guide_view" android:layout_alignStart="@id/bn_rg_main_guide_view" android:layout_alignEnd="@id/bn_rg_main_guide_view" android:layout_marginHorizontal="@dimen/nsdk_rg_guide_panel_ss_progress_horizon_margin">
+                <com.baidu.navisdk.ui.widget.BNCommonProgressView android:id="@id/bn_rg_main_guide_progress_view" android:layout_width="fill_parent" android:layout_height="3.0dip" app:bgPaintWidth="0.25" />
+            </FrameLayout>
+            <com.airbnb.lottie.LottieAnimationView android:id="@id/bnav_rg_ss_guide_panel_lottie_anim_view" android:visibility="gone" android:layout_width="@dimen/nsdk_rg_guide_panel_ss_lottie_width" android:layout_height="@dimen/nsdk_rg_guide_panel_ss_view_height" android:scaleType="fitXY" android:layout_alignBottom="@id/bn_rg_main_guide_view" android:layout_alignEnd="@id/bn_rg_main_guide_view" />
+        </RelativeLayout>
+    </com.baidu.navisdk.ui.widget.BNCommonCornerView>
+</merge>

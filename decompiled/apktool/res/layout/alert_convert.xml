@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:background="#ff303030" android:padding="14.0dip" style="@style/VView"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:id="@id/progress_trimmer" android:layout_width="50.0dip" android:layout_height="50.0dip" android:layout_marginTop="5.0dip" />
+    <TextView android:textColor="@color/colorWhite" android:layout_gravity="center_horizontal" android:id="@id/txt_process" android:layout_marginTop="20.0dip" android:text="@string/txt_trimming_video" style="@style/TxtSemiSmallStyle22" />
+    <TextView android:textColor="@color/colorAccent" android:layout_gravity="end" android:id="@id/txt_cancel" android:background="?selectableItemBackground" android:padding="6.0dip" android:focusable="true" android:clickable="true" android:layout_marginTop="5.0dip" android:text="@string/txt_cancel" style="@style/TxtSemiSmallStyle22" />
+</LinearLayout>

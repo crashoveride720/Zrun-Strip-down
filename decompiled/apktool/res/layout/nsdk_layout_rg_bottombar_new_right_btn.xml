@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/bnav_rg_bottombar_new_right_icon" android:layout_width="@dimen/navi_dimens_24dp" android:layout_height="@dimen/navi_dimens_24dp" android:src="@drawable/bnav_bottom_new_right_exit" android:scaleType="centerCrop" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textColor="@color/nsdk_cl_text_b_mm_title_second" android:gravity="center" android:id="@id/bnav_rg_bottombar_new_right_btn" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/nsdk_string_exit" android:layout_below="@id/bnav_rg_bottombar_new_right_icon" />
+</RelativeLayout>

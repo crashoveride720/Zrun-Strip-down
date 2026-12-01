@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="drawable" name="bnav_common_bg_pressed_mask">#ff161a2a</item>
+</resources>

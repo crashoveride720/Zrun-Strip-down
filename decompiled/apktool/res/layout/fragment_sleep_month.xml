@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:tag="layout/fragment_sleep_month_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.zijun.zrun.ui.view.DatePickerView android:id="@id/date_picker" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" />
+        <com.zijun.zrun.ui.view.SleepMonthChart android:id="@id/sleep_month_chart" android:background="@color/card_bg_color" android:layout_width="fill_parent" android:layout_height="320.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/date_picker" />
+        <RelativeLayout android:id="@id/indicator_rl" android:tag="binding_1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" app:layout_constraintTop_toBottomOf="@id/sleep_month_chart">
+            <include layout="@layout/sleep_state_indicator" />
+        </RelativeLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/data_details_ll" android:background="@drawable/white_rounded_corner_bg" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/indicator_rl">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="0.0dip" android:layout_height="120.0dip" android:layout_weight="3.0">
+                    <com.zijun.zrun.ui.view.SleepPieChartView android:layout_gravity="center" android:id="@id/sleep_scale_chart" android:layout_width="120.0dip" android:layout_height="120.0dip" />
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_sleep" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion" />
+                    </LinearLayout>
+                </FrameLayout>
+                <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="4.0">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+                        <View android:background="@drawable/circle_deep_sleep" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_deep_sleep" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:gravity="end" android:id="@id/deep_sleep_duration" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="00小时00分钟" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+                        <View android:background="@drawable/circle_light_sleep" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_light_sleep" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:gravity="end" android:id="@id/light_sleep_duration" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="00小时00分钟" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <View android:background="@drawable/circle_awake" android:layout_width="8.0dip" android:layout_height="8.0dip" android:layout_marginEnd="4.0dip" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_awake" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:gravity="end" android:id="@id/awake_duration" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="00小时00分钟" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_1_avg" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/gray_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_1_describe" />
+                </LinearLayout>
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:gravity="end" android:id="@id/total_sleep_duration" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="7小时22分钟" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff4caf50" android:id="@id/total_sleep_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_normal" android:layout_marginStart="16.0dip" />
+            </LinearLayout>
+            <View android:background="#ffeeeeee" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_2_avg" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/gray_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_2_describe" />
+                </LinearLayout>
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:gravity="end" android:id="@id/deep_sleep_percentage" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="85%" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff4caf50" android:id="@id/deep_sleep_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16.0dip" />
+            </LinearLayout>
+            <View android:background="#ffeeeeee" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_3_avg" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/gray_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_3_describe" />
+                </LinearLayout>
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:gravity="end" android:id="@id/light_sleep_percentage" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="14%" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff4caf50" android:id="@id/light_sleep_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_normal" android:layout_marginStart="16.0dip" />
+            </LinearLayout>
+            <View android:background="#ffeeeeee" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_4_avg" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/gray_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_proportion_4_describe" />
+                </LinearLayout>
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:gravity="end" android:id="@id/awake_percentage" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="0%" android:layout_weight="1.0" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff4caf50" android:id="@id/awake_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_normal" android:layout_marginStart="16.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="30.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/data_details_ll">
+            <LinearLayout android:orientation="vertical" android:id="@id/content_ll" android:background="@drawable/white_rounded_corner_bg" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="20.0dip">
+                <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_describe_title" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sleep_detail_describe" />
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

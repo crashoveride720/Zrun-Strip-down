@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="@dimen/nsdk_rg_cur_car_speed_anim_panel_size" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.baidu.navisdk.ui.routeguide.subview.widget.RGTruckAvoidanceBGView android:id="@id/circle_background_panel" android:layout_width="@dimen/nsdk_rg_truck_avoidance_panel_circle_size" android:layout_height="@dimen/nsdk_rg_truck_avoidance_panel_circle_size" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="@dimen/navi_dimens_14dp" android:textStyle="bold" android:textColor="@color/nsdk_route_yellow_banner_text_white" android:gravity="center" android:id="@id/aboidance_reminder_info" android:background="@drawable/bnav_truck_aboidance_text_info_bg" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="wrap_content" android:layout_height="@dimen/navi_dimens_21dp" android:layout_marginTop="@dimen/nsdk_rg_truck_avoidance_panel_margin" android:minWidth="@dimen/nsdk_rg_truck_avoidance_panel_size" android:layout_below="@id/circle_background_panel" android:layout_centerHorizontal="true" />
+</RelativeLayout>

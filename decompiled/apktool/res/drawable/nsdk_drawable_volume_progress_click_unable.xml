@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:height="@dimen/nsdk_icar_volume_height" android:drawable="@drawable/nsdk_drawable_volume_progress_bg" />
+    <item android:id="@android:id/progress" android:height="@dimen/nsdk_icar_volume_height">
+        <clip>
+            <shape>
+                <corners android:radius="12.0px" />
+                <solid android:color="#fff2f4f7" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

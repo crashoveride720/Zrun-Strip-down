@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke android:width="1.0dip" android:color="@color/nsdk_cl_click_b" />
+    <corners android:radius="@dimen/navi_dimens_2dp" />
+</shape>

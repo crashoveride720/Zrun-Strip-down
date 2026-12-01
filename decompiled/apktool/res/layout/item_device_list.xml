@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/item_device_list_0" android:layout_width="fill_parent" android:layout_height="wrap_content" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/device_card" android:background="@drawable/white_rounded_corner_bg" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="15.0dip" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:id="@id/device_type_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout android:gravity="center_vertical" android:id="@id/device_state_ll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/device_type_tv">
+            <TextView android:textSize="12.0sp" android:textColor="@color/font_color_2" android:id="@id/device_mac_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <TextView android:textSize="12.0sp" android:textColor="@color/gray_2" android:id="@id/mac_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="00:W2:90:67:0" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/device_state_ll" />
+        <ImageView android:id="@id/device_img_iv" android:layout_width="60.0dip" android:layout_height="60.0dip" android:src="@mipmap/device_dubila_1" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/function_menu" android:background="@drawable/white_rounded_corner_bg" android:padding="10.0dip" android:visibility="visible" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginHorizontal="10.0dip" app:layout_constraintEnd_toEndOf="@id/device_card" app:layout_constraintStart_toStartOf="@id/device_card" app:layout_constraintTop_toBottomOf="@id/device_card">
+        <LinearLayout android:gravity="center" android:id="@id/add_to_top_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginVertical="5.0dip">
+            <ImageView android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/top_icon" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_pin_to_top" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:id="@id/delete_device_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginVertical="5.0dip">
+            <ImageView android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@mipmap/device_delete_icon" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_delete_device" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

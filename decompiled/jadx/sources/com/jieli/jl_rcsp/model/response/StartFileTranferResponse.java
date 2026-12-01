@@ -1,0 +1,8 @@
+package com.jieli.jl_rcsp.model.response;
+
+import com.jieli.jl_rcsp.model.base.CommonResponse;
+
+/* JADX INFO: loaded from: classes4.dex */
+@Deprecated
+public class StartFileTranferResponse extends CommonResponse {
+}

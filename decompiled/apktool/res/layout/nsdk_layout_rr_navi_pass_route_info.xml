@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/pass_route_detail_rl" android:background="@drawable/nsdk_rr_pass_road_right_big" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="13.0dip" android:textStyle="bold" android:textColor="@android:color/black" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/pass_route_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="京新高速" />
+                <TextView android:layout_gravity="center_vertical" android:background="#ffe5e5e5" android:layout_width="0.5dip" android:layout_height="11.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" />
+                <TextView android:textSize="13.0dip" android:textStyle="bold" android:textColor="@android:color/black" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/pass_route_num_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2-5车道" />
+            </LinearLayout>
+            <TextView android:textSize="12.0dip" android:textColor="#ff333333" android:gravity="center" android:id="@id/pass_speed_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100-120km/h" />
+        </LinearLayout>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/navi_guodao_rl" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TextView android:textSize="11.0dip" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/guodao_label" android:background="@drawable/bnav_bg_pass_road_guodao_label" android:paddingLeft="3.0dip" android:paddingTop="1.0dip" android:paddingRight="3.0dip" android:paddingBottom="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="国道" />
+        <TextView android:textSize="12.0dip" android:textStyle="bold" android:textColor="@android:color/black" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/guodao_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:text="走向成功的道路" />
+    </LinearLayout>
+</RelativeLayout>

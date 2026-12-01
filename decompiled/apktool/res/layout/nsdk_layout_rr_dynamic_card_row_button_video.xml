@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/button_video" android:visibility="gone" android:layout_width="92.0dip" android:layout_height="55.0dip" app:cardCornerRadius="8.0dip" app:cardElevation="0.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center" android:id="@id/video_bg_image" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@color/nsdk_common_black" android:scaleType="centerCrop" />
+    <ImageView android:layout_gravity="center" android:layout_width="43.0dip" android:layout_height="43.0dip" android:src="@drawable/nsdk_drawable_rr_dynamic_card_ic_video_play" android:layout_centerInParent="true" />
+</androidx.cardview.widget.CardView>

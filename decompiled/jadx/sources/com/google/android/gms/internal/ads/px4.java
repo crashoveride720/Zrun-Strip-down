@@ -1,0 +1,63 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.Objects;
+
+/* JADX INFO: loaded from: classes4.dex */
+public final class px4 extends l95 implements sa5 {
+    public static final /* synthetic */ int zza = 0;
+    private static final px4 zze;
+    private int zzb;
+    private int zzc;
+    private rx4 zzd;
+
+    static {
+        px4 px4Var = new px4();
+        zze = px4Var;
+        l95.m52178V(px4.class, px4Var);
+    }
+
+    /* JADX INFO: renamed from: h0 */
+    public static px4 m54473h0(c85 c85Var, t85 t85Var) throws ca5 {
+        return (px4) l95.m52171B(zze, c85Var, t85Var);
+    }
+
+    /* JADX INFO: renamed from: i0 */
+    public static ox4 m54474i0() {
+        return (ox4) zze.m52201O();
+    }
+
+    @Override // com.google.android.gms.internal.ads.l95
+    /* JADX INFO: renamed from: a0 */
+    public final Object mo46167a0(k95 k95Var, Object obj, Object obj2) {
+        int iOrdinal = k95Var.ordinal();
+        if (iOrdinal == 2) {
+            return l95.m52179X(zze, "\u0000\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u000b\u0002ဉ\u0000", new Object[]{"zzb", "zzc", "zzd"});
+        }
+        if (iOrdinal == 3) {
+            return new px4();
+        }
+        byte[] bArr = null;
+        if (iOrdinal != 4) {
+            return null;
+        }
+        return new ox4(bArr);
+    }
+
+    /* JADX INFO: renamed from: f0 */
+    public final int m54476f0() {
+        return this.zzc;
+    }
+
+    /* JADX INFO: renamed from: g0 */
+    public final rx4 m54477g0() {
+        rx4 rx4Var = this.zzd;
+        return rx4Var == null ? rx4.m55337i0() : rx4Var;
+    }
+
+    /* JADX INFO: renamed from: j0 */
+    public final /* synthetic */ void m54478j0(rx4 rx4Var) {
+        Objects.requireNonNull(rx4Var);
+        this.zzd = rx4Var;
+        this.zzb |= 1;
+    }
+}

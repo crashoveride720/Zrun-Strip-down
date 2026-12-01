@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kongzue.dialogx.util.views.DialogXBaseRelativeLayout android:orientation="vertical" android:id="@id/box_root" android:layout_width="fill_parent" android:layout_height="fill_parent" app:baseFocusable="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/box_body" android:background="@drawable/rect_dialogx_material_poptip_bkg_night" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="35.0dip" android:layout_marginRight="35.0dip" android:layout_marginBottom="100.0dip" android:minHeight="50.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:elevation="10.0dip">
+            <ImageView android:id="@id/img_dialogx_pop_icon" android:visibility="gone" android:layout_width="26.0dip" android:layout_height="26.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="-5.0dip" />
+            <TextView android:textSize="14.0dip" android:textColor="@color/white" android:gravity="center|left" android:id="@id/txt_dialogx_pop_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="10.0dip" android:text="Sure?" android:layout_weight="1.0" />
+            <RelativeLayout android:id="@id/box_custom" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <TextView android:textSize="14.0dip" android:textColor="@color/dialogxPopButtonBlueDark" android:gravity="center|left" android:id="@id/txt_dialogx_button" android:background="@drawable/button_dialogx_material_night" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="-15.0dip" android:layout_marginTop="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginBottom="5.0dip" android:text="Dismiss" android:singleLine="true" />
+        </LinearLayout>
+    </RelativeLayout>
+</com.kongzue.dialogx.util.views.DialogXBaseRelativeLayout>

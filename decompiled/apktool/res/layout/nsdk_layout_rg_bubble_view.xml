@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/bubble_view" android:background="@drawable/nsdk_drawable_rg_popup_pointer_button" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/mainView" android:paddingLeft="7.0sp" android:paddingRight="7.0sp" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/navi_dimens_3dp" android:layout_marginRight="@dimen/navi_dimens_3dp">
+        <TextView android:textSize="16.0sp" android:textColor="#ffffffff" android:layout_gravity="center" android:id="@id/titleTV" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Name" android:singleLine="true" />
+    </LinearLayout>
+</LinearLayout>

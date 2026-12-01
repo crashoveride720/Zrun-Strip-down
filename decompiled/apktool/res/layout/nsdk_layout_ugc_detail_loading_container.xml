@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@color/nsdk_ugc_background" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/comments_loading_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/no_comments_prompt" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="暂无用户评论" />
+</LinearLayout>

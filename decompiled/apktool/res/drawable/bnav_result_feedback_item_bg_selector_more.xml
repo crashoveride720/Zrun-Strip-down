@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="11.0dip" />
+                    <stroke android:width="0.5dip" android:color="#ff3385ff" />
+                    <solid android:color="#123385ff" />
+                </shape>
+            </item>
+            <item android:gravity="center|right|top" android:height="31.5dip" android:width="31.5dip" android:drawable="@drawable/bnav_feedback_ic_bg_gou" android:top="0.5dip" android:right="0.5dip" />
+        </layer-list>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="11.0dip" />
+            <stroke android:width="0.5dip" android:color="#ffdcdde0" />
+        </shape>
+    </item>
+</selector>

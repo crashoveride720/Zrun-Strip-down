@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="logs" path="logs/" />
+    <external-files-path name="interpretation_audio" path="Music/interpretation/" />
+    <files-path name="sdk_files" path="." />
+    <cache-path name="sdk_cache" path="." />
+    <external-files-path name="sdk_external_files" path="." />
+    <external-cache-path name="sdk_external_cache" path="." />
+</paths>

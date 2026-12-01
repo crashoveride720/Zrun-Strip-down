@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/route_tab_view" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@id/multi_tabs_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="2.0dip" android:layout_marginBottom="7.0dip">
+            <com.baidu.navisdk.routetab.view.item.vertical.MotorRouteTabVerticalItem android:id="@id/multi_tabs_one" android:visibility="gone" style="@style/SingleRouteTabVerticalItem" />
+            <View android:id="@id/multi_tabs_line1" style="@style/RouteTabVerticalDivideLine" />
+            <com.baidu.navisdk.routetab.view.item.vertical.MotorRouteTabVerticalItem android:id="@id/multi_tabs_two" android:visibility="gone" style="@style/SingleRouteTabVerticalItem" />
+            <View android:id="@id/multi_tabs_line2" style="@style/RouteTabVerticalDivideLine" />
+            <com.baidu.navisdk.routetab.view.item.vertical.MotorRouteTabVerticalItem android:id="@id/multi_tabs_three" android:visibility="gone" style="@style/SingleRouteTabVerticalItem" />
+        </LinearLayout>
+        <FrameLayout android:id="@id/single_tab_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="2.0dip" android:layout_marginBottom="7.0dip">
+            <com.baidu.navisdk.routetab.view.item.vertical.MotorRouteTabVerticalItem android:id="@id/single_tab" style="@style/SingleRouteTabVerticalItem" />
+        </FrameLayout>
+    </FrameLayout>
+    <View android:id="@id/divider" android:background="#ffeaeaea" android:layout_width="fill_parent" android:layout_height="1.0px" android:layout_below="@id/route_tab_view" />
+    <com.baidu.navisdk.routetab.view.bar.MotorRRBottomBar android:id="@id/bottom_bar" android:layout_width="fill_parent" android:layout_height="58.0dip" android:layout_below="@id/divider" />
+</merge>

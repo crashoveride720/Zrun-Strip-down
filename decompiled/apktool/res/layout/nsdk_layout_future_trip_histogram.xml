@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="@dimen/nsdk_new_future_trip_main_panel_mid_zone_height" android:layout_marginTop="1.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/top_line" android:visibility="visible" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:layout_marginBottom="105.0dip" android:layout_alignParentBottom="true" style="@style/FutureTripMainPanelLineStyle" />
+    <View android:id="@id/mid_line" android:visibility="visible" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:layout_marginBottom="69.0dip" android:layout_alignParentBottom="true" style="@style/FutureTripMainPanelLineStyle" />
+    <View android:id="@id/vertical_mid_line" android:background="#ff000000" android:visibility="visible" android:layout_width="1.5dip" android:layout_height="fill_parent" android:layout_centerHorizontal="true" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/histogram" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/histogram_recall_fail" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/item_guide" android:background="@drawable/nsdk_drawable_future_trip_histogram_item_guide" android:visibility="gone" android:layout_width="107.0dip" android:layout_height="17.0dip" android:layout_marginLeft="74.0dip" android:layout_marginBottom="33.0dip" android:layout_alignParentBottom="true" />
+    <View android:id="@id/bottom_divider" android:background="#ffdadada" android:layout_width="fill_parent" android:layout_height="1.0px" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="33.0dip" android:layout_alignParentBottom="true" />
+    <ImageView android:id="@id/select_item_time_iv" android:background="@drawable/nsdk_drawable_future_trip_item_select_time_bg" android:visibility="visible" android:layout_width="@dimen/nsdk_new_future_trip_select_time_width" android:layout_height="@dimen/nsdk_new_future_trip_select_time_height" android:layout_marginBottom="2.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="11.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9.0dip" android:text="21:00出发" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    <com.baidu.navisdk.histogram.view.HistogramBottomHighLightView android:id="@id/histogram_bottom_select" android:layout_width="fill_parent" android:layout_height="33.0dip" android:layout_alignParentBottom="true" />
+</RelativeLayout>

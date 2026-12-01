@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/item_drink_0" android:layout_width="fill_parent" android:layout_height="70.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/remind_type_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="起床" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/select_time_tv" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="08:00" android:layout_marginEnd="30.0dip" app:drawableEndCompat="@mipmap/next_level_icon_2" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/switch_s" app:layout_constraintTop_toTopOf="parent" />
+    <Switch android:id="@id/switch_s" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/selector_switch_thumb1" android:track="@drawable/selector_switch_track" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

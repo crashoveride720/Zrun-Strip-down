@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_card_list_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <RelativeLayout android:id="@id/wallet_rl" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <ImageView android:id="@id/wallet_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/wallet_icon" android:layout_centerVertical="true" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/wallet_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallet_title" android:layout_centerVertical="true" android:layout_marginStart="20.0dip" android:layout_toEndOf="@id/wallet_iv" />
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_alignParentEnd="true" />
+        <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/carte_rl" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginHorizontal="20.0dip" app:layout_constraintTop_toBottomOf="@id/wallet_rl">
+        <ImageView android:id="@id/carte_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/carte_icon" android:layout_centerVertical="true" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:id="@id/carte_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/carte_title" android:layout_centerVertical="true" android:layout_marginStart="20.0dip" android:layout_toEndOf="@id/carte_iv" />
+        <TextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_alignParentEnd="true" />
+        <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" />
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="47.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0sp" android:textColor="#ff333333" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/nsdk_ugc_details_card_padding_left_right" android:text="@string/nsdk_string_ugc_user_comment" />
+    <TextView android:textSize="14.0sp" android:textColor="#ff999999" android:id="@id/ugc_event_details_comment_num" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

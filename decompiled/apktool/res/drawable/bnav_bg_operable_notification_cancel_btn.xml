@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="28.0dip" />
+            <gradient android:startColor="#ff3377ff" android:endColor="#ff4da9ff" android:angle="0.0" android:type="linear" />
+        </shape>
+    </item>
+    <item android:left="1.0dip" android:top="1.0dip" android:right="1.0dip" android:bottom="1.0dip">
+        <shape android:shape="rectangle">
+            <corners android:radius="28.0dip" />
+            <solid android:color="@color/nsdk_operable_notification_cancel_btn_bg" />
+        </shape>
+    </item>
+</layer-list>

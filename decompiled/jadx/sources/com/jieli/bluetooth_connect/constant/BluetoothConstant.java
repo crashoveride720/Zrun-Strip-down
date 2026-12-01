@@ -1,0 +1,89 @@
+package com.jieli.bluetooth_connect.constant;
+
+import com.jieli.bluetooth_connect.BuildConfig;
+import com.qix.library.command.CommandCode;
+import java.util.Arrays;
+import java.util.UUID;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class BluetoothConstant {
+    public static final int ALL_FILTER = -1;
+    public static final String BLE_FUNCTION = "ble";
+    public static final int BLE_MTU_MAX = 509;
+    public static final int BLE_MTU_MIN = 20;
+    public static final String BLUETOOTH_MANAGER = "bluetooth";
+    public static final String BOUND_FUNCTION = "bound";
+    public static final int CLASSIC_FILTER = 8;
+    public static final String CLASSIC_FUNCTION = "classic";
+    public static final int CONNECT_BLE_OR_SPP_TIMEOUT = 30000;
+    public static final int CONNECT_STATE_CONNECTED = 2;
+    public static final int CONNECT_STATE_CONNECTING = 1;
+    public static final int CONNECT_STATE_DISCONNECT = 0;
+    public static final int CONNECT_TIMEOUT = 40000;
+    public static final int DEFAULT_SCAN_TIMEOUT = 8000;
+    public static final int DEFAULT_SEND_CMD_TIMEOUT = 2000;
+    public static final String DISCOVERY_FUNCTION = "discovery";
+    public static final String FILTER_FLAG = "JLAISDK";
+    public static final int FLAG_FILTER = 1;
+    public static final int HASH_FILTER = 2;
+    public static final String HISTORY_FUNCTION = "history";
+    public static final int HISTORY_OP_ADD = 0;
+    public static final int HISTORY_OP_DELETE = 1;
+    public static final int HISTORY_OP_MODIFY = 2;
+    public static final boolean IS_CHANGE_ACTIVITY_DEVICE = false;
+    public static final int JL_VID = 1494;
+    public static final String KEY_BLE_NOTIFICATION_CHARACTERISTIC_UUID = "ble_notification_characteristic_uuid";
+    public static final String KEY_BLE_SERVICE_UUID = "ble_service_uuid";
+    public static final String KEY_BLE_WRITE_CHARACTERISTIC_UUID = "ble_write_characteristic_uuid";
+    public static final int NONE_FILTER = 0;
+    public static final int OTA_FILTER = 4;
+    public static final String OTA_FILTER_FLAG = "JLOTA";
+    public static final int PAIR_OR_UNPAIR_TIMEOUT = 30000;
+    public static final int PHY_LE_1M_MASK = 1;
+    public static final int PHY_LE_2M_MASK = 2;
+    public static final int PHY_LE_CODED_MASK = 4;
+    public static final int PROTOCOL_TYPE_BLE = 0;
+    public static final int PROTOCOL_TYPE_CLASSIC = 2;
+    public static final int PROTOCOL_TYPE_GATT_OVER_BR_EDR = 3;
+    public static final int PROTOCOL_TYPE_SPP = 1;
+    public static final int RETRY_TIMES = 5;
+    public static final int SCAN_TYPE_ALL = 2;
+    public static final int SCAN_TYPE_BLE = 0;
+    public static final int SCAN_TYPE_CLASSIC = 1;
+    public static final int SEND_DATA_MAX_TIMEOUT = 6000;
+    public static final String SPP_FUNCTION = "spp";
+    public static final int TRANSPORT_AUTO = 0;
+    public static final int TRANSPORT_BREDR = 1;
+    public static final int TRANSPORT_LE = 2;
+    public static final int TWS_HEADSET_STATUS_CONNECTED = 2;
+    public static final int TWS_HEADSET_STATUS_CONNECTING = 3;
+    public static final int TWS_HEADSET_STATUS_DISCONNECTED = 1;
+    public static final int TWS_HEADSET_STATUS_DISMISS = 0;
+    public static final int WRITE_TYPE_NONE = 0;
+    public static byte[] AUTH_VID = {5, CommandCode.COMMAND_REQ_ALARM_RING};
+    public static boolean IS_LOG_BLE_SEND = false;
+    public static boolean IS_CALLBACK_IN_MAIN = true;
+    public static final UUID UUID_SERVICE = UUID.fromString("0000ae00-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_WRITE = UUID.fromString("0000ae01-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_NOTIFICATION = UUID.fromString("0000ae02-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_CLIENT_CHARACTERISTIC_CONFIG = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_HFP = UUID.fromString("0000111e-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_A2DP = UUID.fromString("0000110b-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_SPP = UUID.fromString("00001101-0000-1000-8000-00805f9b34fb");
+    public static final UUID UUID_JIE_LI_SPP = UUID.fromString("0000ae00-0000-1000-8000-00805f9b34fc");
+
+    public static int getLibVersionCode() {
+        return 10801;
+    }
+
+    public static String getLibVersionName() {
+        return BuildConfig.VERSION_NAME;
+    }
+
+    public static void setAuthVid(byte[] bArr) {
+        if (bArr == null || bArr.length != 2 || Arrays.equals(AUTH_VID, bArr)) {
+            return;
+        }
+        AUTH_VID = bArr;
+    }
+}

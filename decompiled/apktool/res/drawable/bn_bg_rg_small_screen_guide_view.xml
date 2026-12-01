@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/bnav_ss_guide_panel_bg_color" />
+    <corners android:radius="@dimen/nsdk_rg_guide_panel_ss_corner_radius" />
+</shape>

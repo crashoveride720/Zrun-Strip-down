@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_more_setting_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/toolbar" layout="@layout/activity_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <RelativeLayout android:id="@id/not_disturb_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/other_setting_not_disturb" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <Switch android:id="@id/not_disturb_switch" android:layout_width="50.0dip" android:layout_height="50.0dip" android:thumb="@drawable/selector_switch_thumb1" android:layout_centerVertical="true" android:track="@drawable/selector_switch_track" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/start_time_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_start_time" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/not_disturb_start_time_tv" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="08:00" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/end_time_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_end_time" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/not_disturb_end_time_tv" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="22:00" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/raise_wrist_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/other_setting_bright_screen" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <Switch android:id="@id/raise_wrist_switch" android:layout_width="50.0dip" android:layout_height="50.0dip" android:thumb="@drawable/selector_switch_thumb1" android:layout_centerVertical="true" android:track="@drawable/selector_switch_track" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/screen_time_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/other_setting_screen_time" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/screen_time_tv" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="10s" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/time_mode_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/other_setting_time_mode" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/time_mode_tv" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="24小时制" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/length_unit_mode_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/other_setting_length_unit" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/length_unit_mode_tv" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="公制" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/device_upgrade_rl" android:layout_width="fill_parent" android:layout_height="70.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/font_color_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/badge_upgrade_title" android:layout_centerVertical="true" android:layout_marginStart="30.0dip" />
+                <TextView android:textColor="@color/font_color_black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="50.0dip" android:text="" android:layout_centerVertical="true" android:drawableEnd="@mipmap/next_level_icon" android:layout_marginEnd="30.0dip" android:layout_alignParentEnd="true" />
+                <View android:background="@color/dividing_line" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="20.0dip" />
+            </RelativeLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

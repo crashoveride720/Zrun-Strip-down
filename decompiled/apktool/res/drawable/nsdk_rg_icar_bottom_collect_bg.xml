@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/navi_dimens_0dp" android:bottom="@dimen/nsdk_rg_land_bottom_fixed_btn_margin_bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+            <corners android:bottomLeftRadius="@dimen/nsdk_rg_icar_lane_radius_size" android:bottomRightRadius="@dimen/nsdk_rg_icar_lane_radius_size" />
+        </shape>
+    </item>
+</layer-list>

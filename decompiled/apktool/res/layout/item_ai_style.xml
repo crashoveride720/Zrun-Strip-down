@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ai_style_item" android:tag="layout/item_ai_style_0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="2.0dip" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/img_rl" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/ai_style_iv" android:padding="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/device_ai_dial" android:adjustViewBounds="true" />
+        <ImageView android:id="@id/selected_icon" android:padding="5.0dip" android:visibility="gone" android:layout_width="25.0dip" android:layout_height="25.0dip" android:src="@mipmap/select_icon" android:layout_alignBottom="@id/ai_style_iv" android:layout_alignEnd="@id/ai_style_iv" />
+    </RelativeLayout>
+    <TextView android:textSize="14.0sp" android:textColor="@color/font_color_black" android:gravity="center" android:id="@id/style_name_tv" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/img_rl" />
+</androidx.constraintlayout.widget.ConstraintLayout>

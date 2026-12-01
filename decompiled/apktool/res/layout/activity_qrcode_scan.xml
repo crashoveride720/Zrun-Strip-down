@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/activity_qrcode_scan_0" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.camera.view.PreviewView android:id="@id/preview_view" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageButton android:layout_gravity="start|center|top" android:id="@id/back_btn" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dip" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="36.0dip" android:src="@mipmap/ic_back" android:contentDescription="@string/back" android:layout_marginStart="16.0dip" app:tint="@color/white" />
+    <FrameLayout android:layout_gravity="center" android:id="@id/scan_box" android:background="@drawable/qr_scan_box_border" android:layout_width="263.0dip" android:layout_height="263.0dip">
+        <ImageView android:layout_gravity="center|top" android:id="@id/scan_line" android:layout_width="fill_parent" android:layout_height="2.0dip" android:src="@drawable/qr_scan_line" />
+        <View android:layout_gravity="start|center|top" android:background="@drawable/qr_scan_corner" android:layout_width="24.0dip" android:layout_height="24.0dip" />
+        <View android:layout_gravity="end|center|top" android:background="@drawable/qr_scan_corner" android:layout_width="24.0dip" android:layout_height="24.0dip" android:rotation="90.0" />
+        <View android:layout_gravity="start|bottom|center" android:background="@drawable/qr_scan_corner" android:layout_width="24.0dip" android:layout_height="24.0dip" android:rotation="270.0" />
+        <View android:layout_gravity="end|bottom|center" android:background="@drawable/qr_scan_corner" android:layout_width="24.0dip" android:layout_height="24.0dip" android:rotation="180.0" />
+        <ImageButton android:layout_gravity="bottom|center" android:id="@id/flashlight_btn" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dip" android:layout_width="37.0dip" android:layout_height="37.0dip" android:layout_marginBottom="10.0dip" android:src="@mipmap/flashlight_icon" android:contentDescription="@string/qr_flashlight" app:tint="@android:color/white" />
+    </FrameLayout>
+</FrameLayout>

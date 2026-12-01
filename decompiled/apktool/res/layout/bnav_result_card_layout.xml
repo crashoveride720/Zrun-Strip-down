@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.viewpager.widget.ViewPager android:id="@id/bnav_vp_result" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <com.baidu.navisdk.module.navifeedback.ugcfee.ui.BNNaviResultIndicatorView android:layout_gravity="bottom" android:id="@id/bnav_indicator" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="5.0dip" />
+</FrameLayout>

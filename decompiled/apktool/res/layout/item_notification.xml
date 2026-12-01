@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/item_notification_0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="20.0dip" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/notify_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/notify_alipay_icon" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/font_color_2" android:id="@id/notify_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="支付宝" android:layout_marginStart="15.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/notify_icon" app:layout_constraintTop_toTopOf="parent" />
+    <Switch android:id="@id/switch_s" android:layout_width="wrap_content" android:layout_height="wrap_content" android:thumb="@drawable/selector_switch_thumb1" android:track="@drawable/selector_switch_track" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

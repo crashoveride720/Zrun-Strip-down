@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/dimen_5dp" android:paddingBottom="@dimen/dimen_5dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dimen_15dp" android:paddingEnd="@dimen/dimen_15dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/img_album_item_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/picture_image_placeholder" />
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="@dimen/dimen_8dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_20dp">
+            <TextView android:textSize="@dimen/dimen_14sp" android:textColor="@color/color_585858" android:layout_gravity="center" android:id="@id/tv_album_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="文件名" />
+            <TextView android:textSize="@dimen/dimen_14sp" android:textColor="@color/color_585858" android:layout_gravity="center" android:id="@id/tv_album_progress" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50%" android:layout_marginStart="@dimen/dimen_15dp" />
+        </LinearLayout>
+        <com.control.progressbar.RoundCornerProgressBar android:layout_gravity="center" android:id="@id/progress_album_send" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/dimen_5dp" android:layout_marginTop="@dimen/dimen_10dp" app:rcBackgroundColor="@color/colorProgressBg" app:rcMax="100.0" app:rcProgressColor="@color/colorProgress" app:rcRadius="@dimen/dimen_10dp" />
+    </LinearLayout>
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/img_album_item_delete" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dimen_8dp" app:srcCompat="@mipmap/album_delete" />
+</LinearLayout>

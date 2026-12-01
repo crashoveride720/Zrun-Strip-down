@@ -1,0 +1,162 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: original.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- png
+- jpg
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- mp3
+- ogg
+- lib/arm64-v8a/libBDSpeechDecoder_V1.so
+- lib/arm64-v8a/libBaiduMapSDK_base_v7_6_4.so
+- lib/arm64-v8a/libBaiduMapSDK_map_for_navi_v7_6_4.so
+- lib/arm64-v8a/libLaneSeg.so
+- lib/arm64-v8a/libNative.so
+- lib/arm64-v8a/libSparkChain.so
+- lib/arm64-v8a/libapp_BaiduNaviApplib.so
+- lib/arm64-v8a/libavcodec.so
+- lib/arm64-v8a/libavdevice.so
+- lib/arm64-v8a/libavfilter.so
+- lib/arm64-v8a/libavformat.so
+- lib/arm64-v8a/libavutil.so
+- lib/arm64-v8a/libbd_etts.so
+- lib/arm64-v8a/libbd_tts_log.so
+- lib/arm64-v8a/libc++_shared.so
+- lib/arm64-v8a/libcbuf.so
+- lib/arm64-v8a/libcrashsdk.so
+- lib/arm64-v8a/libdecoder.so
+- lib/arm64-v8a/libeasyopus.so
+- lib/arm64-v8a/libffmpegkit.so
+- lib/arm64-v8a/libffmpegkit_abidetect.so
+- lib/arm64-v8a/libfrpc.so
+- lib/arm64-v8a/libgnustl_shared.so
+- lib/arm64-v8a/libimage_processing_util_jni.so
+- lib/arm64-v8a/libjl_auth.so
+- lib/arm64-v8a/libjl_crc.so
+- lib/arm64-v8a/libjl_enc.so
+- lib/arm64-v8a/libjl_fatfs.so
+- lib/arm64-v8a/libjl_opus.so
+- lib/arm64-v8a/libjl_ota_auth.so
+- lib/arm64-v8a/libjl_pack_format.so
+- lib/arm64-v8a/libjl_speex.so
+- lib/arm64-v8a/liblocSDK8b.so
+- lib/arm64-v8a/libmmkv.so
+- lib/arm64-v8a/liboboe-audio-recorder.so
+- lib/arm64-v8a/liboboe.so
+- lib/arm64-v8a/libopus.so
+- lib/arm64-v8a/libopusenc.so
+- lib/arm64-v8a/libsilk.so
+- lib/arm64-v8a/libspark.so
+- lib/arm64-v8a/libst_opus.so
+- lib/arm64-v8a/libst_speex.so
+- lib/arm64-v8a/libsurface_util_jni.so
+- lib/arm64-v8a/libswresample.so
+- lib/arm64-v8a/libswscale.so
+- lib/arm64-v8a/libtiny_magic.so
+- lib/arm64-v8a/libucrash-core.so
+- lib/arm64-v8a/libucrash.so
+- lib/arm64-v8a/libumeng-spy.so
+- lib/arm64-v8a/libumonitor.so
+- lib/arm64-v8a/libwatchchat_wa_native_poc.so
+- lib/armeabi-v7a/libBDSpeechDecoder_V1.so
+- lib/armeabi-v7a/libBaiduMapSDK_base_v7_6_4.so
+- lib/armeabi-v7a/libBaiduMapSDK_map_for_navi_v7_6_4.so
+- lib/armeabi-v7a/libLaneSeg.so
+- lib/armeabi-v7a/libNative.so
+- lib/armeabi-v7a/libSparkChain.so
+- lib/armeabi-v7a/libapp_BaiduNaviApplib.so
+- lib/armeabi-v7a/libavcodec.so
+- lib/armeabi-v7a/libavcodec_neon.so
+- lib/armeabi-v7a/libavdevice.so
+- lib/armeabi-v7a/libavdevice_neon.so
+- lib/armeabi-v7a/libavfilter.so
+- lib/armeabi-v7a/libavfilter_neon.so
+- lib/armeabi-v7a/libavformat.so
+- lib/armeabi-v7a/libavformat_neon.so
+- lib/armeabi-v7a/libavutil.so
+- lib/armeabi-v7a/libavutil_neon.so
+- lib/armeabi-v7a/libbd_etts.so
+- lib/armeabi-v7a/libbd_tts_log.so
+- lib/armeabi-v7a/libc++_shared.so
+- lib/armeabi-v7a/libcbuf.so
+- lib/armeabi-v7a/libcrashsdk.so
+- lib/armeabi-v7a/libdecoder.so
+- lib/armeabi-v7a/libeasyopus.so
+- lib/armeabi-v7a/libffmpegkit.so
+- lib/armeabi-v7a/libffmpegkit_abidetect.so
+- lib/armeabi-v7a/libffmpegkit_armv7a_neon.so
+- lib/armeabi-v7a/libfrpc.so
+- lib/armeabi-v7a/libgnustl_shared.so
+- lib/armeabi-v7a/libimage_processing_util_jni.so
+- lib/armeabi-v7a/libjl_auth.so
+- lib/armeabi-v7a/libjl_crc.so
+- lib/armeabi-v7a/libjl_enc.so
+- lib/armeabi-v7a/libjl_fatfs.so
+- lib/armeabi-v7a/libjl_opus.so
+- lib/armeabi-v7a/libjl_ota_auth.so
+- lib/armeabi-v7a/libjl_pack_format.so
+- lib/armeabi-v7a/libjl_speex.so
+- lib/armeabi-v7a/liblocSDK8b.so
+- lib/armeabi-v7a/libmmkv.so
+- lib/armeabi-v7a/liboboe-audio-recorder.so
+- lib/armeabi-v7a/liboboe.so
+- lib/armeabi-v7a/libopus.so
+- lib/armeabi-v7a/libopusenc.so
+- lib/armeabi-v7a/libsilk.so
+- lib/armeabi-v7a/libspark.so
+- lib/armeabi-v7a/libst_opus.so
+- lib/armeabi-v7a/libst_speex.so
+- lib/armeabi-v7a/libsurface_util_jni.so
+- lib/armeabi-v7a/libswresample.so
+- lib/armeabi-v7a/libswresample_neon.so
+- lib/armeabi-v7a/libswscale.so
+- lib/armeabi-v7a/libswscale_neon.so
+- lib/armeabi-v7a/libtiny_magic.so
+- lib/armeabi-v7a/libucrash-core.so
+- lib/armeabi-v7a/libucrash.so
+- lib/armeabi-v7a/libumeng-spy.so
+- lib/armeabi-v7a/libumonitor.so
+- lib/armeabi-v7a/libwatchchat_wa_native_poc.so
+- webp
+- wav
+- gif
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+  renameManifestPackage: null
+sdkInfo:
+  minSdkVersion: '26'
+  targetSdkVersion: '36'
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  DebugProbesKt.bin: '8'
+  hsdp.properties: '8'
+  kotlin-tooling-metadata.json: '8'
+  play-services-ads-api.properties: '8'
+  play-services-ads-identifier.properties: '8'
+  play-services-ads.properties: '8'
+  play-services-appset.properties: '8'
+  play-services-base.properties: '8'
+  play-services-basement.properties: '8'
+  play-services-measurement-base.properties: '8'
+  play-services-measurement-sdk-api.properties: '8'
+  play-services-tasks.properties: '8'
+  simplelogger.properties: '8'
+  user-messaging-platform.properties: '8'
+  com/watchchat/whatsapp/sdk/emoji/LICENSE.txt: '8'
+  com/watchchat/whatsapp/sdk/emoji/emoji-catalog.tsv: '8'
+  okhttp3/internal/publicsuffix/NOTICE: '8'
+  okhttp3/internal/publicsuffix/publicsuffixes.gz: '8'
+  org/bouncycastle/x509/CertPathReviewerMessages.properties: '8'
+  org/bouncycastle/x509/CertPathReviewerMessages_de.properties: '8'
+usesFramework:
+  ids:
+  - 1
+  tag: null
+version: 2.7.0-dirty
+versionInfo:
+  versionCode: '2026112019'
+  versionName: 2.9.9
