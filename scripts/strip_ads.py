@@ -20,7 +20,7 @@ def unique_file(root: Path, rel: str) -> Path:
     return p
 
 def get_method(src: str, name: str) -> re.Match:
-    matches = list(re.finditer(r'(?ms)^\\.method[^\\n]*\\b' + re.escape(name) + r'\\([^)]*\\)[^\\n]*\\n.*?^\\.end method\\s*', src))
+    matches = list(re.finditer(r'(?ms)^\.method[^\n]*\b' + re.escape(name) + r'\([^)]*\)[^\n]*\n.*?^\.end method\s*', src))
     if len(matches) != 1:
         raise SystemExit(f'Expected exactly one {name} method, found {len(matches)}')
     return matches[0]
