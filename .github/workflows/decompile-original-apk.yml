@@ -1,0 +1,83 @@
+name: Decompile original ZRun APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Apktool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool curl jq unzip
+
+      - name: Download JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' | head -n 1)"
+          test -n "$URL"
+          curl -fL "$URL" -o /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          JADXBIN="$(find /tmp/jadx -type f -name jadx | head -n 1)"
+          test -n "$JADXBIN"
+          echo "JADX_BIN=$JADXBIN" >> "$GITHUB_ENV"
+
+      - name: Download and verify original release APK
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/zrun
+          curl -fL "https://github.com/crashoveride720/Zrun-Strip-down/releases/download/Strip_down/com.zijun.zrun_2.9.9.apk" -o /tmp/zrun/original.apk
+          echo "294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1  /tmp/zrun/original.apk" | sha256sum -c -
+
+      - name: Decompile DEX to Java source
+        run: |
+          mkdir -p decompiled
+          "$JADX_BIN" --show-bad-code --deobf --no-res -d decompiled/jadx /tmp/zrun/original.apk
+
+      - name: Decode manifest and Android resources
+        run: |
+          apktool d --force --no-src -o decompiled/apktool /tmp/zrun/original.apk
+          # Native libraries are retained in the original release asset and are not duplicated in Git.
+          rm -rf decompiled/apktool/lib
+
+      - name: Record tool and source provenance
+        run: |
+          {
+            echo "# Decompilation provenance"
+            echo
+            echo "- Source APK: GitHub Release `Strip_down`"
+            echo "- Source SHA-256: `294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1`"
+            echo "- JADX: latest release at workflow execution time"
+            echo "- Apktool: Ubuntu runner package"
+            echo "- Native libraries are not duplicated; use the original APK release asset."
+            echo "- Decompiled Java is a reconstruction from DEX and may not reproduce original source names or comments."
+          } > decompiled/README.md
+
+      - name: Commit decoded files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decompiled/
+          if git diff --cached --quiet; then
+            echo "No decompiled output changes to commit."
+          else
+            git commit -m "Add JADX source and Apktool resource decode"
+            git push
+          fi
