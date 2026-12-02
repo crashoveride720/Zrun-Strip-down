@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: zrun-rebuild-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   rebuild:
@@ -157,7 +157,7 @@ jobs:
             echo "::error::A forbidden or unnecessary permission remains in the stripped APK."
             exit 1
           fi
-          if find work/zrun-stripped/smali* -type f \\( -path '*/com/google/android/gms/ads/*' -o -path '*/com/google/android/gms/internal/ads/*' \\) | grep .; then
+          if find work/zrun-stripped/smali* -type f \( -path '*/com/google/android/gms/ads/*' -o -path '*/com/google/android/gms/internal/ads/*' \) | grep .; then
             echo "::error::AdMob bytecode remains in the decoded build tree."
             exit 1
           fi
