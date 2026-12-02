@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -90,7 +90,7 @@ jobs:
           zip -qr work/startup-smali-inspect.zip work/startup-smali-inspect
 
       - name: Upload startup Smali inspection
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zrun-startup-smali-inspection
           path: work/startup-smali-inspect.zip
@@ -124,7 +124,7 @@ jobs:
           sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
 
       - name: Upload rebuilt baseline APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zrun-baseline-rebuilt
           path: |
@@ -153,7 +153,7 @@ jobs:
           sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
 
       - name: Upload rebuilt ZRun APKs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zrun-stripped-build
           path: |
