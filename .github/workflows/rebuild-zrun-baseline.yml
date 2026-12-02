@@ -128,6 +128,13 @@ jobs:
           cp -a work/zrun-decoded work/zrun-stripped
           python3 scripts/strip_ads.py work/zrun-stripped
           apktool b work/zrun-stripped --output work/zrun-stripped-unsigned.apk
+          keytool -genkeypair -v \
+            -keystore work/zrun-rebuild.jks \
+            -storepass changeit \
+            -keypass changeit \
+            -alias zrun-rebuild \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
 
       - name: Audit privacy-stripped APK
         shell: bash
