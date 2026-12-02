@@ -1,6 +1,14 @@
 name: Publish ZRun Strip Down release
 
 on:
+  # One-time/bootstrap path: committing this workflow on main starts publication
+  # from the already successful final build artifact below.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-zrun-release.yml
+  # Normal path for future successful builds from the working branch.
   workflow_run:
     workflows:
       - Build privacy-stripped ZRun
@@ -15,13 +23,13 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check out release notes
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Download the successful build artifact
         uses: actions/download-artifact@v6
@@ -29,12 +37,13 @@ jobs:
           name: zrun-stripped-build
           path: release-assets
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+          # Bootstrap from the already-passed final build; otherwise use the triggering build.
+          run-id: ${{ github.event.workflow_run.id || '46933865380' }}
 
       - name: Publish v1.0.0 if it does not already exist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
