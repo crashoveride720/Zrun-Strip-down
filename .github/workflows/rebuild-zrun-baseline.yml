@@ -151,8 +151,8 @@ jobs:
             echo "::error::A forbidden or unnecessary permission remains in the stripped APK."
             exit 1
           fi
-          if unzip -l work/zrun-stripped-unsigned.apk | grep -E 'com/google/android/gms/(ads|internal/ads)/'; then
-            echo "::error::AdMob bytecode remains in the stripped APK."
+          if find work/zrun-stripped/smali* -type f \\( -path '*/com/google/android/gms/ads/*' -o -path '*/com/google/android/gms/internal/ads/*' \\) | grep .; then
+            echo "::error::AdMob bytecode remains in the decoded build tree."
             exit 1
           fi
           echo "Privacy audit passed: ad bytecode and targeted high-risk permissions are absent."
