@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - rebuild-original-zrun
+      - privacy-strip-zrun
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
       - "docs/rebuild-strategy.md"
