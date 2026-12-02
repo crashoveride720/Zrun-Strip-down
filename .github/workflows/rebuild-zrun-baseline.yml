@@ -1,4 +1,4 @@
-name: Rebuild and strip original ZRun
+name: Build privacy-stripped ZRun
 
 on:
   push:
@@ -104,42 +104,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Rebuild unmodified baseline APK
-        run: apktool b work/zrun-decoded --output work/zrun-baseline-unsigned.apk
-
-      - name: Align, sign and verify baseline APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          keytool -genkeypair -v \
-            -keystore work/zrun-rebuild.jks \
-            -storepass changeit \
-            -keypass changeit \
-            -alias zrun-rebuild \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
-          zipalign -f -p 4 work/zrun-baseline-unsigned.apk work/zrun-baseline-aligned.apk
-          apksigner sign \
-            --ks work/zrun-rebuild.jks \
-            --ks-key-alias zrun-rebuild \
-            --ks-pass pass:changeit \
-            --key-pass pass:changeit \
-            --out work/zrun-baseline-rebuilt.apk \
-            work/zrun-baseline-aligned.apk
-          apksigner verify --verbose --print-certs work/zrun-baseline-rebuilt.apk
-          aapt dump badging work/zrun-baseline-rebuilt.apk | sed -n '1,8p'
-          sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
-
-      - name: Upload rebuilt baseline APK
-        uses: actions/upload-artifact@v6
-        with:
-          name: zrun-baseline-rebuilt
-          path: |
-            work/zrun-baseline-rebuilt.apk
-            work/SHA256SUMS.txt
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Build first stripped ZRun APK
         shell: bash
         run: |
@@ -182,7 +146,7 @@ jobs:
             work/zrun-stripped-aligned.apk
           apksigner verify --verbose --print-certs work/zrun-stripped.apk
           aapt dump badging work/zrun-stripped.apk | sed -n '1,8p'
-          sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
+          sha256sum work/zrun-stripped.apk | tee work/SHA256SUMS.txt
 
       - name: Upload rebuilt ZRun APKs
         uses: actions/upload-artifact@v6
