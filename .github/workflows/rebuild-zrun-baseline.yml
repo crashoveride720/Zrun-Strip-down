@@ -78,6 +78,23 @@ jobs:
       - name: Decode original APK with Apktool
         run: apktool d --force work/original.apk --output work/zrun-decoded
 
+      - name: Capture Bluetooth and QR permission Smali
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/permission-smali-inspect
+          for class in ConnectActivity C12435a QRCodeScanActivity; do
+            find work/zrun-decoded/smali* -type f -name "$class.smali" -exec cp --parents {} work/permission-smali-inspect/ \;
+          done
+          zip -qr work/permission-smali-inspect.zip work/permission-smali-inspect
+      - name: Upload Bluetooth and QR permission Smali inspection
+        uses: actions/upload-artifact@v6
+        with:
+          name: zrun-permission-smali-inspection
+          path: work/permission-smali-inspect.zip
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Inspect decoded startup Smali
         shell: bash
         run: |
