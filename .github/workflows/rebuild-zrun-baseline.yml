@@ -7,6 +7,10 @@ on:
       - privacy-strip-zrun
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
+      - ".github/workflows/publish-zrun-release.yml"
+      - "README.md"
+      - "docs/PROJECT-CLOSEOUT.md"
+      - "docs/release-notes.md"
       - "docs/rebuild-strategy.md"
       - "scripts/strip_ads.py"
   pull_request:
