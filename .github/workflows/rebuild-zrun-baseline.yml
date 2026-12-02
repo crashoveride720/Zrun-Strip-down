@@ -1,12 +1,23 @@
-name: Rebuild and strip original ZRun
+name: Build privacy-stripped ZRun
 
 on:
   push:
     branches:
       - rebuild-original-zrun
+      - privacy-strip-zrun
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
+      - ".github/workflows/publish-zrun-release.yml"
+      - "README.md"
+      - "docs/PROJECT-CLOSEOUT.md"
+      - "docs/release-notes.md"
       - "docs/rebuild-strategy.md"
+      - "scripts/strip_ads.py"
+  pull_request:
+    branches:
+      - rebuild-original-zrun
+    paths:
+      - ".github/workflows/rebuild-zrun-baseline.yml"
       - "scripts/strip_ads.py"
   workflow_dispatch:
 
@@ -15,7 +26,7 @@ permissions:
 
 concurrency:
   group: zrun-rebuild-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   rebuild:
@@ -71,6 +82,23 @@ jobs:
       - name: Decode original APK with Apktool
         run: apktool d --force work/original.apk --output work/zrun-decoded
 
+      - name: Capture Bluetooth and QR permission Smali
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/permission-smali-inspect
+          for class in ConnectActivity C12435a QRCodeScanActivity; do
+            find work/zrun-decoded/smali* -type f -name "$class.smali" -exec cp --parents {} work/permission-smali-inspect/ \;
+          done
+          zip -qr work/permission-smali-inspect.zip work/permission-smali-inspect
+      - name: Upload Bluetooth and QR permission Smali inspection
+        uses: actions/upload-artifact@v6
+        with:
+          name: zrun-permission-smali-inspection
+          path: work/permission-smali-inspect.zip
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Inspect decoded startup Smali
         shell: bash
         run: |
@@ -97,42 +125,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Rebuild unmodified baseline APK
-        run: apktool b work/zrun-decoded --output work/zrun-baseline-unsigned.apk
-
-      - name: Align, sign and verify baseline APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          keytool -genkeypair -v \
-            -keystore work/zrun-rebuild.jks \
-            -storepass changeit \
-            -keypass changeit \
-            -alias zrun-rebuild \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
-          zipalign -f -p 4 work/zrun-baseline-unsigned.apk work/zrun-baseline-aligned.apk
-          apksigner sign \
-            --ks work/zrun-rebuild.jks \
-            --ks-key-alias zrun-rebuild \
-            --ks-pass pass:changeit \
-            --key-pass pass:changeit \
-            --out work/zrun-baseline-rebuilt.apk \
-            work/zrun-baseline-aligned.apk
-          apksigner verify --verbose --print-certs work/zrun-baseline-rebuilt.apk
-          aapt dump badging work/zrun-baseline-rebuilt.apk | sed -n '1,8p'
-          sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
-
-      - name: Upload rebuilt baseline APK
-        uses: actions/upload-artifact@v6
-        with:
-          name: zrun-baseline-rebuilt
-          path: |
-            work/zrun-baseline-rebuilt.apk
-            work/SHA256SUMS.txt
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Build first stripped ZRun APK
         shell: bash
         run: |
@@ -140,6 +132,38 @@ jobs:
           cp -a work/zrun-decoded work/zrun-stripped
           python3 scripts/strip_ads.py work/zrun-stripped
           apktool b work/zrun-stripped --output work/zrun-stripped-unsigned.apk
+          keytool -genkeypair -v \
+            -keystore work/zrun-rebuild.jks \
+            -storepass changeit \
+            -keypass changeit \
+            -alias zrun-rebuild \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
+
+      - name: Audit privacy-stripped APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          aapt dump permissions work/zrun-stripped-unsigned.apk | tee work/stripped-permissions.txt
+          if grep -E 'AD_ID|AD_SERVICES|READ_CONTACTS|READ_PHONE|READ_SMS|RECEIVE_SMS|CALL_LOG|ANSWER_PHONE|RECORD_AUDIO|SYSTEM_ALERT_WINDOW|IGNORE_BATTERY|ACTIVITY_RECOGNITION|FOREGROUND_SERVICE_LOCATION|BIND_NOTIFICATION_LISTENER' work/stripped-permissions.txt; then
+            echo "::error::A forbidden or unnecessary permission remains in the stripped APK."
+            exit 1
+          fi
+          admob_dir_found=false
+          for smali_root in work/zrun-stripped/smali*; do
+            [[ -d "$smali_root" ]] || continue
+            for package_dir in "$smali_root/com/google/android/gms/ads" "$smali_root/com/google/android/gms/internal/ads"; do
+              if [[ -d "$package_dir" ]]; then
+                echo "$package_dir"
+                admob_dir_found=true
+              fi
+            done
+          done
+          if [[ "$admob_dir_found" == true ]]; then
+            echo "::error::AdMob bytecode remains in the decoded build tree."
+            exit 1
+          fi
+          echo "Privacy audit passed: ad bytecode and targeted high-risk permissions are absent."
           zipalign -f -p 4 work/zrun-stripped-unsigned.apk work/zrun-stripped-aligned.apk
           apksigner sign \
             --ks work/zrun-rebuild.jks \
@@ -150,7 +174,7 @@ jobs:
             work/zrun-stripped-aligned.apk
           apksigner verify --verbose --print-certs work/zrun-stripped.apk
           aapt dump badging work/zrun-stripped.apk | sed -n '1,8p'
-          sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
+          sha256sum work/zrun-stripped.apk | tee work/SHA256SUMS.txt
 
       - name: Upload rebuilt ZRun APKs
         uses: actions/upload-artifact@v6

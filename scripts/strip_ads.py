@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Disable ZRun's startup and app-resume App Open ad paths in an Apktool tree.
-
-Privacy-policy/UMP consent and all device/BLE/media/file-transfer/OTA paths are
-left intact. Only app-open-ad startup, loading, and lifecycle registration are
-removed in this first patch.
-"""
+"""Privacy-reduce ZRun while retaining badge BLE, media transfer and firmware paths."""
 from __future__ import annotations
-import re, sys
+import re
+import sys
+import shutil
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -29,16 +26,14 @@ def patch_welcome(root: Path) -> None:
     p = unique_file(root, 'smali_classes5/com/zijun/zrun/ui/WelcomeActivity.smali')
     src = p.read_text()
     m = get_method(src, 'V')
-    # V() is the AdMob app-open ad loader. Z() is the existing, guarded
-    # post-splash router; retain the privacy-consent flow that calls V().
-    replacement = '''.method public final V()V
+    replacement = """.method public final V()V
     .locals 0
 
     invoke-virtual {p0}, Lcom/zijun/zrun/ui/WelcomeActivity;->Z()V
 
     return-void
 .end method
-'''
+"""
     p.write_text(src[:m.start()] + replacement + src[m.end():])
 
 def patch_application(root: Path) -> None:
@@ -46,9 +41,6 @@ def patch_application(root: Path) -> None:
     src = p.read_text()
     m = get_method(src, 'onCreate')
     body = src[m.start():m.end()]
-    # Keep the original branch and label structure byte-for-byte valid.
-    # Force the existing feature-gate branch to skip the AdMob initialization
-    # and MyApp$g lifecycle callback registration block.
     gate = '    if-eqz v0, :cond_1'
     if body.count(gate) != 1:
         raise SystemExit(f'Expected one MyApp AdMob gate instruction, found {body.count(gate)}')
@@ -56,18 +48,56 @@ def patch_application(root: Path) -> None:
     src = src[:m.start()] + body + src[m.end():]
     p.write_text(src)
 
-    # This is the dedicated app-open-ad lifecycle callback. Leave the class in
-    # place (avoids changing unrelated class references) but make it inert.
     callback = unique_file(root, 'smali_classes5/com/zijun/zrun/MyApp$g.smali')
     csrc = callback.read_text()
     cm = get_method(csrc, 'onActivityResumed')
-    crepl = '''.method public onActivityResumed(Landroid/app/Activity;)V
+    crepl = """.method public onActivityResumed(Landroid/app/Activity;)V
     .locals 0
 
     return-void
 .end method
-'''
+"""
     callback.write_text(csrc[:cm.start()] + crepl + csrc[cm.end():])
+
+def stub_body(header: str) -> str:
+    descriptor = header.rsplit(')', 1)[1].strip()
+    if descriptor == 'V':
+        return "    .locals 0\n\n    return-void\n"
+    if descriptor in ('J', 'D'):
+        return "    .locals 2\n\n    const-wide/16 v0, 0x0\n    return-wide v0\n"
+    if descriptor.startswith(('L', '[')):
+        return "    .locals 1\n\n    const/4 v0, 0x0\n    return-object v0\n"
+    return "    .locals 1\n\n    const/4 v0, 0x0\n    return v0\n"
+
+def stub_methods(path: Path, names: set[str], required: set[str]) -> None:
+    src = path.read_text()
+    pattern = re.compile(r'(?ms)^\.method[^\n]*\b([A-Za-z0-9_$<>]+)\([^)]*\)[^\n]*\n.*?^\.end method\s*')
+    matches = list(pattern.finditer(src))
+    found = set()
+    for m in reversed(matches):
+        name = m.group(1)
+        if name not in names:
+            continue
+        header = m.group(0).splitlines()[0]
+        found.add(name)
+        replacement = header + "\n" + stub_body(header) + ".end method\n"
+        src = src[:m.start()] + replacement + src[m.end():]
+    missing = required - found
+    if missing:
+        raise SystemExit(f'{path}: telemetry methods not found: {sorted(missing)}')
+    path.write_text(src)
+    print(f'Disabled telemetry methods in {path.name}: {", ".join(sorted(found))}')
+
+def patch_telemetry(root: Path) -> None:
+    targets = [
+        (list(root.rglob('EfsReporter.smali')), {'registerPerfCallback','flushRecordLogImmediately','getAllSdkConfig','getAllSdkConfigFromServer','refreshConfig','registerCallback','send','sendSyncImediatelly'}, {'send'}),
+        (list(root.rglob('LaunchManager.smali')), {'init','isInit','onTraceApp','onTraceBegin','onTraceEnd','onTracePage','sendLaunchCache'}, {'init','onTraceApp','onTracePage'}),
+        (list(root.rglob('MemLeakManager.smali')), {'init','isInit','setUMCustomInfo'}, {'init'}),
+    ]
+    for files, names, required in targets:
+        if len(files) != 1:
+            raise SystemExit(f'Expected one telemetry class file, found {len(files)}: {[str(x) for x in files]}')
+        stub_methods(files[0], names, required)
 
 def patch_manifest(root: Path) -> None:
     p = root / 'AndroidManifest.xml'
@@ -76,29 +106,100 @@ def patch_manifest(root: Path) -> None:
     app = manifest.find('application')
     if app is None:
         raise SystemExit('Manifest has no application element')
-    removed=[]
-    ad_perms = {
+
+    remove_permissions = {
+        'android.permission.READ_CONTACTS',
+        'android.permission.CAMERA',
+        'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS',
+        'android.permission.READ_PHONE_STATE',
+        'android.permission.READ_SMS',
+        'android.permission.RECEIVE_SMS',
+        'android.permission.ANSWER_PHONE_CALLS',
+        'android.permission.READ_PHONE_NUMBERS',
+        'android.permission.READ_CALL_LOG',
+        'android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING',
+        'android.permission.FOREGROUND_SERVICE_LOCATION',
+        'android.permission.ACTIVITY_RECOGNITION',
+        'android.permission.FOREGROUND_SERVICE_HEALTH',
+        'android.permission.USE_FULL_SCREEN_INTENT',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+        'android.permission.RECORD_AUDIO',
+        'android.permission.ACCESS_GPS',
+        'android.permission.HIGH_SAMPLING_RATE_SENSORS',
+        'android.permission.BIND_NOTIFICATION_LISTENER_SERVICE',
         'com.google.android.gms.permission.AD_ID',
         'android.permission.ACCESS_ADSERVICES_AD_ID',
         'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
         'android.permission.ACCESS_ADSERVICES_TOPICS',
     }
+    removed_permissions = []
     for node in list(manifest):
-        if node.tag == 'uses-permission' and node.get(ANDROID+'name') in ad_perms:
-            removed.append(node.get(ANDROID+'name')); manifest.remove(node)
+        if node.tag == 'uses-permission':
+            name = node.get(ANDROID + 'name')
+            if name in remove_permissions:
+                removed_permissions.append(name)
+                manifest.remove(node)
+            elif name in ('android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION'):
+                # The vendor BLE discovery and QR/device setup flows request location at runtime.
+                # Keep these permissions available on current Android versions as well as legacy.
+                node.attrib.pop(ANDROID + 'maxSdkVersion', None)
+
+    remove_components = {
+        'com.google.android.gms.ads.AdActivity',
+        'com.google.android.gms.ads.OutOfContextTestingActivity',
+        'com.google.android.gms.ads.NotificationHandlerActivity',
+        'com.google.android.gms.ads.MobileAdsInitProvider',
+        'com.google.android.gms.ads.AdService',
+        'com.zijun.zrun.core.services.NotificationReceiver',
+        'com.zijun.zrun.core.services.SliderVerificationReminderService',
+        'com.baidu.location.f',
+        'com.efs.sdk.memleaksdk.monitor.UMonitorService',
+    }
+    removed_components = []
     for node in list(app):
-        if node.tag == 'meta-data' and node.get(ANDROID+'name') == 'com.google.android.gms.ads.APPLICATION_ID':
-            removed.append('com.google.android.gms.ads.APPLICATION_ID'); app.remove(node)
+        name = node.get(ANDROID + 'name')
+        if name in remove_components:
+            removed_components.append(name)
+            app.remove(node)
+        elif node.tag == 'meta-data' and name in {
+            'com.google.android.gms.ads.APPLICATION_ID',
+            'com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING',
+            'com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION',
+            'com.baidu.lbsapi.API_KEY',
+        }:
+            removed_components.append(name)
+            app.remove(node)
+
+    app.set(ANDROID + 'allowBackup', 'false')
     tree.write(p, encoding='utf-8', xml_declaration=True)
-    print('Removed ad manifest entries:', ', '.join(removed) if removed else 'none present')
+    print('Removed permissions:', ', '.join(sorted(removed_permissions)))
+    print('Removed manifest components/metadata:', ', '.join(sorted(removed_components)))
+    print('Coarse/fine location permissions retained for vendor BLE discovery and device setup.')
+
+def remove_ad_bytecode(root: Path) -> None:
+    removed = 0
+    for smali_root in root.glob('smali*'):
+        for rel in (Path('com/google/android/gms/ads'), Path('com/google/android/gms/internal/ads')):
+            target = smali_root / rel
+            if target.exists():
+                removed += sum(1 for x in target.rglob('*.smali'))
+                shutil.rmtree(target)
+    print(f'Removed AdMob bytecode files: {removed}')
+    if removed == 0:
+        raise SystemExit('AdMob bytecode not found; refusing to claim SDK removal.')
 
 def main():
-    if len(sys.argv) != 2: raise SystemExit('Usage: strip_ads.py <apktool-decoded-directory>')
-    root=Path(sys.argv[1]).resolve()
-    if not (root/'AndroidManifest.xml').is_file(): raise SystemExit(f'Not an Apktool tree: {root}')
-    patch_welcome(root); print('Patched WelcomeActivity.V(): splash proceeds without loading App Open Ad')
-    patch_application(root); print('Removed MyApp AdMob initialization/lifecycle registration; disabled app-resume ad callback')
-    # Keep the original binary manifest untouched in this startup smoke-test build.
-    # Manifest-level ad metadata/permission cleanup will be reintroduced after launch is validated.
-    print('Privacy consent and device/BLE/media/transfer/OTA code left unchanged.')
-if __name__=='__main__': main()
+    if len(sys.argv) != 2:
+        raise SystemExit('Usage: strip_ads.py <apktool-decoded-directory>')
+    root = Path(sys.argv[1]).resolve()
+    if not (root / 'AndroidManifest.xml').is_file():
+        raise SystemExit(f'Not an Apktool tree: {root}')
+    patch_welcome(root)
+    patch_application(root)
+    patch_telemetry(root)
+    patch_manifest(root)
+    remove_ad_bytecode(root)
+    print('Preserved badge BLE, media picker/transfer, Internet/Wi-Fi, and firmware code.')
+
+if __name__ == '__main__':
+    main()
