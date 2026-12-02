@@ -7,7 +7,7 @@ on:
     types:
       - completed
     branches:
-      - privacy-strip-zrun
+      - rebuild-original-zrun
 
 permissions:
   actions: read
@@ -15,15 +15,15 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out release notes
+      - name: Check out release notes from the exact build commit
         uses: actions/checkout@v5
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
 
-      - name: Download the successful build artifact
+      - name: Download the artifact from the successful build
         uses: actions/download-artifact@v6
         with:
           name: zrun-stripped-build
@@ -31,25 +31,35 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Publish v1.0.0 if it does not already exist
+      - name: Publish the next patch release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          TAG="v1.0.0"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; leaving the published release unchanged."
+          test -s release-assets/zrun-stripped.apk
+          test -s release-assets/SHA256SUMS.txt
+          gh release list --limit 100 --json tagName,targetCommitish,createdAt > releases.json
+
+          EXISTING_TAG="$(jq -r --arg sha "$SOURCE_SHA" '.[] | select(.targetCommitish == $sha) | .tagName' releases.json | head -n 1)"
+          if [[ -n "$EXISTING_TAG" ]]; then
+            echo "A release already exists for $SOURCE_SHA: $EXISTING_TAG"
             exit 0
           fi
 
-          test -s release-assets/zrun-stripped.apk
-          test -s release-assets/SHA256SUMS.txt
+          LATEST_TAG="$(jq -r '[.[] | select(.tagName | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | sort_by(.createdAt) | if length > 0 then .[-1].tagName else empty end' releases.json)"
+          if [[ -z "$LATEST_TAG" ]]; then
+            TAG="v1.0.0"
+          else
+            IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST_TAG#v}"
+            TAG="v${MAJOR}.${MINOR}.$((PATCH + 1))"
+          fi
+
           gh release create "$TAG" \
             release-assets/zrun-stripped.apk \
             release-assets/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SOURCE_SHA" \
-            --title "ZRun Strip Down v1.0.0" \
+            --title "ZRun Strip Down $TAG" \
             --notes-file docs/release-notes.md
