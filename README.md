@@ -1,10 +1,10 @@
-# ZRun Strip Down
+# ZRun Strip Down. COMPLETED
 
 A controlled modification of the original vendor ZRun Android application (package: `com.zijun.zrun`; baseline: ZRun 2.9.9, build reported as 2026112019).
 
 ## Objective
 
-Produce a privacy-focused, stripped-down build of the **original ZRun application**, preserving the vendor app's existing E05 device compatibility and core transfer/update paths. This is not a replacement utility app.
+Produce a privacy-focused, stripped-down build of the **original ZRun application**, preserving the vendor app's existing E05 (and possibly other devices that us Zrun) device compatibility and core transfer/update paths. This is not a replacement utility app.
 
 ## Required retained functionality
 
