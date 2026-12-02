@@ -1,0 +1,163 @@
+name: Rebuild and strip original ZRun
+
+on:
+  push:
+    branches:
+      - rebuild-original-zrun
+    paths:
+      - ".github/workflows/rebuild-zrun-baseline.yml"
+      - "docs/rebuild-strategy.md"
+      - "scripts/strip_ads.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zrun-rebuild-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install current Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar" \
+            -o /usr/local/bin/apktool.jar
+          echo "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  /usr/local/bin/apktool.jar" | sha256sum -c -
+          cat > /usr/local/bin/apktool <<'EOF'
+          #!/usr/bin/env bash
+          exec java -jar /usr/local/bin/apktool.jar "$@"
+          EOF
+          chmod +x /usr/local/bin/apktool
+          apktool --version
+
+      - name: Install Android SDK build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort | tail -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "build-tools;35.0.0"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+
+      - name: Download and verify original ZRun APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://github.com/crashoveride720/Zrun-Strip-down/releases/download/Strip_down/com.zijun.zrun_2.9.9.apk" \
+            -o work/original.apk
+          echo "294d88470b554d5351297777fbfde3112d160c93578d4e3ae3fed39d6f06ccf1  work/original.apk" | sha256sum -c -
+
+      - name: Decode original APK with Apktool
+        run: apktool d --force work/original.apk --output work/zrun-decoded
+
+      - name: Inspect decoded startup Smali
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== Startup class files ==="
+          find work/zrun-decoded/smali* -type f -name '*.smali' \
+            | grep -E 'WelcomeActivity|MyApp' || true
+          echo "=== Ad and consent references ==="
+          grep -R -n -E 'ConsentInfo|AppOpenAd|m67155V|m67160a0|m93891Y|admob_open_id|C2238b' \
+            work/zrun-decoded/smali* | head -n 250 || true
+          mkdir -p work/startup-smali-inspect
+          find work/zrun-decoded/smali* -type f -name '*WelcomeActivity*.smali' -o -name '*MyApp*.smali' \
+            | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
+          (grep -RIl -E 'ConsentInfo|AppOpenAd|admob_open_id|C2238b' work/zrun-decoded/smali* || true) \
+            | head -n 80 \
+            | while IFS= read -r file; do cp --parents "$file" work/startup-smali-inspect/; done
+          zip -qr work/startup-smali-inspect.zip work/startup-smali-inspect
+
+      - name: Upload startup Smali inspection
+        uses: actions/upload-artifact@v6
+        with:
+          name: zrun-startup-smali-inspection
+          path: work/startup-smali-inspect.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Rebuild unmodified baseline APK
+        run: apktool b work/zrun-decoded --output work/zrun-baseline-unsigned.apk
+
+      - name: Align, sign and verify baseline APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v \
+            -keystore work/zrun-rebuild.jks \
+            -storepass changeit \
+            -keypass changeit \
+            -alias zrun-rebuild \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=ZRun Stripped Rebuild,O=Local Project,C=US"
+          zipalign -f -p 4 work/zrun-baseline-unsigned.apk work/zrun-baseline-aligned.apk
+          apksigner sign \
+            --ks work/zrun-rebuild.jks \
+            --ks-key-alias zrun-rebuild \
+            --ks-pass pass:changeit \
+            --key-pass pass:changeit \
+            --out work/zrun-baseline-rebuilt.apk \
+            work/zrun-baseline-aligned.apk
+          apksigner verify --verbose --print-certs work/zrun-baseline-rebuilt.apk
+          aapt dump badging work/zrun-baseline-rebuilt.apk | sed -n '1,8p'
+          sha256sum work/zrun-baseline-rebuilt.apk | tee work/SHA256SUMS.txt
+
+      - name: Upload rebuilt baseline APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: zrun-baseline-rebuilt
+          path: |
+            work/zrun-baseline-rebuilt.apk
+            work/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build first stripped ZRun APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a work/zrun-decoded work/zrun-stripped
+          python3 scripts/strip_ads.py work/zrun-stripped
+          apktool b work/zrun-stripped --output work/zrun-stripped-unsigned.apk
+          zipalign -f -p 4 work/zrun-stripped-unsigned.apk work/zrun-stripped-aligned.apk
+          apksigner sign \
+            --ks work/zrun-rebuild.jks \
+            --ks-key-alias zrun-rebuild \
+            --ks-pass pass:changeit \
+            --key-pass pass:changeit \
+            --out work/zrun-stripped.apk \
+            work/zrun-stripped-aligned.apk
+          apksigner verify --verbose --print-certs work/zrun-stripped.apk
+          aapt dump badging work/zrun-stripped.apk | sed -n '1,8p'
+          sha256sum work/zrun-baseline-rebuilt.apk work/zrun-stripped.apk | tee work/SHA256SUMS.txt
+
+      - name: Upload rebuilt ZRun APKs
+        uses: actions/upload-artifact@v6
+        with:
+          name: zrun-stripped-build
+          path: |
+            work/zrun-stripped.apk
+            work/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
