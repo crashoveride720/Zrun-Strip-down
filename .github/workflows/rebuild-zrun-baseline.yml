@@ -157,7 +157,17 @@ jobs:
             echo "::error::A forbidden or unnecessary permission remains in the stripped APK."
             exit 1
           fi
-          if find work/zrun-stripped/smali* -type d \( -path '*/com/google/android/gms/ads' -o -path '*/com/google/android/gms/internal/ads' \) -print -quit | grep .; then
+          admob_dir_found=false
+          for smali_root in work/zrun-stripped/smali*; do
+            [[ -d "$smali_root" ]] || continue
+            for package_dir in "$smali_root/com/google/android/gms/ads" "$smali_root/com/google/android/gms/internal/ads"; do
+              if [[ -d "$package_dir" ]]; then
+                echo "$package_dir"
+                admob_dir_found=true
+              fi
+            done
+          done
+          if [[ "$admob_dir_found" == true ]]; then
             echo "::error::AdMob bytecode remains in the decoded build tree."
             exit 1
           fi
