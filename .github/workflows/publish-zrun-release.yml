@@ -29,7 +29,7 @@ jobs:
       - name: Check out release notes
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || '622db178b5f7e7a578f6ea7517273936160974c4' }}
 
       - name: Download the successful build artifact
         uses: actions/download-artifact@v6
@@ -43,7 +43,7 @@ jobs:
       - name: Publish v1.0.0 if it does not already exist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || '622db178b5f7e7a578f6ea7517273936160974c4' }}
         shell: bash
         run: |
           set -euo pipefail
