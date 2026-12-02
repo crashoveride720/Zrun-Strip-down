@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - rebuild-original-zrun
-      - privacy-strip-zrun
     paths:
       - ".github/workflows/rebuild-zrun-baseline.yml"
       - ".github/workflows/publish-zrun-release.yml"
@@ -25,8 +24,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: zrun-rebuild-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: false
+  # PR updates share one group; merged pushes use the protected target branch.
+  group: zrun-rebuild-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   rebuild:
