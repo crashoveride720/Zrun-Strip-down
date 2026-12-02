@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   publish:
+    # PR validation builds must never publish; only a successful post-merge push qualifies.
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
@@ -40,8 +41,12 @@ jobs:
           set -euo pipefail
           test -s release-assets/zrun-stripped.apk
           test -s release-assets/SHA256SUMS.txt
-          gh release list --limit 100 --json tagName,targetCommitish,createdAt > releases.json
 
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '[.[] | {tagName: .tag_name, targetCommitish: .target_commitish, createdAt: .created_at}]' \
+            > releases.json
+
+          # Make reruns idempotent: do not create a second release for the same source commit.
           EXISTING_TAG="$(jq -r --arg sha "$SOURCE_SHA" '.[] | select(.targetCommitish == $sha) | .tagName' releases.json | head -n 1)"
           if [[ -n "$EXISTING_TAG" ]]; then
             echo "A release already exists for $SOURCE_SHA: $EXISTING_TAG"
