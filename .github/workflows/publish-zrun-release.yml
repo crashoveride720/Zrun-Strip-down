@@ -1,0 +1,54 @@
+name: Publish ZRun Strip Down release
+
+on:
+  workflow_run:
+    workflows:
+      - Build privacy-stripped ZRun
+    types:
+      - completed
+    branches:
+      - privacy-strip-zrun
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Download the successful build artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: zrun-stripped-build
+          path: release-assets
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Publish v1.0.0 if it does not already exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving the published release unchanged."
+            exit 0
+          fi
+          test -s release-assets/zrun-stripped.apk
+          test -s release-assets/SHA256SUMS.txt
+          gh release create "$TAG" \
+            release-assets/zrun-stripped.apk \
+            release-assets/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SOURCE_SHA" \
+            --title "ZRun Strip Down v1.0.0" \
+            --notes-file docs/release-notes.md
