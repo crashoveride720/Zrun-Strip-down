@@ -140,8 +140,9 @@ def patch_manifest(root: Path) -> None:
                 removed_permissions.append(name)
                 manifest.remove(node)
             elif name in ('android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION'):
-                # Keep location only for legacy Android BLE scanning (API <= 30).
-                node.set(ANDROID + 'maxSdkVersion', '30')
+                # The vendor BLE discovery and QR/device setup flows request location at runtime.
+                # Keep these permissions available on current Android versions as well as legacy.
+                node.attrib.pop(ANDROID + 'maxSdkVersion', None)
 
     remove_components = {
         'com.google.android.gms.ads.AdActivity',
@@ -173,7 +174,7 @@ def patch_manifest(root: Path) -> None:
     tree.write(p, encoding='utf-8', xml_declaration=True)
     print('Removed permissions:', ', '.join(sorted(removed_permissions)))
     print('Removed manifest components/metadata:', ', '.join(sorted(removed_components)))
-    print('Legacy coarse/fine location limited to API 30 for old BLE compatibility.')
+    print('Coarse/fine location permissions retained for vendor BLE discovery and device setup.')
 
 def remove_ad_bytecode(root: Path) -> None:
     removed = 0
